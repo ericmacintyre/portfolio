@@ -17,7 +17,10 @@ const appPaths: Partial<Record<AppId, L>> = {
 }
 // o Contato tem duas abas, cada uma com seu endereço
 const schedulePath: L = { pt: 'agendar', en: 'schedule' }
-const slugEn: Partial<Record<Project['slug'], string>> = { 'fluxo-de-reinvestimento': 'reinvestment-flow' }
+const slugEn: Partial<Record<Project['slug'], string>> = {
+  'fluxo-de-reinvestimento': 'reinvestment-flow',
+  'fluxo-de-criacao-de-consorcio': 'purchase-plan-flow',
+}
 
 const pathToApp = Object.fromEntries(
   Object.entries(appPaths).flatMap(([k, v]) => [

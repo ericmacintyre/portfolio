@@ -627,5 +627,5 @@
 .case--mobile.case--demo .case__cover {
   height: 54cqh;
   padding-top: 5rem;
-  background: #0a4f3d;
+  background: var(--case-cover);
 }

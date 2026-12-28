@@ -5,20 +5,14 @@ import type { L } from '../i18n'
 // Não trocar por dados reais.
 
 export const ui = {
-  title: { pt: 'Teste o fluxo.', en: 'Try the flow.' },
   lead: { pt: 'Este protótipo é interativo: toque nos botões da conversa, como o cliente faria.', en: 'This prototype is interactive: tap the buttons in the chat, as a customer would.' },
-  notesTitle: { pt: 'O que observar', en: 'What to look for' },
-  broker: { pt: 'Corretora de investimentos', en: 'Investment broker' },
-  sub: { pt: 'Conta comercial', en: 'Business account' },
-  verified: { pt: 'Conta verificada', en: 'Verified account' },
   today: { pt: 'Hoje', en: 'Today' },
   restart: { pt: 'Recomeçar conversa', en: 'Restart chat' },
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
-  typing: { pt: 'Digitando…', en: 'Typing…' },
   offersLabel: { pt: 'Opções de investimento', en: 'Investment options' },
   notice: {
-    pt: 'Simulação: nome da empresa ocultado; produtos, taxas, datas e valores fictícios. Não é oferta de investimento.',
-    en: 'Simulation: company name hidden; products, rates, dates and amounts are fictional. Not an investment offer.',
+    pt: 'Isto é uma simulação: nada aqui é real. O projeto existe, mas nomes, produtos, taxas, datas e valores foram ocultados ou inventados. Não é oferta de investimento.',
+    en: 'This is a simulation: nothing here is real. The project exists, but names, products, rates, dates and amounts were hidden or made up. Not an investment offer.',
   },
   matured: { pt: 'SUA RENDA FIXA VENCEU!', en: 'YOUR FIXED INCOME HAS MATURED!' },
   yes: { pt: 'Sim, por favor', en: 'Yes, please' },

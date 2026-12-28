@@ -14,7 +14,7 @@ export type ProjectImage = { key: string; alt: L; pair?: true }
 export type Section = { heading: L; body: L[] }
 
 export type Project = {
-  slug: 'fluxo-de-reinvestimento' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
+  slug: 'fluxo-de-reinvestimento' | 'fluxo-de-criacao-de-consorcio' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
   name: L
   /** nome curto, para os espaços apertados do celular */
   short?: L
@@ -34,13 +34,15 @@ export type Project = {
   cover: ProjectImage
   /** versão bem larga da capa, para o topo do case */
   hero?: string
+  /** fundo atrás da capa no celular, na cor das bordas dela */
+  coverBg?: string
   /** imagem do widget "mais recente", quando o texto da capa briga com o rótulo por cima */
   teaser?: string
   /** só redesigns têm antes/depois; `afterSection` é a seção depois da qual o comparador entra */
   compare?: { before: ProjectImage; after: ProjectImage; afterSection: number }
   sections: Section[]
   /** simulação interativa: aparece logo depois do cabeçalho, antes do texto */
-  demo?: true
+  demo?: 'reinvestimento' | 'consorcio'
   gallery: ProjectImage[]
   palette?: { name: L; hex: string }[]
   draft?: boolean
@@ -73,7 +75,8 @@ export const projects: Project[] = [
       },
     },
     hero: 'reinvestimento-larga',
-    demo: true,
+    demo: 'reinvestimento',
+    coverBg: '#0a4f3d',
     sections: [
       {
         heading: { pt: 'Contexto.', en: 'Context.' },
@@ -154,6 +157,119 @@ export const projects: Project[] = [
         alt: {
           pt: 'Três telas da conversa: o aviso de vencimento, o carrossel de produtos e os detalhes de um produto fictício.',
           en: 'Three chat screens: the maturity notice, the product carousel and the details of a fictional product.',
+        },
+      },
+    ],
+  },
+
+  // Case de produto, com as mesmas regras do reinvestimento: sem o nome da empresa e com
+  // valores, prazos e parcelas inventados.
+  {
+    slug: 'fluxo-de-criacao-de-consorcio',
+    name: { pt: 'Fluxo de criação de consórcio', en: 'Purchase plan flow' },
+    short: { pt: 'Consórcio', en: 'Purchase plan' },
+    tagline: { pt: 'Da simulação ao especialista, no WhatsApp', en: 'From simulation to specialist, on WhatsApp' },
+    sector: { pt: 'Investimentos', en: 'Investments' },
+    published: '2026-12-28',
+    accent: '#94600F',
+    glow: '#F2B544',
+    onAccent: '#FFFFFF',
+    tools: ['Figma', 'Blip'],
+    fields: [
+      { pt: 'Product design', en: 'Product design' },
+      { pt: 'Design conversacional', en: 'Conversational design' },
+      { pt: 'UX writing', en: 'UX writing' },
+    ],
+    cover: {
+      key: 'consorcio-capa',
+      alt: {
+        pt: 'Capa: três celulares com a conversa do consórcio, da escolha do tipo às propostas e ao especialista, sobre um degradê dourado.',
+        en: 'Cover: three phones showing the purchase plan chat, from choosing a type to the offers and the specialist, over a golden gradient.',
+      },
+    },
+    hero: 'consorcio-larga',
+    coverBg: '#6b430b',
+    demo: 'consorcio',
+    sections: [
+      {
+        heading: { pt: 'Contexto.', en: 'Context.' },
+        body: [
+          {
+            pt: 'Consórcio é uma compra planejada em grupo: cada pessoa paga parcelas e recebe uma carta de crédito para comprar um bem. Este fluxo simula propostas dentro do WhatsApp e leva quem se interessa até um especialista.',
+            en: 'A consórcio is a Brazilian group purchase plan: each person pays installments and receives credit to buy a home or a vehicle. This flow simulates offers inside WhatsApp and takes those interested to a specialist.',
+          },
+          {
+            pt: 'O protótipo é apenas uma simulação: nada nele é real. Mas ele vem de um projeto verdadeiro. Por confidencialidade, ocultei os nomes e troquei valores, prazos e parcelas por fictícios.',
+            en: 'The prototype is only a simulation: nothing in it is real. But it comes from a real project. For confidentiality, I hid the names and replaced amounts, terms and installments with fictional ones.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'Como funciona.', en: 'How it works.' },
+        body: [
+          {
+            pt: '1. O cliente pede a simulação e escolhe o tipo de bem em uma lista.',
+            en: '1. Customers ask for a simulation and choose what they want to buy from a list.',
+          },
+          {
+            pt: '2. Ele informa o valor aproximado, escrito do jeito que quiser.',
+            en: '2. They give an approximate price, written however they like.',
+          },
+          {
+            pt: '3. As propostas chegam em carrossel, com crédito, prazo e parcela. Dá para simular outro valor na hora.',
+            en: '3. The offers arrive in a carousel, with credit, term and installment. Customers can try another amount right away.',
+          },
+          {
+            pt: '4. “Tenho interesse” passa a conversa para um especialista, sem sair do WhatsApp.',
+            en: '4. “I’m interested” hands the chat over to a specialist, without leaving WhatsApp.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'Decisões.', en: 'Decisions.' },
+        body: [
+          {
+            pt: 'Uma pergunta por vez: primeiro o bem, depois o valor. O que tem poucas respostas vira lista; só o valor, que é pessoal, é digitado.',
+            en: 'One question at a time: first the purchase, then the amount. Anything with few answers becomes a list; only the amount, which is personal, is typed.',
+          },
+          {
+            pt: 'O assistente repete o que entendeu antes de seguir, e o cartão deixa o valor do crédito em destaque. Uma das propostas mostra quanto a parcela muda com um crédito maior.',
+            en: 'The assistant repeats what it understood before moving on, and the card highlights the credit amount. One of the offers shows how much the installment changes with a higher credit.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'Meu papel.', en: 'My role.' },
+        body: [
+          {
+            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
+            en: 'I structured the journey, designed the screens, wrote the messages and handed the flow over to the development team.',
+          },
+        ],
+      },
+    ],
+    gallery: [
+      {
+        key: 'consorcio-opcoes',
+        pair: true,
+        alt: {
+          pt: 'Lista de opções aberta sobre a conversa, com Imóveis e Veículos.',
+          en: 'Options list open over the chat, with Property and Vehicles.',
+        },
+      },
+      {
+        key: 'consorcio-propostas',
+        pair: true,
+        alt: {
+          pt: 'Carrossel de propostas fictícias para um imóvel, com crédito, prazo e parcela.',
+          en: 'Carousel of fictional property offers, with credit, term and installment.',
+        },
+      },
+      {
+        key: 'consorcio-telas',
+        alt: {
+          pt: 'Três telas da conversa: o valor informado, uma proposta fictícia de veículo e a passagem para o especialista.',
+          en: 'Three chat screens: the amount given, a fictional vehicle offer and the handoff to the specialist.',
         },
       },
     ],

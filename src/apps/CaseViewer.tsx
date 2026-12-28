@@ -11,13 +11,17 @@ import { Pic } from '../lib/Pic'
 import { picture } from '../lib/images'
 import { Dotted } from '../lib/Dotted'
 import { ChatDemo } from './ChatDemo'
+import { ConsorcioDemo } from './ConsorcioDemo'
 import './CaseViewer.css'
+
+const demos = { reinvestimento: ChatDemo, consorcio: ConsorcioDemo }
 
 export function CaseViewer({ slug }: { slug: Project['slug'] }) {
   const t = useT()
   const lang = useLang()
   const { id, mobile } = useShell()
   const p = projectBySlug[slug]
+  const Demo = p.demo && demos[p.demo]
   const idx = projects.indexOf(p)
   const next = projects[(idx + 1) % projects.length]
   const prev = projects[(idx - 1 + projects.length) % projects.length]
@@ -49,7 +53,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
   return (
     <article
       className={`case${mobile ? ' case--mobile' : ''}${p.demo ? ' case--demo' : ''}`}
-      style={{ ['--case-accent' as string]: p.accent, ['--case-on' as string]: p.onAccent }}
+      style={{ ['--case-accent' as string]: p.accent, ['--case-on' as string]: p.onAccent, ['--case-cover' as string]: p.coverBg }}
       lang={lang === 'pt' ? 'pt-BR' : 'en'}
     >
       {!mobile && (
@@ -113,7 +117,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           </dl>
         </header>
 
-        {p.demo && <ChatDemo key={lang} />}
+        {Demo && <Demo key={lang} />}
 
         {p.sections.map((s, i) => (
           <Fragment key={i}>
