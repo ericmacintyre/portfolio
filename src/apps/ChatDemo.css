@@ -594,7 +594,8 @@
   text-align: right;
 }
 
-.plat dl div:first-child dd {
+.plat__card dl div:first-child dd,
+.plat__facts div:first-child dd {
   color: #3ee08f;
 }
 
@@ -605,7 +606,7 @@
   margin-top: 1rem;
 }
 
-.plat__cta span {
+.plat__cta button {
   padding: 0.5625rem;
   border-radius: 100vmax;
   font-size: var(--fs-13);
@@ -615,7 +616,7 @@
   background: #3b321a;
 }
 
-.plat__cta span:last-child {
+.plat__cta button:last-child {
   color: #161616;
   background: #e5b93a;
 }
@@ -742,4 +743,310 @@
 
 .case--mobile .demo__stage {
   margin: 0 -0.25rem;
+}
+
+/* ---------- plataforma: detalhes do produto e valor ---------- */
+.plat button:focus-visible,
+.plat summary:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.plat__cta button {
+  min-height: 2.5rem;
+}
+
+.plat__badge {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-top: 0.5rem;
+  border-radius: 50%;
+  background: #2c2c2c;
+}
+
+.plat__badge svg,
+.plat__facts svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plat__title {
+  font-size: var(--fs-20);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.plat__title + .plat__tags {
+  margin: 0;
+}
+
+.plat__title + .plat__tags span {
+  background: #2c2c2c;
+}
+
+.plat .plat__facts {
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.plat .plat__facts div {
+  align-items: center;
+}
+
+.plat__facts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.plat__facts dt span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #2c2c2c;
+}
+
+.plat__facts svg {
+  width: 1.0625rem;
+}
+
+.plat__more {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.plat__more:last-child {
+  border-bottom: 0;
+}
+
+.plat__more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  font-size: var(--fs-15);
+  list-style: none;
+}
+
+.plat__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.plat__more summary::after {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-right: 0.25rem;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  transition: rotate 0.2s;
+}
+
+.plat__more[open] summary::after {
+  rotate: 225deg;
+}
+
+.plat__more dl {
+  gap: 0.75rem;
+}
+
+.plat__more p {
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: #d0d0d0;
+}
+
+.plat__foot {
+  flex: none;
+  padding: 0.75rem 1rem 1.5rem;
+  background: #121212;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.plat__main {
+  width: 100%;
+  min-height: 2.875rem;
+  border-radius: 100vmax;
+  font-size: var(--fs-15);
+  font-weight: 650;
+  color: #161616;
+  background: #e5b93a;
+}
+
+.plat__steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+}
+
+.plat__steps i {
+  height: 0.25rem;
+  border-radius: 100vmax;
+  background: #2c2c2c;
+}
+
+.plat__steps i:first-child {
+  background: #fff;
+}
+
+.plat__ask {
+  margin-top: 0.75rem;
+  font-size: var(--fs-20);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.plat__balance {
+  margin-top: -0.375rem;
+  font-size: var(--fs-13);
+}
+
+.plat__field {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid #a3a3a3;
+  border-radius: 1rem;
+  font-size: var(--fs-20);
+  font-weight: 650;
+}
+
+.plat__hint {
+  margin-top: -0.375rem;
+  font-size: var(--fs-12);
+  color: #a3a3a3;
+}
+
+.plat__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 0.25rem;
+}
+
+.plat__chips button {
+  min-height: 2.25rem;
+  padding: 0.4375rem 0.75rem;
+  border-radius: 100vmax;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  background: #2c2c2c;
+}
+
+.plat__chips button:disabled {
+  opacity: 0.45;
+}
+
+.plat__amount {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.plat__field > span:first-child {
+  font-weight: 500;
+  color: #a3a3a3;
+}
+
+.plat__field input {
+  flex: 1;
+  width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  color: #fff;
+  outline: none;
+}
+
+.plat__field:focus-within {
+  border-color: #fff;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+.plat__field.is-error {
+  border-color: #ff8a80;
+  box-shadow: none;
+}
+
+.plat__hint.is-error {
+  color: #ff8a80;
+}
+
+.plat__sheet {
+  flex: none;
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem 1.625rem;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #262626;
+}
+
+.plat__sheet p {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--fs-13);
+}
+
+.plat__sheet span {
+  color: #d0d0d0;
+}
+
+.plat__main:disabled {
+  color: #a3a3a3;
+  background: #3d3d3d;
+}
+
+.plat__end strong {
+  outline: none;
+}
+
+/* fim da experiência: sobe por cima da tela, como a folha de baixo do app */
+.plat__end {
+  flex: none;
+  display: grid;
+  gap: 0.375rem;
+  padding: 1.25rem 1.25rem 1.625rem;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #262626;
+  animation: plat-end 0.45s var(--ease-out) backwards;
+}
+
+.plat__end strong {
+  font-size: var(--fs-17);
+  font-weight: 650;
+}
+
+.plat__end p {
+  font-size: var(--fs-13);
+  line-height: 1.45;
+  color: #d0d0d0;
+}
+
+.plat__end .plat__main {
+  margin-top: 0.625rem;
+}
+
+@keyframes plat-end {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plat__end {
+    animation: none;
+  }
 }

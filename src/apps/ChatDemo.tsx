@@ -4,100 +4,15 @@ import { useReducedMotion } from '../os/settings'
 import { Dotted } from '../lib/Dotted'
 import { Carousel } from './Carousel'
 import { IPhone } from './IPhone'
+import { Platform } from './Platform'
+import { offers, ui, type Offer } from './chatDemoData'
 import './ChatDemo.css'
-
-// Simulação do fluxo de reinvestimento. As mensagens seguem o fluxo original; o nome da
-// empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
-// Não trocar por dados reais.
-
-const ui = {
-  title: { pt: 'Teste o fluxo.', en: 'Try the flow.' },
-  lead: { pt: 'Este protótipo é interativo: toque nos botões da conversa, como o cliente faria.', en: 'This prototype is interactive: tap the buttons in the chat, as a customer would.' },
-  notesTitle: { pt: 'O que observar', en: 'What to look for' },
-  broker: { pt: 'Corretora de investimentos', en: 'Investment broker' },
-  sub: { pt: 'Conta comercial', en: 'Business account' },
-  verified: { pt: 'Conta verificada', en: 'Verified account' },
-  today: { pt: 'Hoje', en: 'Today' },
-  restart: { pt: 'Recomeçar conversa', en: 'Restart chat' },
-  log: { pt: 'Conversa simulada', en: 'Simulated chat' },
-  typing: { pt: 'Digitando…', en: 'Typing…' },
-  offersLabel: { pt: 'Opções de investimento', en: 'Investment options' },
-  notice: {
-    pt: 'Simulação: nome da empresa ocultado; produtos, taxas, datas e valores fictícios. Não é oferta de investimento.',
-    en: 'Simulation: company name hidden; products, rates, dates and amounts are fictional. Not an investment offer.',
-  },
-  matured: { pt: 'SUA RENDA FIXA VENCEU!', en: 'YOUR FIXED INCOME HAS MATURED!' },
-  yes: { pt: 'Sim, por favor', en: 'Yes, please' },
-  no: { pt: 'Agora não', en: 'Not now' },
-  offersMsg: { pt: 'Confira estes produtos de Renda Fixa que separamos para você:', en: 'Check out these Fixed Income products we picked for you:' },
-  details: { pt: 'Detalhes do produto', en: 'Product details' },
-  invest: { pt: 'Investir agora', en: 'Invest now' },
-  detailsMsg: { pt: 'Ótimo! Vou te apresentar mais sobre o produto.', en: 'Great! Let me tell you more about the product.' },
-  next: { pt: 'O que você deseja fazer?', en: 'What would you like to do?' },
-  notInterested: { pt: 'Não tenho interesse', en: 'I’m not interested' },
-  end: { pt: 'A simulação termina aqui', en: 'The simulation ends here' },
-  back: { pt: 'Voltar para a conversa', en: 'Back to the chat' },
-  platform: { pt: 'Você está na plataforma da empresa', en: 'You are on the company’s platform' },
-  shelf: { pt: 'Renda Fixa', en: 'Fixed Income' },
-  filters: { pt: 'Filtros', en: 'Filters' },
-  f2: { pt: 'Mercado secundário', en: 'Secondary market' },
-  f3: { pt: 'Isento de IR', en: 'Income-tax free' },
-  sort: { pt: 'Ordenar', en: 'Sort' },
-  more: { pt: 'Saiba mais', en: 'Learn more' },
-  investShort: { pt: 'Investir', en: 'Invest' },
-  redemption: { pt: 'Resgate', en: 'Redemption' },
-  asset: { pt: 'Ativo', en: 'Asset' },
-  gross: { pt: 'Taxa Bruta', en: 'Gross rate' },
-  minimum: { pt: 'Aplicação mínima', en: 'Minimum amount' },
-  rate: { pt: 'Rentabilidade', en: 'Return' },
-  index: { pt: 'Indexador', en: 'Index' },
-  liq: { pt: 'Liquidez', en: 'Liquidity' },
-  liqV: { pt: 'No Vencimento', en: 'At maturity' },
-  due: { pt: 'Vencimento', en: 'Maturity' },
-  dName: { pt: 'Nome do ativo', en: 'Asset name' },
-  dGross: { pt: 'Taxa bruta', en: 'Gross rate' },
-  dLock: { pt: 'Carência para resgate', en: 'Redemption lock-up' },
-  dDue: { pt: 'Data de vencimento', en: 'Maturity date' },
-  dMin: { pt: 'Investimento mínimo', en: 'Minimum investment' },
-  dRisk: { pt: 'Classificação de risco', en: 'Risk rating' },
-} satisfies Record<string, L>
 
 const notes: L[] = [
   { pt: 'O aviso explica o que aconteceu antes de oferecer qualquer coisa.', en: 'The notice explains what happened before offering anything.' },
   { pt: 'Os cartões mostram os mesmos dados no mesmo lugar, para comparar rápido.', en: 'Cards show the same data in the same place, for quick comparison.' },
   { pt: 'Em cada etapa dá para avançar ou recusar, sempre com um toque.', en: 'At every step customers can move on or decline, always with one tap.' },
-  { pt: '“Investir agora” leva direto à plataforma, onde o investimento é concluído.', en: '“Invest now” leads straight to the platform, where the investment is completed.' },
-]
-
-type Offer = { name: L; rate: L; index: L; due: L; min: L; risk: L; tag: L }
-const offers: Offer[] = [
-  {
-    name: { pt: 'CDB BANCO MARÉ S.A. - MAR/2029', en: 'CDB TIDE BANK - MAR/2029' },
-    rate: { pt: '108% CDI', en: '108% CDI' },
-    index: { pt: 'Pós-fixado', en: 'Floating' },
-    due: { pt: '12/03/2029', en: '12 Mar 2029' },
-    min: { pt: 'R$ 500,00', en: 'R$500.00' },
-    risk: { pt: 'baixo', en: 'low' },
-    tag: { pt: 'Cobertura FGC', en: 'FGC protection' },
-  },
-  {
-    name: { pt: 'LCI BANCO SERRA ALTA - JUN/2028', en: 'LCI HIGHLAND BANK - JUN/2028' },
-    rate: { pt: '10%', en: '10%' },
-    index: { pt: 'Pré-fixado', en: 'Fixed' },
-    due: { pt: '20/06/2028', en: '20 Jun 2028' },
-    min: { pt: 'R$ 1.000,00', en: 'R$1,000.00' },
-    risk: { pt: 'baixo', en: 'low' },
-    tag: { pt: 'Isento de IR', en: 'Income-tax free' },
-  },
-  {
-    name: { pt: 'CRA VALE DO IPÊ - SET/2031', en: 'CRA GREEN VALLEY - SEP/2031' },
-    rate: { pt: 'IPCA + 6%', en: 'IPCA + 6%' },
-    index: { pt: 'Inflação', en: 'Inflation' },
-    due: { pt: '15/09/2031', en: '15 Sep 2031' },
-    min: { pt: 'R$ 2.000,00', en: 'R$2,000.00' },
-    risk: { pt: 'médio', en: 'medium' },
-    tag: { pt: 'Isento de IR', en: 'Income-tax free' },
-  },
+  { pt: '“Investir agora” leva à plataforma: as condições do produto aparecem antes do valor.', en: '“Invest now” leads to the platform: the product’s conditions come before the amount.' },
 ]
 
 type Action = 'yes' | 'no' | 'end' | `details:${number}` | `invest:${number}`
@@ -219,7 +134,7 @@ export function ChatDemo() {
             </span>
           </header>
 
-          {platform !== null && <Platform first={platform} onBack={() => setPlatform(null)} />}
+          {platform !== null && <Platform first={platform} onBack={() => setPlatform(null)} onRestart={restart} />}
 
           <div className="chat__log" inert={platform !== null} ref={log} role="log" tabIndex={0} aria-label={ui.log[lang]}>
             <p className="chat__day">{ui.today[lang]}</p>
@@ -431,68 +346,6 @@ function Details({ o }: { o: Offer }) {
         </p>
       ))}
       <Time />
-    </div>
-  )
-}
-
-/** A tela de renda fixa da plataforma, recriada: sem o nome da empresa e com produtos fictícios. */
-function Platform({ first, onBack }: { first: number; onBack: () => void }) {
-  const lang = useLang()
-  const back = useRef<HTMLButtonElement>(null)
-  useEffect(() => back.current?.focus({ preventScroll: true }), [])
-  const list = [offers[first], ...offers.filter((_, i) => i !== first)]
-  return (
-    <div className="plat" role="region" aria-label={ui.platform[lang]}>
-      <header>
-        <button ref={back} type="button" onClick={onBack} aria-label={ui.back[lang]}>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6" /></svg>
-        </button>
-        <strong>{ui.shelf[lang]}</strong>
-      </header>
-      <div className="plat__scroll" tabIndex={0} aria-label={ui.offersLabel[lang]}>
-        <p className="plat__filters" aria-hidden="true">
-          <span>{ui.filters[lang]} ⌄</span>
-          <span>{ui.f2[lang]}</span>
-          <span>{ui.f3[lang]}</span>
-        </p>
-        <p className="plat__count">
-          <span>{lang === 'pt' ? `${list.length} ativos` : `${list.length} assets`}</span>
-          <strong aria-hidden="true">{ui.sort[lang]} ⇅</strong>
-        </p>
-        {list.map((o) => (
-          <article key={o.name.pt} className="plat__card">
-            <h4>{o.name[lang]}</h4>
-            <p className="plat__kind">
-              {ui.shelf[lang]} - {o.index[lang]}
-            </p>
-            <p className="plat__tags">
-              <span>{lang === 'pt' ? `Risco ${o.risk.pt}` : `${o.risk.en} risk`}</span>
-              <span>{o.tag[lang]}</span>
-            </p>
-            <dl>
-              {(
-                [
-                  [ui.rate, o.rate],
-                  [ui.minimum, o.min],
-                  [ui.redemption, ui.liqV],
-                  [ui.due, o.due],
-                ] as [L, L][]
-              ).map(([k, v]) => (
-                <div key={k.en}>
-                  <dt>{k[lang]}</dt>
-                  <dd>{v[lang]}</dd>
-                </div>
-              ))}
-            </dl>
-            {/* só ilustração: a simulação para antes de qualquer contratação */}
-            <p className="plat__cta" aria-hidden="true">
-              <span>{ui.more[lang]}</span>
-              <span>{ui.investShort[lang]}</span>
-            </p>
-          </article>
-        ))}
-        <p className="chat__end">{ui.end[lang]}</p>
-      </div>
     </div>
   )
 }
