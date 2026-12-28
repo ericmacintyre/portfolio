@@ -18,7 +18,6 @@ export function About() {
     { k: t('about.education'), v: profile.education[lang] },
     { k: t('about.open'), v: profile.availability[lang].join(' · ') },
     { k: t('about.does'), v: profile.disciplines[lang].join(' · ') },
-    { k: t('about.tools'), v: profile.tools.join(' · ') },
     { k: t('about.since'), v: String(profile.behanceSince) },
   ]
 
@@ -69,6 +68,20 @@ export function About() {
             </div>
           ))}
         </dl>
+
+        <section className="about__tools" aria-labelledby="about-tools">
+          <h2 id="about-tools">{t('about.tools').toLowerCase()}<span>.</span></h2>
+          {profile.toolGroups.map((g) => (
+            <div key={g.label.en}>
+              <h3>{g.label[lang]}</h3>
+              <ul>
+                {g.items.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
       </div>
     </div>
   )

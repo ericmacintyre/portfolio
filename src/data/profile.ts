@@ -15,7 +15,15 @@ export const profile = {
     pt: ['freelance', 'tempo integral', 'remoto', 'relocação'],
     en: ['freelance', 'full-time', 'remote', 'relocation'],
   },
-  tools: ['Figma', 'FigJam', 'Blip', 'Photoshop', 'Illustrator'],
+  toolGroups: [
+    { label: { pt: 'produto e UX', en: 'product & UX' }, items: ['Figma', 'FigJam', 'Figma Make'] },
+    { label: { pt: 'conversacional e dados', en: 'conversational & data' }, items: ['Blip', 'Databricks'] },
+    { label: { pt: 'marca e imagem', en: 'brand & image' }, items: ['Illustrator', 'Photoshop'] },
+    {
+      label: { pt: 'inteligência artificial', en: 'artificial intelligence' },
+      items: ['Claude', 'Claude Code', 'ChatGPT', 'Gemini', 'Midjourney', 'Adobe Firefly', 'Higgsfield', 'Kling'],
+    },
+  ],
   disciplines: {
     pt: ['product design', 'UX/UI', 'fluxos conversacionais', 'UX writing', 'identidade visual', 'rebranding', 'embalagem', 'logotipo', 'ícones', 'ilustração'],
     en: ['product design', 'UX/UI', 'conversational flows', 'UX writing', 'visual identity', 'rebranding', 'packaging', 'logotype', 'icons', 'illustration'],
