@@ -51,7 +51,7 @@ export const projects: Project[] = [
     slug: 'fluxo-de-reinvestimento',
     name: 'Fluxo de reinvestimento',
     short: 'Reinvestimento',
-    tagline: { pt: 'renda fixa no WhatsApp', en: 'a fixed-income reinvestment flow on WhatsApp' },
+    tagline: { pt: 'vencimento de renda fixa no WhatsApp', en: 'reinvesting matured fixed income on WhatsApp' },
     sector: { pt: 'investimentos', en: 'investments' },
     published: '2026-12-28',
     accent: '#14804A',
@@ -70,15 +70,14 @@ export const projects: Project[] = [
         en: 'Cover: three phone screens with the simulated chat, from the maturity notice to the options and the details of a fictional investment.',
       },
     },
-    draft: true, // TODO(Eric): confirmar papel, ferramentas e o que pode ser dito do projeto.
     demo: { afterSection: 3 },
     sections: [
       {
         heading: { pt: 'um projeto real.', en: 'a real project.' },
         body: [
           {
-            pt: 'Este fluxo existe e chega a clientes de verdade. Por confidencialidade, ocultei o nome da empresa e troquei produtos, taxas, datas e valores por dados fictícios. A jornada é a mesma.',
-            en: 'This flow exists and reaches real customers. For confidentiality, I hid the company’s name and replaced products, rates, dates and amounts with fictional data. The journey is the same.',
+            pt: 'Este é um fluxo de reinvestimento para clientes com renda fixa vencida. Ele existe e chega a clientes de verdade. Por confidencialidade, ocultei o nome da empresa e troquei produtos, taxas, datas e valores por dados fictícios. A jornada é a mesma.',
+            en: 'This is a reinvestment flow for customers whose fixed-income investments have matured. It exists and reaches real customers. For confidentiality, I hid the company’s name and replaced products, rates, dates and amounts with fictional data. The journey is the same.',
           },
         ],
       },
