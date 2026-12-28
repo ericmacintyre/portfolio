@@ -39,7 +39,31 @@ export function About() {
           <br />
           macintyre<span>.</span>
         </h1>
-        <p className="about__intro">{t('about.intro')}</p>
+        <p className="about__lead">{t('about.lead')}</p>
+        <dl className="about__stats">
+          <div>
+            <dt>{t('about.stat1Label')}</dt>
+            <dd>{t('about.stat1')}</dd>
+          </div>
+          <div>
+            <dt>{t('about.stat2Label')}</dt>
+            <dd>{t('about.stat2')}</dd>
+          </div>
+        </dl>
+        <div className="about__intro">
+          <p>{t('about.p1')}</p>
+          <p>{t('about.p2')}</p>
+          <p className="about__cta">{t('about.p3')}</p>
+        </div>
+
+        <div className="about__actions" data-nodrag>
+          <button type="button" className="btn btn--primary" onClick={() => openApp('contact')}>
+            {t('about.contact')}
+          </button>
+          <button type="button" className="btn" onClick={() => openApp('projects')}>
+            {t('about.projects')}
+          </button>
+        </div>
 
         <dl className="about__specs">
           {rows.map((r) => (
@@ -49,15 +73,6 @@ export function About() {
             </div>
           ))}
         </dl>
-
-        <div className="about__actions" data-nodrag>
-          <button type="button" className="btn btn--primary" onClick={() => openApp('projects')}>
-            {t('about.projects')}
-          </button>
-          <button type="button" className="btn" onClick={() => openApp('contact')}>
-            {t('about.contact')}
-          </button>
-        </div>
       </div>
     </div>
   )

@@ -15,10 +15,10 @@ export const profile = {
     pt: ['freelance', 'tempo integral', 'remoto', 'relocação'],
     en: ['freelance', 'full-time', 'remote', 'relocation'],
   },
-  tools: ['Photoshop', 'Illustrator'],
+  tools: ['Figma', 'FigJam', 'Blip', 'Photoshop', 'Illustrator'],
   disciplines: {
-    pt: ['identidade visual', 'rebranding', 'embalagem', 'logotipo', 'ícones', 'ilustração'],
-    en: ['visual identity', 'rebranding', 'packaging', 'logotype', 'icons', 'illustration'],
+    pt: ['product design', 'UX/UI', 'fluxos conversacionais', 'UX writing', 'identidade visual', 'rebranding', 'embalagem', 'logotipo', 'ícones', 'ilustração'],
+    en: ['product design', 'UX/UI', 'conversational flows', 'UX writing', 'visual identity', 'rebranding', 'packaging', 'logotype', 'icons', 'illustration'],
   },
 
   contact: {

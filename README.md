@@ -93,7 +93,6 @@ Tudo o que não veio pronto do Behance está marcado no código com `draft` ou `
 - [ ] **Healthy Creatives** — as três primeiras seções são o texto do post dele (em inglês; o PT é tradução, em primeira pessoa como no post). A seção "o sistema." e a paleta (roxo `#3B1E8C`, azul-tinta `#23279A`) saíram das fotos (`draft: true`).
 - [ ] **Fotos do Healthy Creatives em maior resolução** — sem login o LinkedIn só entrega 800px para 7 delas (ver `conteudo/linkedin/projeto.md`); se o Eric mandar os arquivos originais, é só substituir em `conteudo/linkedin/imagens/` com o mesmo nome.
 - [ ] **Nota "como eu trabalho."** — é uma leitura do método que se repete nos cases do Behance (`src/data/notes.ts`).
-- [ ] **Frase do "Sobre"** — "pega marcas que explicam demais…" (`about.intro` em `src/i18n/strings.ts`).
 - [ ] **Traduções para o inglês** de todos os textos dos cases.
 - [ ] **Instagram** — o link aponta para `@oericmac`, tirado da capa do Kozok.
 

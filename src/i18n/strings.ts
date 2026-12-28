@@ -127,12 +127,28 @@ export const strings = {
   'about.tools': { pt: 'Ferramentas', en: 'Tools' },
   'about.does': { pt: 'Faz', en: 'Does' },
   'about.since': { pt: 'No Behance desde', en: 'On Behance since' },
-  'about.intro': {
-    pt: 'UI/UX Designer. Também desenha identidades visuais: pega marcas que explicam demais e dá a elas um sistema que se reconhece de longe.',
-    en: 'UI/UX Designer. He also designs visual identities: he takes brands that over-explain themselves and gives them a system you recognise from afar.',
+  'about.lead': {
+    pt: 'Desenho produtos digitais e marcas que funcionam na vida de clientes reais.',
+    en: 'I design digital products and brands that work for real customers.',
   },
+  'about.p1': {
+    pt: 'Sou Product Designer e já fiz diversos projetos para a XP Investimentos: jornadas, interfaces e fluxos conversacionais no WhatsApp, do problema à entrega para o time de desenvolvimento.',
+    en: 'I’m a Product Designer and have worked on a wide range of projects for XP Investimentos: journeys, interfaces and conversational flows on WhatsApp, from the problem to developer handoff.',
+  },
+  'about.p2': {
+    pt: 'Também crio identidades visuais e embalagens. Para o seu projeto, isso significa uma pessoa só cuidando da marca e do produto, com o mesmo critério nos dois.',
+    en: 'I also create visual identities and packaging. For your project, that means one person looking after both brand and product, with the same standard for each.',
+  },
+  'about.p3': {
+    pt: 'Tem um projeto em mente? Me conte o que precisa resolver.',
+    en: 'Have a project in mind? Tell me what you need to solve.',
+  },
+  'about.stat1': { pt: '+3 milhões', en: '3 million+' },
+  'about.stat1Label': { pt: 'de clientes impactados', en: 'customers reached' },
+  'about.stat2': { pt: 'R$ milhões', en: 'R$ millions' },
+  'about.stat2Label': { pt: 'alocados com apoio dos projetos', en: 'invested with help from my projects' },
   'about.projects': { pt: 'Ver projetos', en: 'See projects' },
-  'about.contact': { pt: 'Falar com o Eric', en: 'Talk to Eric' },
+  'about.contact': { pt: 'Conversar sobre um projeto', en: 'Discuss a project' },
 
   // contato
   'contact.to': { pt: 'Para', en: 'To' },
