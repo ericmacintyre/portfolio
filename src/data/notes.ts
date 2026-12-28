@@ -64,8 +64,8 @@ export const notes: Note[] = [
     date: '2026-09-22',
     paragraphs: [
       {
-        pt: 'Este Mac é o portfólio do Eric. As linhas do papel de parede vêm do banner dele no Behance: uma cápsula e um círculo desenhados em contornos.',
-        en: 'This Mac is Eric’s portfolio. The wallpaper lines come from his Behance banner: a capsule and a circle drawn in contours.',
+        pt: 'Este Mac é o portfólio do Eric. O papel de parede é um gradiente em roxo e grafite, as cores dele.',
+        en: 'This Mac is Eric’s portfolio. The wallpaper is a gradient in purple and graphite, his colours.',
       },
       {
         pt: 'Cada marca tem a sua cor. Quando um projeto está em foco, o fundo inteiro assume a cor dele: roxo Healthy Creatives, azul Kozok, verde Tecinsoles, verde-petróleo Raízes.',

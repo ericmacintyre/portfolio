@@ -76,7 +76,6 @@
   --shadow-window-idle: 0 0 0 0.5px rgba(0, 0, 0, 0.16), 0 14px 40px -12px rgba(20, 10, 50, 0.22);
   --shadow-float: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 16px 40px -8px rgba(20, 10, 50, 0.28);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 0.5px rgba(255, 255, 255, 0.5);
-  --wall-alpha: 0.5;
   color-scheme: light;
 }
 
@@ -106,6 +105,5 @@
   --shadow-float: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.7),
     0 18px 50px -10px rgba(0, 0, 0, 0.7);
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
-  --wall-alpha: 0.9;
   color-scheme: dark;
 }

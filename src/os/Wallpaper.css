@@ -10,13 +10,35 @@
    só recalculam o desfoque quando algo muda, e não a cada quadro. Por isso a luz e
    a troca de cor só mexem em transform e opacity, que não repintam nada. */
 .wallpaper__scene,
-.wallpaper__tint {
+.wallpaper__tint,
+.wallpaper__grain {
   position: absolute;
   inset: 0;
 }
 
+/* Tudo sai de --wall-line, então o gradiente assume a cor do projeto em foco. */
+.wallpaper__scene {
+  --wall-glow: color-mix(in oklab, var(--wall-line) 72%, #fff);
+  --wall-deep: color-mix(in oklab, var(--wall-line) 62%, #000);
+}
+
+/* tema claro: névoa pálida, para os nomes dos ícones seguirem legíveis */
 .wallpaper__tint {
-  background: radial-gradient(120% 70% at 50% 110%, color-mix(in srgb, var(--wall-line) 22%, transparent), transparent 60%);
+  background:
+    radial-gradient(60% 55% at 88% 6%, color-mix(in oklab, var(--wall-glow) 38%, transparent), transparent 100%),
+    radial-gradient(75% 70% at 4% 100%, color-mix(in oklab, var(--wall-line) 34%, transparent), transparent 100%),
+    radial-gradient(70% 55% at 70% 108%, color-mix(in oklab, var(--wall-glow) 44%, transparent), transparent 100%),
+    linear-gradient(160deg, #fff -20%, var(--desk) 45%, var(--desk-2));
+}
+
+/* tema escuro: grafite em cima, roxo subindo de baixo */
+:root[data-theme='dark'] .wallpaper__tint {
+  background:
+    radial-gradient(48% 42% at 74% 104%, color-mix(in oklab, var(--wall-glow) 62%, transparent), transparent 100%),
+    radial-gradient(85% 72% at 58% 112%, color-mix(in oklab, var(--wall-line) 78%, transparent), transparent 100%),
+    radial-gradient(62% 80% at -4% 78%, color-mix(in oklab, var(--wall-deep) 85%, transparent), transparent 100%),
+    radial-gradient(58% 60% at 104% 8%, color-mix(in oklab, var(--wall-deep) 60%, transparent), transparent 100%),
+    linear-gradient(165deg, var(--desk), var(--desk-2));
 }
 
 .wallpaper__scene--in {
@@ -30,18 +52,7 @@
   }
 }
 
-.wallpaper__lines {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: var(--wall-line);
-  stroke-width: 1px;
-  opacity: calc(var(--wall-alpha) * 0.42);
-}
-
-/* a lanterna: um quadrado do tamanho da luz, com a máscara fixa no centro */
+/* o brilho sob o cursor */
 .wallpaper__lit {
   --lamp: 58vmin;
   position: absolute;
@@ -49,47 +60,22 @@
   left: 0;
   width: var(--lamp);
   height: var(--lamp);
-  overflow: hidden;
   will-change: transform;
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 100%);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--wall-line) 26%, transparent),
+    color-mix(in oklab, var(--wall-line) 9%, transparent) 50%,
+    transparent
+  );
 }
 
-.wallpaper__lit.is-gliding,
-.wallpaper__lit.is-gliding .wallpaper__lit-inner {
+.wallpaper__lit.is-gliding {
   transition: transform 0.9s var(--ease-out);
 }
 
-/* os contornos dentro dela têm o tamanho da tela e andam ao contrário */
-.wallpaper__lit-inner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  will-change: transform;
-}
-
-.wallpaper__lines--lit {
-  stroke: color-mix(in srgb, var(--wall-line) 70%, #fff);
-  stroke-width: 1.4px;
-  opacity: 1;
-}
-
-:root:not([data-theme='dark']) .wallpaper__lines--lit {
-  stroke: var(--wall-line);
-}
-
-.wallpaper__vignette {
-  position: absolute;
-  inset: 0;
+/* grão quase invisível: evita as faixas que gradientes escuros mostram em 8 bits */
+.wallpaper__grain {
   pointer-events: none;
-  background: radial-gradient(140% 100% at 50% 40%, transparent 55%, color-mix(in srgb, var(--desk-2) 85%, transparent));
-}
-
-/* no celular a tela é pequena e fica quase toda à mostra: o brilho da cor sobe mais */
-.phone .wallpaper__tint {
-  background:
-    radial-gradient(140% 60% at 50% 105%, color-mix(in srgb, var(--wall-line) 34%, transparent), transparent 65%),
-    radial-gradient(90% 40% at 0% 0%, color-mix(in srgb, var(--wall-line) 14%, transparent), transparent 70%);
+  opacity: 0.05;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
