@@ -1,30 +1,22 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLang, type L } from '../i18n'
 import { useReducedMotion } from '../os/settings'
-import { Dotted } from '../lib/Dotted'
 import { Carousel } from './Carousel'
 import { IPhone } from './IPhone'
-import './ChatDemo.css'
+import { broker, ChatBar, DemoStage, Reply, Time, Typing, useFollow } from './chat'
 
 // Simulação do fluxo de reinvestimento. As mensagens seguem o fluxo original; o nome da
 // empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
 // Não trocar por dados reais.
 
 const ui = {
-  title: { pt: 'Teste o fluxo.', en: 'Try the flow.' },
   lead: { pt: 'Este protótipo é interativo: toque nos botões da conversa, como o cliente faria.', en: 'This prototype is interactive: tap the buttons in the chat, as a customer would.' },
-  notesTitle: { pt: 'O que observar', en: 'What to look for' },
-  broker: { pt: 'Corretora de investimentos', en: 'Investment broker' },
-  sub: { pt: 'Conta comercial', en: 'Business account' },
-  verified: { pt: 'Conta verificada', en: 'Verified account' },
   today: { pt: 'Hoje', en: 'Today' },
-  restart: { pt: 'Recomeçar conversa', en: 'Restart chat' },
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
-  typing: { pt: 'Digitando…', en: 'Typing…' },
   offersLabel: { pt: 'Opções de investimento', en: 'Investment options' },
   notice: {
-    pt: 'Simulação: nome da empresa ocultado; produtos, taxas, datas e valores fictícios. Não é oferta de investimento.',
-    en: 'Simulation: company name hidden; products, rates, dates and amounts are fictional. Not an investment offer.',
+    pt: 'Isto é uma simulação: nada aqui é real. O projeto existe, mas nomes, produtos, taxas, datas e valores foram ocultados ou inventados. Não é oferta de investimento.',
+    en: 'This is a simulation: nothing here is real. The project exists, but names, products, rates, dates and amounts were hidden or made up. Not an investment offer.',
   },
   matured: { pt: 'SUA RENDA FIXA VENCEU!', en: 'YOUR FIXED INCOME HAS MATURED!' },
   yes: { pt: 'Sim, por favor', en: 'Yes, please' },
@@ -135,18 +127,7 @@ export function ChatDemo() {
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
-  // rola só a conversa, nunca a página do case: a resposta do cliente vai para o topo e,
-  // se o que veio depois não couber, desce até o fim, como no WhatsApp
-  useEffect(() => {
-    const el = log.current
-    if (!el || msgs.length === 1) return
-    const mine = el.querySelectorAll<HTMLElement>('.chat__msg--user')
-    const last = mine[mine.length - 1]
-    const end = el.querySelector<HTMLElement>('.chat__pad')
-    if (!last || !end) return
-    const top = Math.max(last.offsetTop - 12, end.offsetTop - el.clientHeight + 4)
-    el.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
-  }, [msgs, typing, reduced])
+  useFollow(log, msgs.length > 1, msgs, typing)
 
   function act(id: string, a: Action, text: L, quote: L) {
     if (typing) return
@@ -177,47 +158,14 @@ export function ChatDemo() {
   const answered = msgs.length > 1
 
   const button = (id: string, a: Action, text: L, quote: L, about?: string): ReactNode => (
-    <button type="button" className="chat__reply" disabled={typing || used.includes(id)} onClick={() => act(id, a, text, quote)}>
-      <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M8 2.5L2.5 7.5 8 12.5M3 7.5h9c3.5 0 5.5 1.5 5.5 6" /></svg>
-      {text[lang]}
-      {about && <span className="sr-only"> {about}</span>}
-    </button>
+    <Reply text={text} about={about} disabled={typing || used.includes(id)} onClick={() => act(id, a, text, quote)} />
   )
 
   return (
-    <section className="demo" aria-labelledby="demo-title">
-      <div className="demo__side">
-        <h2 id="demo-title" className="eyebrow case__h">
-          <Dotted>{ui.title[lang]}</Dotted>
-        </h2>
-        <p className="demo__lead">{ui.lead[lang]}</p>
-        <h3>{ui.notesTitle[lang]}</h3>
-        <ol>
-          {notes.map((n) => (
-            <li key={n.en}>{n[lang]}</li>
-          ))}
-        </ol>
-      </div>
-
-      <figure className="demo__stage">
+    <DemoStage lead={ui.lead} notes={notes} notice={ui.notice} onRestart={restart}>
         <IPhone>
           <div className="chat">
-          <header className="chat__bar" inert={platform !== null}>
-            <svg className="chat__ic chat__back" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7" /></svg>
-            <span className="chat__avatar" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8M15 7h5v5" /></svg>
-            </span>
-            <span className="chat__who">
-              <strong>
-                {ui.broker[lang]}
-                <svg viewBox="0 0 24 24" role="img" aria-label={ui.verified[lang]}>
-                  <path fill="#0a8dff" d="M12 1l2.7 2.3 3.5-.3 1.1 3.3 3 1.9-.9 3.4.9 3.4-3 1.9-1.1 3.3-3.5-.3L12 22.2l-2.7-2.3-3.5.3-1.1-3.3-3-1.9.9-3.4-.9-3.4 3-1.9L5.8 3l3.5.3z" />
-                  <path d="M7.5 12l3 3 6-6.3" fill="none" stroke="#fff" strokeWidth="2.2" />
-                </svg>
-              </strong>
-              <small>{typing ? ui.typing[lang] : ui.sub[lang]}</small>
-            </span>
-          </header>
+          <ChatBar typing={typing} inert={platform !== null} />
 
           {platform !== null && <Platform first={platform} onBack={() => setPlatform(null)} />}
 
@@ -229,7 +177,7 @@ export function ChatDemo() {
                   return (
                     <div key={i} className="chat__msg chat__msg--user">
                       <p className="chat__quote">
-                        <strong>{ui.broker[lang]}</strong>
+                        <strong>{broker[lang]}</strong>
                         <span>{m.quote[lang]}</span>
                       </p>
                       <p>{m.text[lang]}</p>
@@ -288,13 +236,7 @@ export function ChatDemo() {
                   )
               }
             })}
-            {typing && (
-              <div className="chat__msg chat__typing" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </div>
-            )}
+            {typing && <Typing />}
             {/* espaço para a última resposta poder subir até o topo */}
             {answered && <div className="chat__pad" aria-hidden="true" />}
           </div>
@@ -310,23 +252,7 @@ export function ChatDemo() {
           </div>
           </div>
         </IPhone>
-        <button type="button" className="demo__restart" onClick={restart}>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v2.700h2.700" /></svg>
-          {ui.restart[lang]}
-        </button>
-        <figcaption>{ui.notice[lang]}</figcaption>
-      </figure>
-    </section>
-  )
-}
-
-/** Hora da mensagem; `read` mostra os dois tiques azuis de lida. */
-function Time({ read }: { read?: boolean }) {
-  return (
-    <span className="chat__time" aria-hidden="true">
-      9:41
-      {read && <svg viewBox="0 0 18 11"><path d="M1 6l3.5 3.5L11 2M7.5 8.5l1 1L15.5 2" /></svg>}
-    </span>
+    </DemoStage>
   )
 }
 
