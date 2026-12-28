@@ -16,11 +16,11 @@ export const profile = {
     en: ['freelance', 'full-time', 'remote', 'relocation'],
   },
   toolGroups: [
-    { label: { pt: 'produto e UX', en: 'product & UX' }, items: ['Figma', 'FigJam', 'Figma Make'] },
-    { label: { pt: 'conversacional e dados', en: 'conversational & data' }, items: ['Blip', 'Databricks'] },
-    { label: { pt: 'marca e imagem', en: 'brand & image' }, items: ['Illustrator', 'Photoshop'] },
+    { label: { pt: 'Produto e UX', en: 'Product & UX' }, items: ['Figma', 'FigJam', 'Figma Make'] },
+    { label: { pt: 'Conversacional e dados', en: 'Conversational & data' }, items: ['Blip', 'Databricks'] },
+    { label: { pt: 'Marca e imagem', en: 'Brand & image' }, items: ['Illustrator', 'Photoshop'] },
     {
-      label: { pt: 'inteligência artificial', en: 'artificial intelligence' },
+      label: { pt: 'Inteligência artificial', en: 'Artificial intelligence' },
       items: ['Claude', 'Claude Code', 'ChatGPT', 'Gemini', 'Midjourney', 'Adobe Firefly', 'Higgsfield', 'Kling'],
     },
   ],

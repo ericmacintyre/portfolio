@@ -13,76 +13,84 @@ export function About() {
   const { mobile } = useShell()
 
   const rows = [
-    { k: t('about.role'), v: profile.role[lang] },
-    { k: t('about.based'), v: profile.city[lang] },
     { k: t('about.education'), v: profile.education[lang] },
-    { k: t('about.open'), v: profile.availability[lang].join(' · ') },
-    { k: t('about.does'), v: profile.disciplines[lang].join(' · ') },
+    { k: t('about.open'), v: profile.availability[lang].join(', ') },
+    { k: t('about.does'), v: profile.disciplines[lang].join(', ') },
     { k: t('about.since'), v: String(profile.behanceSince) },
   ]
 
   return (
     <div className={`about${mobile ? ' about--mobile' : ''}`} data-drag>
-      <div className="about__portrait">
-        <svg className="about__logo" viewBox={`0 0 ${LOGO_W} ${LOGO_H}`} aria-hidden="true">
-          {LOGO_PATHS.map((d, i) => (
-            <path key={i} d={d} />
-          ))}
-        </svg>
-        <img src={avatarUrl} width={276} height={276} alt={lang === 'pt' ? 'Retrato do Eric Macintyre' : 'Portrait of Eric Macintyre'} />
-      </div>
-
-      <div className="about__info">
-        <h1 className="about__name">
-          eric{' '}
-          <br />
-          macintyre<span>.</span>
-        </h1>
-        <p className="about__lead">{t('about.lead')}</p>
-        <dl className="about__stats">
-          <div>
-            <dt>{t('about.stat1Label')}</dt>
-            <dd>{t('about.stat1')}</dd>
+      <article className="about__page">
+        <header className="about__head">
+          <div className="about__portrait">
+            <svg className="about__logo" viewBox={`0 0 ${LOGO_W} ${LOGO_H}`} aria-hidden="true">
+              {LOGO_PATHS.map((d, i) => (
+                <path key={i} d={d} />
+              ))}
+            </svg>
+            <img src={avatarUrl} width={276} height={276} alt={lang === 'pt' ? 'Retrato do Eric Macintyre' : 'Portrait of Eric Macintyre'} />
           </div>
-        </dl>
-        <div className="about__intro">
+          <div>
+            <h1 className="about__name">
+              eric{' '}
+              <br />
+              macintyre<span>.</span>
+            </h1>
+            <p className="about__role">
+              {profile.role[lang]} · {profile.city[lang]}
+            </p>
+          </div>
+        </header>
+
+        <section className="about__intro">
+          <p className="about__lead">{t('about.lead')}</p>
+          <p className="about__stat">
+            <strong>{t('about.stat1')}</strong> <span>{t('about.stat1Label')}</span>
+          </p>
           <p>{t('about.p1')}</p>
           <p>{t('about.p2')}</p>
           <p className="about__cta">{t('about.p3')}</p>
-        </div>
-
-        <div className="about__actions" data-nodrag>
-          <button type="button" className="btn btn--primary" onClick={() => openApp('contact')}>
-            {t('about.contact')}
-          </button>
-          <button type="button" className="btn" onClick={() => openApp('projects')}>
-            {t('about.projects')}
-          </button>
-        </div>
-
-        <dl className="about__specs">
-          {rows.map((r) => (
-            <div key={r.k}>
-              <dt>{r.k}</dt>
-              <dd>{r.v}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <section className="about__tools" aria-labelledby="about-tools">
-          <h2 id="about-tools">{t('about.tools').toLowerCase()}<span>.</span></h2>
-          {profile.toolGroups.map((g) => (
-            <div key={g.label.en}>
-              <h3>{g.label[lang]}</h3>
-              <ul>
-                {g.items.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="about__actions" data-nodrag>
+            <button type="button" className="btn btn--primary" onClick={() => openApp('contact')}>
+              {t('about.contact')}
+            </button>
+            <button type="button" className="btn" onClick={() => openApp('projects')}>
+              {t('about.projects')}
+            </button>
+          </div>
         </section>
-      </div>
+
+        <section className="about__section" aria-labelledby="about-profile">
+          <h2 id="about-profile">{t('about.profile')}<span>.</span></h2>
+          <dl className="about__rows">
+            {rows.map((r) => (
+              <div key={r.k}>
+                <dt>{r.k}</dt>
+                <dd>{r.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="about__section" aria-labelledby="about-tools">
+          <h2 id="about-tools">{t('about.tools').toLowerCase()}<span>.</span></h2>
+          <dl className="about__rows about__rows--tools">
+            {profile.toolGroups.map((g) => (
+              <div key={g.label.en}>
+                <dt>{g.label[lang]}</dt>
+                <dd>
+                  <ul>
+                    {g.items.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </article>
     </div>
   )
 }

@@ -120,12 +120,11 @@ export const strings = {
   'case.imageOf': { pt: '{i} de {n}', en: '{i} of {n}' },
 
   // sobre
-  'about.role': { pt: 'Cargo', en: 'Role' },
-  'about.based': { pt: 'Local', en: 'Based in' },
+  'about.profile': { pt: 'perfil', en: 'profile' },
   'about.open': { pt: 'Aberto a', en: 'Open to' },
   'about.education': { pt: 'Formação', en: 'Education' },
   'about.tools': { pt: 'Ferramentas', en: 'Tools' },
-  'about.does': { pt: 'Faz', en: 'Does' },
+  'about.does': { pt: 'Especialidades', en: 'Skills' },
   'about.since': { pt: 'No Behance desde', en: 'On Behance since' },
   'about.lead': {
     pt: 'Desenho produtos digitais e marcas que funcionam na vida de clientes reais.',
