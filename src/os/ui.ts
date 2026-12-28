@@ -1,12 +1,17 @@
 import { create } from 'zustand'
 
+export type ContactTab = 'schedule' | 'write'
+
 type Toast = { id: number; title: string; body?: string }
 
 type UI = {
   spotlight: boolean
   controlCenter: boolean
   booting: boolean
+  /** aba aberta no Contato */
+  contactTab: ContactTab
   toasts: Toast[]
+  setContactTab: (v: ContactTab) => void
   setSpotlight: (v: boolean) => void
   setControlCenter: (v: boolean) => void
   setBooting: (v: boolean) => void
@@ -21,7 +26,9 @@ export const useUI = create<UI>()((set, get) => ({
   controlCenter: false,
   // o boot inicial é a tela do index.html; este estado só liga no "Reiniciar…"
   booting: false,
+  contactTab: 'schedule',
   toasts: [],
+  setContactTab: (contactTab) => set({ contactTab }),
   setSpotlight: (spotlight) => set({ spotlight, controlCenter: false }),
   setControlCenter: (controlCenter) => set({ controlCenter, spotlight: false }),
   setBooting: (booting) => set({ booting }),

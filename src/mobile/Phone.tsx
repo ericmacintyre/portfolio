@@ -7,7 +7,7 @@ import { Wallpaper } from '../os/Wallpaper'
 import { useWindows, topWindow, type AppId } from '../os/windows'
 import { ShellProvider } from '../os/Window'
 import { useReducedMotion } from '../os/settings'
-import { openApp, openProject } from '../os/actions'
+import { openApp, openContact, openProject, whatsappHref } from '../os/actions'
 import { Toasts } from '../os/Desktop'
 import { AppContent, windowTitle, appMeta } from '../apps/registry'
 import { AppIcon, FolderIcon, type IconName } from '../brand/icons'
@@ -140,6 +140,27 @@ function HomeScreen() {
           <p className="pwidget__role">
             {profile.name} · {profile.role[lang]}
           </p>
+          <div className="pwidget__actions">
+          <button
+            type="button"
+            className="btn btn--primary pwidget__cta"
+            onClick={(e) => {
+              rememberTap(e)
+              openContact('schedule')
+            }}
+          >
+            {t('widget.talk')}
+          </button>
+          <a
+            className="btn btn--whats pwidget__cta"
+            href={whatsappHref(t('contact.body'))}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('widget.whatsapp')}
+          >
+            {t('app.whatsapp')}
+          </a>
+          </div>
         </section>
 
         <ul className="home__grid">
@@ -178,6 +199,9 @@ function HomeScreen() {
       <nav className="home__dock" aria-label="Dock">
         <a className="tile" href={profile.contact.phoneHref} aria-label={`${t('app.phone')} ${profile.contact.phoneDisplay}`}>
           <AppIcon name="phone" size={64} />
+        </a>
+        <a className="tile" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer" aria-label={t('widget.whatsapp')}>
+          <AppIcon name="whatsapp" size={64} />
         </a>
         <TileButton tile={{ kind: 'app', app: 'contact', icon: 'contact' }} bare />
         <TileButton tile={{ kind: 'app', app: 'projects', icon: 'projects' }} bare />

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useUI, copyText } from './ui'
 import { useSettings, useResolvedTheme } from './settings'
-import { openApp, openProject, openExternal, links } from './actions'
+import { openApp, openContact, openProject, openExternal, links } from './actions'
 import { useT, useLang } from '../i18n'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
@@ -68,6 +68,14 @@ function Panel() {
     for (const [label, icon, kw, run] of apps) r.push({ id: `a-${icon}`, group: 'apps', label, icon: { kind: 'app', name: icon }, keywords: `${label} ${kw}`, run })
     r.push(
       {
+        id: 'x-schedule',
+        group: 'actions',
+        label: t('contact.tabSchedule'),
+        icon: { kind: 'app', name: 'contact' },
+        keywords: 'agendar agenda marcar horario reuniao conversa schedule book call meeting calendar time',
+        run: () => openContact('schedule'),
+      },
+      {
         id: 'x-email',
         group: 'actions',
         label: t('spot.copyEmail'),
@@ -104,7 +112,7 @@ function Panel() {
 
   const results = useMemo(() => {
     const tokens = norm(q).split(/\s+/).filter(Boolean)
-    if (!tokens.length) return all.filter((r) => r.group === 'projects' || r.id === 'a-contact' || r.id === 'a-about')
+    if (!tokens.length) return all.filter((r) => r.group === 'projects' || r.id === 'a-contact' || r.id === 'x-schedule' || r.id === 'a-about')
     return all.filter((r) => {
       const hay = norm(`${r.label} ${r.sub ?? ''} ${r.keywords}`)
       return tokens.every((tk) => hay.includes(tk))
