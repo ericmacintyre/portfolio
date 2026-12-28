@@ -183,12 +183,12 @@ export const projects: Project[] = [
     cover: {
       key: 'consorcio-capa',
       alt: {
-        pt: 'Capa: três celulares com a conversa do consórcio, da escolha do tipo às propostas e ao especialista, sobre um degradê dourado.',
-        en: 'Cover: three phones showing the purchase plan chat, from choosing a type to the offers and the specialist, over a golden gradient.',
+        pt: 'Capa: uma mão segura um iPhone com uma proposta fictícia de consórcio no WhatsApp, sobre um degradê dourado.',
+        en: 'Cover: a hand holds an iPhone showing a fictional purchase plan offer on WhatsApp, over a golden gradient.',
       },
     },
     hero: 'consorcio-larga',
-    coverBg: '#6b430b',
+    coverBg: '#5a3809',
     demo: 'consorcio',
     sections: [
       {
@@ -250,19 +250,19 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
+        key: 'consorcio-mockup',
+        pair: true,
+        alt: {
+          pt: 'Mão segurando um iPhone com o carrossel de propostas fictícias para um imóvel, com crédito, prazo e parcela.',
+          en: 'A hand holding an iPhone with a carousel of fictional property offers, with credit, term and installment.',
+        },
+      },
+      {
         key: 'consorcio-opcoes',
         pair: true,
         alt: {
           pt: 'Lista de opções aberta sobre a conversa, com Imóveis e Veículos.',
           en: 'Options list open over the chat, with Property and Vehicles.',
-        },
-      },
-      {
-        key: 'consorcio-propostas',
-        pair: true,
-        alt: {
-          pt: 'Carrossel de propostas fictícias para um imóvel, com crédito, prazo e parcela.',
-          en: 'Carousel of fictional property offers, with credit, term and installment.',
         },
       },
       {

@@ -24,6 +24,7 @@ const ui = {
   },
   today: { pt: 'Hoje', en: 'Today' },
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
+  begin: { pt: 'Quero simular um consórcio', en: 'Simulate a purchase plan' },
   choose: { pt: 'Escolher opção', en: 'Choose an option' },
   close: { pt: 'Fechar', en: 'Close' },
   message: { pt: 'Mensagem', en: 'Message' },
@@ -131,6 +132,7 @@ export function parseAmount(text: string): number | null {
 type Msg =
   | { kind: 'user'; text: L; more?: L; quote?: L[] }
   | { kind: 'text'; text: L }
+  | { kind: 'hello' }
   | { kind: 'types' }
   | { kind: 'offers'; list: Offer[] }
   | { kind: 'end' }
@@ -142,11 +144,7 @@ const chooseText: L = { pt: 'Para começar, escolha o tipo de consórcio que voc
 const start: Msg[] = [
   { kind: 'user', text: { pt: 'Oi', en: 'Hi' } },
   says('Olá! Sou o assistente virtual da corretora.', 'Hello! I’m the broker’s virtual assistant.'),
-  says(
-    'Notei que você já abriu sua conta, mas ainda não começou a investir. Por aqui, você pode encontrar produtos de investimento para montar sua carteira.',
-    'I noticed you’ve opened your account but haven’t started investing yet. Here you can find investment products to build your portfolio.',
-  ),
-  says('Como posso te ajudar hoje?', 'How can I help you today?'),
+  { kind: 'hello' },
 ]
 
 const handoff: Msg[] = [
@@ -158,6 +156,8 @@ const handoff: Msg[] = [
   says('Lembre-se, a qualquer momento você pode enviar “sair” para finalizar o atendimento.', 'Remember, you can send “exit” at any time to end the conversation.'),
 ]
 
+const helloText: L = { pt: 'Como posso te ajudar hoje?', en: 'How can I help you today?' }
+
 /** Em que ponto a conversa espera texto digitado; nos outros, ela anda pelos botões. */
 type Phase = 'start' | 'type' | 'value' | 'offers' | 'human' | 'done'
 
@@ -167,7 +167,7 @@ export function ConsorcioDemo() {
   const [msgs, setMsgs] = useState<Msg[]>(start)
   const [phase, setPhase] = useState<Phase>('start')
   const [kind, setKind] = useState<Kind>('home')
-  const [draft, setDraft] = useState(suggestion.start[lang])
+  const [draft, setDraft] = useState('')
   // como no WhatsApp: só o botão já tocado apaga, os outros continuam valendo
   const [used, setUsed] = useState<string[]>([])
   const [typing, setTyping] = useState(false)
@@ -200,6 +200,12 @@ export function ConsorcioDemo() {
     step(0)
   }
 
+  function begin() {
+    if (typing) return
+    setUsed((u) => [...u, 'begin'])
+    say({ kind: 'user', text: ui.begin, quote: [helloText] }, [[{ kind: 'types' }]], 'type')
+  }
+
   function pick(k: Kind) {
     setSheet(false)
     setKind(k)
@@ -218,7 +224,6 @@ export function ConsorcioDemo() {
     const text = draft.trim()
     if (!text || typing) return
     const mine: Msg = { kind: 'user', text: same(text) }
-    if (phase === 'start') return say(mine, [[{ kind: 'types' }]], 'type')
     if (phase === 'human') {
       if (/^["“]?(sair|exit)["”]?[.!]?$/i.test(text)) return say(mine, [[{ kind: 'end' }]], 'done')
       return say(
@@ -287,11 +292,11 @@ export function ConsorcioDemo() {
     setMsgs(start)
     setUsed([])
     setPhase('start')
-    setDraft(suggestion.start[lang])
+    setDraft('')
     log.current?.scrollTo({ top: 0 })
   }
 
-  const writing = !typing && (phase === 'start' || phase === 'value' || phase === 'human')
+  const writing = !typing && (phase === 'value' || phase === 'human')
 
   return (
     <DemoStage lead={ui.lead} notes={notes} notice={ui.notice} onRestart={restart}>
@@ -326,6 +331,14 @@ export function ConsorcioDemo() {
                         <Rich>{m.text[lang]}</Rich>
                       </p>
                       <Time />
+                    </div>
+                  )
+                case 'hello':
+                  return (
+                    <div key={i} className="chat__msg chat__msg--actions">
+                      <p>{helloText[lang]}</p>
+                      <Time />
+                      <Reply text={ui.begin} disabled={typing || used.includes('begin')} onClick={begin} />
                     </div>
                   )
                 case 'types':
@@ -397,7 +410,6 @@ export function ConsorcioDemo() {
 }
 
 const suggestion = {
-  start: { pt: 'Quero simular um consórcio', en: 'I want to simulate a purchase plan' },
   human: { pt: 'Sair', en: 'Exit' },
 } satisfies Record<string, L>
 
