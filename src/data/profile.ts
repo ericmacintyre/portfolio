@@ -32,7 +32,7 @@ export const profile = {
   // Agendamento (aba "Agendar conversa" do Contato). `endpoint` é a URL do Apps Script
   // publicado na conta do Eric; vazio, a aba vira sugestão de horário. Ver agenda/README.md.
   booking: {
-    endpoint: '' as string,
+    endpoint: 'https://script.google.com/macros/s/AKfycbxCeQFP2Ux0IZilX6AR_m5gXcdaw19Gn9-hA8mlrhIEAncGE22JTYMLnHVBRgYudD42/exec' as string,
     startHour: 9,
     endHour: 18,
     minutes: 30,

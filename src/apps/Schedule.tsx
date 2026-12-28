@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { profile } from '../data/profile'
+import { whatsappHref } from '../os/actions'
 import { cap, useLang, useT } from '../i18n'
 import type { StringKey } from '../i18n/strings'
 import { Dotted } from '../lib/Dotted'
@@ -140,11 +141,8 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
     return !bad
   }
 
-  function suggest(via: 'whatsapp' | 'mail') {
-    if (!validate()) return
-    const text = [
-      t('book.draft', { name: form.name.trim(), when: when(slot!).replace(/^./, (ch) => (lang === 'pt' ? ch.toLowerCase() : ch)) }),
-      '',
+  const details = () =>
+    [
       form.message.trim(),
       '',
       ...[
@@ -156,7 +154,13 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
         .filter(([, v]) => v)
         .map(([k, v]) => `${k}: ${v}`),
     ].join('\n')
-    if (via === 'whatsapp') window.open(`${c.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
+  // no meio da frase, em português, o dia da semana volta a ser minúsculo
+  const inline = (ms: number) => when(ms).replace(/^./, (ch) => (lang === 'pt' ? ch.toLowerCase() : ch))
+
+  function suggest(via: 'whatsapp' | 'mail') {
+    if (!validate()) return
+    const text = `${t('book.draft', { name: form.name.trim(), when: inline(slot!) })}\n\n${details()}`
+    if (via === 'whatsapp') window.open(whatsappHref(text), '_blank', 'noopener,noreferrer')
     else window.location.href = `mailto:${c.email}?subject=${encodeURIComponent(t('contact.tabSchedule'))}&body=${encodeURIComponent(text)}`
   }
 
@@ -200,9 +204,18 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
         <p className="sched__when">{when(status.slot)}</p>
         <p>{yours ? t('book.yours', { when: yours }) : t('book.zone')}</p>
         <p>{t('book.doneLead', { email: status.email })}</p>
+        <p>{t('book.doneWhats')}</p>
         <div className="mail__actions">
+          <a
+            className="btn btn--primary btn--whats"
+            href={whatsappHref(`${t('book.confirmed', { name: form.name.trim(), when: inline(status.slot) })}\n\n${details()}`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('book.whats')}
+          </a>
           {status.meet && (
-            <a className="btn btn--primary" href={status.meet} target="_blank" rel="noopener noreferrer">
+            <a className="btn" href={status.meet} target="_blank" rel="noopener noreferrer">
               {t('book.meet')}
             </a>
           )}

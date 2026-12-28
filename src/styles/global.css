@@ -185,6 +185,10 @@ ol {
   mask: url('../brand/whatsapp.svg') center / contain no-repeat;
 }
 
+.btn--primary.btn--whats::before {
+  background: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

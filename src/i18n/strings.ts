@@ -227,6 +227,12 @@ export const strings = {
   'book.errSend': { pt: 'Não consegui confirmar se a conversa foi marcada. Veja se o convite chegou no seu e-mail antes de tentar de novo.', en: 'I couldn’t confirm whether the call was booked. Check your email for an invite before trying again.' },
   'book.done': { pt: 'Conversa marcada.', en: 'You’re booked.' },
   'book.doneLead': { pt: 'O convite foi para {email}.', en: 'The invite is on its way to {email}.' },
+  'book.doneWhats': { pt: 'Mande também no meu WhatsApp, para combinarmos por lá.', en: 'Send it to my WhatsApp too, so we can keep in touch there.' },
+  'book.whats': { pt: 'Enviar no WhatsApp', en: 'Send on WhatsApp' },
+  'book.confirmed': {
+    pt: 'Oi, Eric! Aqui é {name}. Marquei uma conversa com você pelo portfólio: {when} (horário de São Paulo).',
+    en: 'Hi Eric! This is {name}. I booked a call with you through your portfolio: {when} (São Paulo time).',
+  },
   'book.meet': { pt: 'Abrir o link do Meet', en: 'Open the Meet link' },
   'book.again': { pt: 'Marcar outro horário', en: 'Book another time' },
   'book.draft': {

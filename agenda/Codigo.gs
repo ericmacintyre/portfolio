@@ -73,12 +73,46 @@ function doPost(e) {
     }, 'primary', { conferenceDataVersion: 1, sendUpdates: 'all' });
 
     props.setProperty(hoje, String(feitos + 1));
+    avisarEric(inicio, nome, email, texto(p.phone, 40), texto(p.company, 120), texto(p.site, 200), mensagem, evento);
     return responder({ ok: true, meet: evento.hangoutLink || undefined });
   } catch (err) {
     console.error(err);
     return responder({ ok: false, reason: 'error' });
   } finally {
     trava.releaseLock();
+  }
+}
+
+/** E-mail para o Eric a cada conversa marcada. O visitante já recebe o convite do Google Agenda. */
+function avisarEric(inicio, nome, email, telefone, empresa, site, mensagem, evento) {
+  try {
+    var quando = Utilities.formatDate(new Date(inicio), 'America/Sao_Paulo', "dd/MM/yyyy 'às' HH:mm");
+    var numero = telefone.replace(/\D/g, '');
+    var corpo = [
+      'Nova conversa marcada pelo portfólio.',
+      '',
+      'Quando: ' + quando + ' (horário de São Paulo)',
+      'Nome: ' + nome,
+      'E-mail: ' + email,
+      telefone ? 'Telefone: ' + telefone : null,
+      empresa ? 'Empresa: ' + empresa : null,
+      site ? 'Site: ' + site : null,
+      '',
+      'Assunto: ' + mensagem,
+      '',
+      evento.hangoutLink ? 'Meet: ' + evento.hangoutLink : null,
+      numero.length >= 8 ? 'WhatsApp da pessoa: https://wa.me/' + numero : null,
+      evento.htmlLink ? 'Abrir na agenda: ' + evento.htmlLink : null,
+    ].filter(function (l) { return typeof l === 'string'; }).join('\n');
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(),
+      replyTo: email,
+      name: 'Agenda do portfólio',
+      subject: 'Conversa marcada: ' + nome.replace(/\s+/g, ' ') + ', ' + quando,
+      body: corpo,
+    });
+  } catch (e) {
+    console.error(e); // o evento já existe: falha no aviso não desfaz o agendamento
   }
 }
 
