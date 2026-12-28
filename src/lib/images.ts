@@ -9,7 +9,7 @@ export type Picture = {
 }
 
 const originals = import.meta.glob<Picture>(
-  ['../../conteudo/behance/{imagens,derivados}/*.png', '../../conteudo/linkedin/imagens/*.jpg'],
+  ['../../conteudo/behance/{imagens,derivados}/*.png', '../../conteudo/linkedin/imagens/*.jpg', '../../conteudo/produto/imagens/*.png'],
   {
     query: '?w=480;960;1350&format=avif;webp&withoutEnlargement&as=picture',
     import: 'default',
@@ -18,7 +18,7 @@ const originals = import.meta.glob<Picture>(
 )
 
 const thumbs = import.meta.glob<Picture>(
-  ['../../conteudo/behance/{imagens,derivados}/*.png', '../../conteudo/linkedin/imagens/*.jpg'],
+  ['../../conteudo/behance/{imagens,derivados}/*.png', '../../conteudo/linkedin/imagens/*.jpg', '../../conteudo/produto/imagens/*.png'],
   {
     query: '?w=160;320&format=avif;webp&withoutEnlargement&as=picture',
     import: 'default',

@@ -10,6 +10,7 @@ import { useReducedMotion } from '../os/settings'
 import { Pic } from '../lib/Pic'
 import { picture } from '../lib/images'
 import { Dotted } from '../lib/Dotted'
+import { ChatDemo } from './ChatDemo'
 import './CaseViewer.css'
 
 export function CaseViewer({ slug }: { slug: Project['slug'] }) {
@@ -25,7 +26,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
   const viewable: ProjectImage[] = [p.cover, ...(p.compare ? [p.compare.before, p.compare.after] : []), ...p.gallery]
   const galleryStart = viewable.length - p.gallery.length
-  const linkLabel = t(p.link.kind === 'linkedin' ? 'case.linkedin' : 'case.behance')
+  const linkLabel = t(p.link?.kind === 'linkedin' ? 'case.linkedin' : 'case.behance')
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: 0 })
@@ -62,10 +63,12 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
             <p className="toolbar__sub">{p.tagline[lang]}</p>
           </div>
           <span className="toolbar__spacer" />
-          <a className="tool-btn" href={p.link.url} target="_blank" rel="noopener noreferrer">
-            {linkLabel}
-            <svg viewBox="0 0 16 16"><path d="M6 3.5h6.5V10M12.5 3.5L4 12" /></svg>
-          </a>
+          {p.link && (
+            <a className="tool-btn" href={p.link.url} target="_blank" rel="noopener noreferrer">
+              {linkLabel}
+              <svg viewBox="0 0 16 16"><path d="M6 3.5h6.5V10M12.5 3.5L4 12" /></svg>
+            </a>
+          )}
         </header>
       )}
 
@@ -101,6 +104,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
               </div>
             </section>
             {p.compare && i === p.compare.afterSection && <Compare key={p.slug} compare={p.compare} />}
+            {i === p.demo?.afterSection && <ChatDemo key={lang} />}
           </Fragment>
         ))}
 
@@ -111,6 +115,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           </section>
         )}
 
+        {p.gallery.length > 0 && (
         <section className="case__gallery" aria-labelledby={`apps-${p.slug}`}>
           <h2 id={`apps-${p.slug}`} className="eyebrow case__h">
             <Dotted>{t('case.applications')}</Dotted>
@@ -127,9 +132,10 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
             </button>
           ))}
         </section>
+        )}
 
         <footer className="case__foot">
-          {mobile && (
+          {mobile && p.link && (
             <a className="btn case__behance" href={p.link.url} target="_blank" rel="noopener noreferrer">
               {linkLabel} ↗
             </a>

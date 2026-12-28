@@ -14,7 +14,7 @@ export type ProjectImage = { key: string; alt: L; pair?: true }
 export type Section = { heading: L; body: L[] }
 
 export type Project = {
-  slug: 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
+  slug: 'reinvestir' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
   name: string
   tagline: L
   sector: L
@@ -28,19 +28,92 @@ export type Project = {
   tools: string[]
   fields: L[]
   /** onde o projeto está publicado */
-  link: { kind: 'behance' | 'linkedin'; url: string }
+  link?: { kind: 'behance' | 'linkedin'; url: string }
   cover: ProjectImage
   /** imagem do widget "mais recente", quando o texto da capa briga com o rótulo por cima */
   teaser?: string
   /** só redesigns têm antes/depois; `afterSection` é a seção depois da qual o comparador entra */
   compare?: { before: ProjectImage; after: ProjectImage; afterSection: number }
   sections: Section[]
+  /** simulação interativa, depois da seção `afterSection` */
+  demo?: { afterSection: number }
   gallery: ProjectImage[]
   palette?: { name: string; hex: string }[]
   draft?: boolean
 }
 
 export const projects: Project[] = [
+  // Case de produto. Marca, produtos, taxas, datas e valores são inventados e os textos do
+  // fluxo foram reescritos: nada aqui vem de dado real de empresa ou de cliente.
+  {
+    slug: 'reinvestir',
+    name: 'Reinvestir',
+    tagline: { pt: 'fluxo de investimento no WhatsApp', en: 'an investment flow on WhatsApp' },
+    sector: { pt: 'investimentos', en: 'investments' },
+    published: '2026-12-28',
+    accent: '#D9480F',
+    glow: '#FF7A3D',
+    onAccent: '#FFFFFF',
+    tools: ['Figma', 'Blip'],
+    fields: [
+      { pt: 'Product design', en: 'Product design' },
+      { pt: 'Design conversacional', en: 'Conversational design' },
+      { pt: 'UX writing', en: 'UX writing' },
+    ],
+    cover: {
+      key: 'reinvestir-capa',
+      alt: {
+        pt: 'Capa: três telas de celular com a conversa simulada, do aviso de vencimento às opções e aos detalhes de um investimento fictício.',
+        en: 'Cover: three phone screens with the simulated chat, from the maturity notice to the options and the details of a fictional investment.',
+      },
+    },
+    draft: true, // TODO(Eric): confirmar papel, ferramentas e o que pode ser dito do projeto.
+    demo: { afterSection: 1 },
+    sections: [
+      {
+        heading: { pt: 'o ponto de partida.', en: 'the starting point.' },
+        body: [
+          {
+            pt: 'Quando uma aplicação de renda fixa vence, o dinheiro volta para a conta e para de render. Se o cliente não percebe, ele fica parado ali.',
+            en: 'When a fixed-income investment matures, the money goes back to the account and stops earning. If the customer doesn’t notice, it just sits there.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'o objetivo.', en: 'the goal.' },
+        body: [
+          {
+            pt: 'Avisar no momento do vencimento e deixar o cliente ver, comparar e escolher a próxima aplicação dentro da própria conversa, sem ter que procurar no app.',
+            en: 'Let customers know when the investment matures, then let them see, compare and choose the next one inside the chat, without having to search the app.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'as decisões.', en: 'the decisions.' },
+        body: [
+          {
+            pt: 'Cada mensagem tem uma função só: avisar, mostrar opções ou explicar. A resposta vem em botões, para o cliente avançar sem digitar.',
+            en: 'Each message does one job: notify, show options or explain. Replies are buttons, so customers move forward without typing.',
+          },
+          {
+            pt: 'As opções aparecem lado a lado e sempre na mesma ordem: rentabilidade, vencimento, aplicação mínima e risco. Quem já decidiu investe direto; quem tem dúvida abre os detalhes. E dá para dizer não em qualquer momento.',
+            en: 'Options sit side by side, always in the same order: return, maturity, minimum amount and risk. Those who have decided can invest right away; those unsure can open the details. And customers can say no at any point.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'meu papel.', en: 'my role.' },
+        body: [
+          {
+            pt: 'Estruturei a jornada, desenhei as telas e os cartões, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
+            en: 'I structured the journey, designed the screens and cards, wrote the messages and handed the flow over to the development team.',
+          },
+        ],
+      },
+    ],
+    gallery: [],
+  },
+
   {
     slug: 'healthy-creatives',
     name: 'Healthy Creatives',
