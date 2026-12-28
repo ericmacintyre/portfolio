@@ -15,14 +15,14 @@
 :root {
   /* marca */
   --graphite: #1d1d1b;
+  --cream: #f5f8e1;
+  --wordmark: var(--graphite);
   --violet: #6a22e0; /* roxo do banner, clareado para ser linha visível */
   --violet-deep: #4f09bc;
   --violet-ui: #7a3cff;
 
   /* tipografia */
   --font-ui: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Inter', system-ui, sans-serif;
-  /* só para o nome "eric macintyre."; títulos usam a fonte do texto */
-  --font-brand: 'Unbounded Variable', 'Unbounded', var(--font-ui);
   --font-display: var(--font-ui);
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
@@ -82,6 +82,7 @@
 }
 
 :root[data-theme='dark'] {
+  --wordmark: var(--cream);
   --desk: #1d1d1b;
   --desk-2: #141413;
   --surface: #232325;

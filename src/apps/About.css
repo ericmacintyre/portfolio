@@ -54,14 +54,13 @@
 }
 
 .about__name {
-  font-family: var(--font-brand);
-  font-weight: 700;
-  font-size: var(--fs-40);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  max-width: 19rem;
 }
 
-.about__name span,
+:root[data-theme='light'] .about__name {
+  --wordmark: #6300ff;
+}
+
 .about__section h2 span {
   color: var(--violet-ui);
 }
