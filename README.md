@@ -17,7 +17,7 @@ a nostalgia do XP pelo macOS atual.
   Tecinsoles, verde-petróleo Raízes — e volta ao roxo do Eric quando ele sai de foco. Dá para desligar na
   Central de Controle.
 - **A voz é a dele.** Títulos com inicial maiúscula e ponto final ("O conceito.",
-  "Aplicações."), como nos cases do Behance, na fonte display (Unbounded). Todo case
+  "Aplicações."), como nos cases do Behance. Todo case
   segue a ordem dele: ponto de partida → antes → conceito → sistema → aplicações.
   Os redesigns têm **antes/depois**, num comparador arrastável; o Healthy Creatives,
   marca criada do zero (TCC dele), não tem.

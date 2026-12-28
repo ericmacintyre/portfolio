@@ -104,6 +104,7 @@ export const strings = {
   // case
   'case.interactive': { pt: 'Protótipo interativo', en: 'Interactive prototype' },
   'case.try': { pt: 'Testar o fluxo', en: 'Try the flow' },
+  'case.details': { pt: 'Ver detalhes do projeto', en: 'See project details' },
   'case.interactiveTag': { pt: 'Interativo', en: 'Interactive' },
   'case.client': { pt: 'Segmento', en: 'Sector' },
   'case.year': { pt: 'Publicado', en: 'Published' },

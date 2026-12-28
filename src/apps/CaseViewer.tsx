@@ -36,6 +36,9 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
   const go = (s: Project['slug']) => useWindows.getState().retarget(id, s)
 
+  const jump = (target: string) =>
+    document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
+
   const facts = [
     { label: t('case.client'), value: p.sector[lang] },
     { label: t('case.year'), value: formatDate(p.published, lang, { month: 'long', year: 'numeric' }) },
@@ -45,7 +48,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
   return (
     <article
-      className={`case${mobile ? ' case--mobile' : ''}`}
+      className={`case${mobile ? ' case--mobile' : ''}${p.demo ? ' case--demo' : ''}`}
       style={{ ['--case-accent' as string]: p.accent, ['--case-on' as string]: p.onAccent }}
       lang={lang === 'pt' ? 'pt-BR' : 'en'}
     >
@@ -85,19 +88,20 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           </h1>
           <p className="case__tagline">{p.tagline[lang]}</p>
           {p.demo && (
-            <button
-              type="button"
-              className="case__live"
-              onClick={() =>
-                document.getElementById('demo-title')?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
-              }
-            >
-              <span>
-                <i aria-hidden="true" />
-                {t('case.interactive')}
-              </span>
-              <strong>{t('case.try')} <span aria-hidden="true">↓</span></strong>
-            </button>
+            <div className="case__jumps">
+              <button type="button" className="case__live" onClick={() => jump('demo-title')}>
+                <span>
+                  <i aria-hidden="true" />
+                  {t('case.interactive')}
+                </span>
+                <strong>
+                  {t('case.try')} <span aria-hidden="true">↓</span>
+                </strong>
+              </button>
+              <button type="button" className="case__more" onClick={() => jump('case-details')}>
+                {t('case.details')}
+              </button>
+            </div>
           )}
           <dl className="case__facts">
             {facts.map((f) => (
@@ -109,9 +113,11 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           </dl>
         </header>
 
+        {p.demo && <ChatDemo key={lang} />}
+
         {p.sections.map((s, i) => (
           <Fragment key={i}>
-            <section className="case__section">
+            <section className="case__section" id={i === 0 ? 'case-details' : undefined}>
               <h2 className="eyebrow case__h"><Dotted>{s.heading[lang]}</Dotted></h2>
               <div className="case__text">
                 {s.body.map((b, j) => (
@@ -120,7 +126,6 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
               </div>
             </section>
             {p.compare && i === p.compare.afterSection && <Compare key={p.slug} compare={p.compare} />}
-            {i === p.demo?.afterSection && <ChatDemo key={lang} />}
           </Fragment>
         ))}
 

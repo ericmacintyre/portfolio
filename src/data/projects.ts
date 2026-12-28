@@ -37,8 +37,8 @@ export type Project = {
   /** só redesigns têm antes/depois; `afterSection` é a seção depois da qual o comparador entra */
   compare?: { before: ProjectImage; after: ProjectImage; afterSection: number }
   sections: Section[]
-  /** simulação interativa, depois da seção `afterSection` */
-  demo?: { afterSection: number }
+  /** simulação interativa: aparece logo depois do cabeçalho, antes do texto */
+  demo?: true
   gallery: ProjectImage[]
   palette?: { name: L; hex: string }[]
   draft?: boolean
@@ -70,32 +70,18 @@ export const projects: Project[] = [
         en: 'Cover: three phone screens with the simulated chat, from the maturity notice to the options and the details of a fictional investment.',
       },
     },
-    demo: { afterSection: 3 },
+    demo: true,
     sections: [
       {
-        heading: { pt: 'Um projeto real.', en: 'A real project.' },
+        heading: { pt: 'Contexto.', en: 'Context.' },
         body: [
           {
-            pt: 'Este é um fluxo de reinvestimento para clientes com renda fixa vencida. Ele existe e chega a clientes de verdade. Por confidencialidade, ocultei o nome da empresa e troquei produtos, taxas, datas e valores por dados fictícios. A jornada é a mesma.',
-            en: 'This is a reinvestment flow for customers whose fixed-income investments have matured. It exists and reaches real customers. For confidentiality, I hid the company’s name and replaced products, rates, dates and amounts with fictional data. The journey is the same.',
+            pt: 'Quando uma renda fixa vence, o dinheiro para de render. Este fluxo avisa o cliente na hora e encurta o caminho até a próxima aplicação.',
+            en: 'When a fixed-income investment matures, the money stops earning. This flow lets customers know right away and shortens the path to the next investment.',
           },
-        ],
-      },
-      {
-        heading: { pt: 'O ponto de partida.', en: 'The starting point.' },
-        body: [
           {
-            pt: 'Quando uma aplicação de renda fixa vence, o dinheiro volta para a conta e para de render. Se o cliente não percebe, ele fica parado ali.',
-            en: 'When a fixed-income investment matures, the money goes back to the account and stops earning. If the customer doesn’t notice, it just sits there.',
-          },
-        ],
-      },
-      {
-        heading: { pt: 'O objetivo.', en: 'The goal.' },
-        body: [
-          {
-            pt: 'Avisar no momento do vencimento e encurtar o caminho até a próxima aplicação: o cliente vê, compara e escolhe na própria conversa.',
-            en: 'Let customers know when the investment matures and shorten the path to the next one: they see, compare and choose inside the chat.',
+            pt: 'É um projeto real, que chega a clientes de verdade. Por confidencialidade, ocultei o nome da empresa e troquei os dados por fictícios.',
+            en: 'It is a real project that reaches real customers. For confidentiality, I hid the company’s name and replaced the data with fictional ones.',
           },
         ],
       },
@@ -107,25 +93,25 @@ export const projects: Project[] = [
             en: '1. The message only goes to customers whose investment has matured.',
           },
           {
-            pt: '2. Quem quer reinvestir recebe uma prateleira de produtos em carrossel, dentro do WhatsApp, atualizada em tempo real.',
-            en: '2. Those who want to reinvest get a shelf of products in a carousel, inside WhatsApp, updated in real time.',
+            pt: '2. O cliente recebe uma prateleira de produtos em carrossel no WhatsApp, atualizada em tempo real.',
+            en: '2. Customers get a shelf of products in a WhatsApp carousel, updated in real time.',
           },
           {
-            pt: '3. Ao tocar em “Investir agora”, o cliente vai para a plataforma da empresa, onde conclui o investimento.',
-            en: '3. Tapping “Invest now” takes the customer to the company’s platform, where they complete the investment.',
+            pt: '3. “Investir agora” leva à plataforma da empresa, onde o investimento é concluído.',
+            en: '3. “Invest now” leads to the company’s platform, where the investment is completed.',
           },
         ],
       },
       {
-        heading: { pt: 'As decisões.', en: 'The decisions.' },
+        heading: { pt: 'Decisões.', en: 'Decisions.' },
         body: [
           {
-            pt: 'Cada mensagem tem uma função só: avisar, mostrar opções ou explicar. A resposta vem em botões, para o cliente avançar sem digitar.',
-            en: 'Each message does one job: notify, show options or explain. Replies are buttons, so customers move forward without typing.',
+            pt: 'Cada mensagem faz uma coisa só: avisar, mostrar opções ou explicar. As respostas são botões, para avançar sem digitar.',
+            en: 'Each message does one thing: notify, show options or explain. Replies are buttons, so customers move forward without typing.',
           },
           {
-            pt: 'As opções aparecem lado a lado, com os mesmos dados no mesmo lugar: rentabilidade, indexador, liquidez e vencimento. Quem já decidiu investe direto; quem tem dúvida abre os detalhes. E dá para recusar sem ter que explicar.',
-            en: 'Options sit side by side, with the same data in the same place: return, index, liquidity and maturity. Those who have decided can invest right away; those unsure can open the details. And customers can decline without having to explain.',
+            pt: 'Os cartões trazem os mesmos dados no mesmo lugar. Quem já decidiu investe direto; quem tem dúvida abre os detalhes; e recusar também é um toque.',
+            en: 'Cards show the same data in the same place. Those who have decided invest right away, those unsure open the details, and declining is one tap too.',
           },
         ],
       },
@@ -133,12 +119,12 @@ export const projects: Project[] = [
         heading: { pt: 'Meu papel.', en: 'My role.' },
         body: [
           {
-            pt: 'Estruturei a jornada, desenhei as telas e os cartões, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
-            en: 'I structured the journey, designed the screens and cards, wrote the messages and handed the flow over to the development team.',
+            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
+            en: 'I structured the journey, designed the screens, wrote the messages and handed the flow over to the development team.',
           },
           {
-            pt: 'Também criei todo o sistema de imagens e planejei a API que gera os cartões do carrossel: o layout é um só, e os dados de cada opção de renda fixa entram como variáveis. Assim, a prateleira muda sem que alguém precise redesenhar cada cartão.',
-            en: 'I also created the whole image system and planned the API that generates the carousel cards: there is one layout, and the data for each fixed-income option comes in as variables. That way, the shelf changes without anyone having to redesign each card.',
+            pt: 'Também criei o sistema de imagens e planejei a API que gera os cartões: um só layout, com os dados de cada renda fixa como variáveis.',
+            en: 'I also created the image system and planned the API that generates the cards: a single layout, with each fixed-income product’s data as variables.',
           },
         ],
       },

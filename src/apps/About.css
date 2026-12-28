@@ -54,7 +54,7 @@
 }
 
 .about__name {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-weight: 700;
   font-size: var(--fs-40);
   line-height: 1;

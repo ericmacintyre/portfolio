@@ -581,3 +581,43 @@
 .demo .case__h {
   scroll-margin-top: 1.5rem;
 }
+
+.case__jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.case__jumps .case__live {
+  margin-top: 0;
+}
+
+.case__more {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.case__more:hover {
+  color: var(--text);
+  background: var(--hairline);
+}
+
+/* nos cases interativos o protótipo vem antes: a capa dá lugar a ele */
+.case--demo .case__cover {
+  max-height: 34cqh;
+}
+
+.case--demo .case__section {
+  padding-top: 2rem;
+}
+
+.case--demo .demo + .case__section {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--hairline);
+}
