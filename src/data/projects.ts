@@ -32,6 +32,8 @@ export type Project = {
   /** onde o projeto está publicado */
   link?: { kind: 'behance' | 'linkedin'; url: string }
   cover: ProjectImage
+  /** versão bem larga da capa, para o topo do case */
+  hero?: string
   /** imagem do widget "mais recente", quando o texto da capa briga com o rótulo por cima */
   teaser?: string
   /** só redesigns têm antes/depois; `afterSection` é a seção depois da qual o comparador entra */
@@ -66,10 +68,11 @@ export const projects: Project[] = [
     cover: {
       key: 'reinvestimento-capa',
       alt: {
-        pt: 'Capa: três telas de celular com a conversa simulada, do aviso de vencimento às opções e aos detalhes de um investimento fictício.',
-        en: 'Cover: three phone screens with the simulated chat, from the maturity notice to the options and the details of a fictional investment.',
+        pt: 'Capa: um dedo toca em “Sim, por favor” na mensagem de renda fixa vencida, na tela de um celular, com fundo escuro e brilho verde.',
+        en: 'Cover: a finger taps “Yes, please” on the matured fixed-income message, on a phone screen, against a dark background with a green glow.',
       },
     },
+    hero: 'reinvestimento-larga',
     demo: true,
     sections: [
       {
@@ -131,10 +134,26 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        key: 'reinvestimento-app',
+        key: 'reinvestimento-mockup',
+        pair: true,
         alt: {
-          pt: 'O carrossel de produtos no WhatsApp ao lado da tela de renda fixa da plataforma, recriada sem o nome da empresa e com produtos fictícios.',
-          en: 'The product carousel on WhatsApp next to the platform’s fixed-income screen, recreated without the company’s name and with fictional products.',
+          pt: 'Mão segurando um celular com a mensagem “Sua renda fixa venceu!”, e a outra tocando em “Sim, por favor”.',
+          en: 'A hand holding a phone with the message “Your fixed income has matured!” while the other taps “Yes, please”.',
+        },
+      },
+      {
+        key: 'reinvestimento-plataforma',
+        pair: true,
+        alt: {
+          pt: 'Tela de renda fixa da plataforma, recriada sem o nome da empresa e com produtos fictícios.',
+          en: 'The platform’s fixed-income screen, recreated without the company’s name and with fictional products.',
+        },
+      },
+      {
+        key: 'reinvestimento-telas',
+        alt: {
+          pt: 'Três telas da conversa: o aviso de vencimento, o carrossel de produtos e os detalhes de um produto fictício.',
+          en: 'Three chat screens: the maturity notice, the product carousel and the details of a fictional product.',
         },
       },
     ],

@@ -608,9 +608,10 @@
   background: var(--hairline);
 }
 
-/* nos cases interativos o protótipo vem antes: a capa dá lugar a ele */
+/* capa larga: o celular aparece inteiro e as laterais cedem quando a janela aperta */
 .case--demo .case__cover {
-  max-height: 34cqh;
+  height: 50cqh;
+  max-height: none;
 }
 
 .case--demo .case__section {
@@ -620,4 +621,11 @@
 .case--demo .demo + .case__section {
   margin-top: 2.5rem;
   border-top: 1px solid var(--hairline);
+}
+
+/* no celular a barra de vidro fica por cima da capa: o aparelho começa abaixo dela */
+.case--mobile.case--demo .case__cover {
+  height: 54cqh;
+  padding-top: 5rem;
+  background: #070b0a;
 }

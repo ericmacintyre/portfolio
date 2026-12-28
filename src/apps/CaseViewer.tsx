@@ -78,7 +78,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
       <div className="case__scroll scroll" ref={scroller}>
         <button type="button" className="case__cover" onClick={() => setLightbox(0)} aria-label={`${t('case.zoom')}: ${p.cover.alt[lang]}`}>
-          <Pic key={p.cover.key} k={p.cover.key} alt={p.cover.alt[lang]} sizes="(max-width: 900px) 100vw, 1080px" eager />
+          <Pic key={p.cover.key} k={(!mobile && p.hero) || p.cover.key} alt={p.cover.alt[lang]} sizes={p.hero ? '(max-width: 900px) 180vw, 1600px' : '(max-width: 900px) 100vw, 1080px'} eager />
         </button>
 
         <header className={`case__head${p.demo || p.name[lang].length > 18 ? ' case__head--stack' : ''}`}>

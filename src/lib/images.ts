@@ -11,13 +11,20 @@ export type Picture = {
 }
 
 const originals = import.meta.glob<Picture>(
-  ['../../conteudo/behance/{imagens,derivados}/*.png', '../../conteudo/linkedin/imagens/*.jpg', '../../conteudo/produto/imagens/*.png'],
+  ['../../conteudo/behance/{imagens,derivados}/*.png', '../../conteudo/linkedin/imagens/*.jpg'],
   {
     query: '?w=480;960;1350&format=avif;webp&withoutEnlargement&as=picture',
     import: 'default',
     eager: true,
   },
 )
+
+// as peças de produto têm texto miúdo: ganham uma largura a mais
+const product = import.meta.glob<Picture>('../../conteudo/produto/imagens/*.png', {
+  query: '?w=480;960;1350;2200&format=avif;webp&withoutEnlargement&as=picture',
+  import: 'default',
+  eager: true,
+})
 
 const thumbs = import.meta.glob<Picture>(
   ['../../conteudo/behance/{imagens,derivados}/*.png', '../../conteudo/linkedin/imagens/*.jpg', '../../conteudo/produto/imagens/*.png'],
@@ -37,7 +44,7 @@ function byName(map: Record<string, Picture>) {
   return out
 }
 
-const full = byName(originals)
+const full = byName({ ...originals, ...product })
 const small = byName(thumbs)
 
 export type ImageKey = string
