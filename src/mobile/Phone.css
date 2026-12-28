@@ -131,7 +131,7 @@
 }
 
 .pwidget--latest .widget__latest-label strong {
-  font-size: var(--fs-17);
+  font-size: min(var(--fs-17), 4vw);
   line-height: 1.05;
 }
 

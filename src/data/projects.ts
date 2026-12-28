@@ -14,8 +14,10 @@ export type ProjectImage = { key: string; alt: L; pair?: true }
 export type Section = { heading: L; body: L[] }
 
 export type Project = {
-  slug: 'reinvestir' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
+  slug: 'fluxo-de-reinvestimento' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
   name: string
+  /** nome curto, para os espaços apertados do celular */
+  short?: string
   tagline: L
   sector: L
   published: string // ISO
@@ -46,9 +48,10 @@ export const projects: Project[] = [
   // Case de produto. O nome da empresa foi retirado; produtos, taxas, datas e valores são
   // inventados. Nada aqui vem de dado real de cliente ou de investimento.
   {
-    slug: 'reinvestir',
-    name: 'Reinvestir',
-    tagline: { pt: 'fluxo de investimento no WhatsApp', en: 'an investment flow on WhatsApp' },
+    slug: 'fluxo-de-reinvestimento',
+    name: 'Fluxo de reinvestimento',
+    short: 'Reinvestimento',
+    tagline: { pt: 'renda fixa no WhatsApp', en: 'a fixed-income reinvestment flow on WhatsApp' },
     sector: { pt: 'investimentos', en: 'investments' },
     published: '2026-12-28',
     accent: '#14804A',
@@ -61,15 +64,24 @@ export const projects: Project[] = [
       { pt: 'UX writing', en: 'UX writing' },
     ],
     cover: {
-      key: 'reinvestir-capa',
+      key: 'reinvestimento-capa',
       alt: {
         pt: 'Capa: três telas de celular com a conversa simulada, do aviso de vencimento às opções e aos detalhes de um investimento fictício.',
         en: 'Cover: three phone screens with the simulated chat, from the maturity notice to the options and the details of a fictional investment.',
       },
     },
     draft: true, // TODO(Eric): confirmar papel, ferramentas e o que pode ser dito do projeto.
-    demo: { afterSection: 1 },
+    demo: { afterSection: 3 },
     sections: [
+      {
+        heading: { pt: 'um projeto real.', en: 'a real project.' },
+        body: [
+          {
+            pt: 'Este fluxo existe e chega a clientes de verdade. Por confidencialidade, ocultei o nome da empresa e troquei produtos, taxas, datas e valores por dados fictícios. A jornada é a mesma.',
+            en: 'This flow exists and reaches real customers. For confidentiality, I hid the company’s name and replaced products, rates, dates and amounts with fictional data. The journey is the same.',
+          },
+        ],
+      },
       {
         heading: { pt: 'o ponto de partida.', en: 'the starting point.' },
         body: [
@@ -83,8 +95,25 @@ export const projects: Project[] = [
         heading: { pt: 'o objetivo.', en: 'the goal.' },
         body: [
           {
-            pt: 'Avisar no momento do vencimento e deixar o cliente ver, comparar e escolher a próxima aplicação dentro da própria conversa, sem ter que procurar no app.',
-            en: 'Let customers know when the investment matures, then let them see, compare and choose the next one inside the chat, without having to search the app.',
+            pt: 'Avisar no momento do vencimento e encurtar o caminho até a próxima aplicação: o cliente vê, compara e escolhe na própria conversa.',
+            en: 'Let customers know when the investment matures and shorten the path to the next one: they see, compare and choose inside the chat.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'como funciona.', en: 'how it works.' },
+        body: [
+          {
+            pt: '1. A mensagem chega só para quem teve um investimento vencido.',
+            en: '1. The message only goes to customers whose investment has matured.',
+          },
+          {
+            pt: '2. Quem quer reinvestir recebe uma prateleira de produtos em carrossel, dentro do WhatsApp, atualizada em tempo real.',
+            en: '2. Those who want to reinvest get a shelf of products in a carousel, inside WhatsApp, updated in real time.',
+          },
+          {
+            pt: '3. Ao tocar em “Investir agora”, o cliente vai para a plataforma da empresa, onde conclui o investimento.',
+            en: '3. Tapping “Invest now” takes the customer to the company’s platform, where they complete the investment.',
           },
         ],
       },
@@ -111,7 +140,15 @@ export const projects: Project[] = [
         ],
       },
     ],
-    gallery: [],
+    gallery: [
+      {
+        key: 'reinvestimento-app',
+        alt: {
+          pt: 'O carrossel de produtos no WhatsApp ao lado da tela de renda fixa da plataforma, recriada sem o nome da empresa e com produtos fictícios.',
+          en: 'The product carousel on WhatsApp next to the platform’s fixed-income screen, recreated without the company’s name and with fictional products.',
+        },
+      },
+    ],
   },
 
   {

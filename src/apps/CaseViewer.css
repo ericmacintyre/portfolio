@@ -529,3 +529,12 @@
 .case__h .dot {
   color: var(--case-accent);
 }
+
+/* nomes longos: a legenda vai para baixo do título, na largura toda */
+.case__head--stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.case__head--stack .case__title {
+  font-size: clamp(1.5rem, 8.6cqw, 4rem);
+}

@@ -77,7 +77,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           <Pic key={p.cover.key} k={p.cover.key} alt={p.cover.alt[lang]} sizes="(max-width: 900px) 100vw, 1080px" eager />
         </button>
 
-        <header className="case__head">
+        <header className={`case__head${p.name.length > 18 ? ' case__head--stack' : ''}`}>
           <h1 className="case__title">
             {p.name.toLowerCase()}
             <span className="case__dot" aria-hidden="true">.</span>

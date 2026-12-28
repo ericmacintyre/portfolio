@@ -32,6 +32,16 @@ const ui = {
   next: { pt: 'O que você deseja fazer?', en: 'What would you like to do?' },
   notInterested: { pt: 'Não tenho interesse', en: 'I’m not interested' },
   end: { pt: 'A simulação termina aqui', en: 'The simulation ends here' },
+  back: { pt: 'Voltar para a conversa', en: 'Back to the chat' },
+  platform: { pt: 'Você está na plataforma da empresa', en: 'You are on the company’s platform' },
+  shelf: { pt: 'Renda Fixa', en: 'Fixed Income' },
+  filters: { pt: 'Filtros', en: 'Filters' },
+  f2: { pt: 'Mercado secundário', en: 'Secondary market' },
+  f3: { pt: 'Isento de IR', en: 'Income-tax free' },
+  sort: { pt: 'Ordenar', en: 'Sort' },
+  more: { pt: 'Saiba mais', en: 'Learn more' },
+  investShort: { pt: 'Investir', en: 'Invest' },
+  redemption: { pt: 'Resgate', en: 'Redemption' },
   asset: { pt: 'Ativo', en: 'Asset' },
   gross: { pt: 'Taxa Bruta', en: 'Gross rate' },
   minimum: { pt: 'Aplicação mínima', en: 'Minimum amount' },
@@ -52,6 +62,7 @@ const notes: L[] = [
   { pt: 'O aviso explica o que aconteceu antes de oferecer qualquer coisa.', en: 'The notice explains what happened before offering anything.' },
   { pt: 'Os cartões mostram os mesmos dados no mesmo lugar, para comparar rápido.', en: 'Cards show the same data in the same place, for quick comparison.' },
   { pt: 'Em cada etapa dá para avançar ou recusar, sempre com um toque.', en: 'At every step customers can move on or decline, always with one tap.' },
+  { pt: '“Investir agora” leva direto à plataforma, onde o investimento é concluído.', en: '“Invest now” leads straight to the platform, where the investment is completed.' },
 ]
 
 type Offer = { name: L; rate: L; index: L; due: L; min: L; risk: L; tag: L }
@@ -85,7 +96,7 @@ const offers: Offer[] = [
   },
 ]
 
-type Action = 'yes' | 'no' | 'end' | `details:${number}`
+type Action = 'yes' | 'no' | 'end' | `details:${number}` | `invest:${number}`
 type Msg =
   | { kind: 'user'; text: L; quote: L }
   | { kind: 'notice' }
@@ -112,6 +123,8 @@ export function ChatDemo() {
   const [msgs, setMsgs] = useState<Msg[]>(start)
   // como no WhatsApp: só o botão já tocado apaga, os outros continuam valendo
   const [used, setUsed] = useState<string[]>([])
+  // produto levado para a plataforma; null enquanto a pessoa está na conversa
+  const [platform, setPlatform] = useState<number | null>(null)
   const [typing, setTyping] = useState(false)
   const log = useRef<HTMLDivElement>(null)
   const timer = useRef(0)
@@ -137,7 +150,8 @@ export function ChatDemo() {
     timer.current = window.setTimeout(
       () => {
         setTyping(false)
-        setMsgs((m) => [...m, ...reply(a)])
+        if (a.startsWith('invest:')) setPlatform(Number(a.slice(7)))
+        else setMsgs((m) => [...m, ...reply(a)])
       },
       reduced ? 0 : 900,
     )
@@ -148,6 +162,7 @@ export function ChatDemo() {
     setTyping(false)
     setMsgs(start)
     setUsed([])
+    setPlatform(null)
     log.current?.scrollTo({ top: 0 })
   }
 
@@ -178,7 +193,7 @@ export function ChatDemo() {
 
       <figure className="demo__stage">
         <div className="chat">
-          <header className="chat__bar">
+          <header className="chat__bar" inert={platform !== null}>
             <span className="chat__avatar" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8M15 7h5v5" /></svg>
             </span>
@@ -191,7 +206,9 @@ export function ChatDemo() {
             </button>
           </header>
 
-          <div className="chat__log" ref={log} role="log" tabIndex={0} aria-label={ui.log[lang]}>
+          {platform !== null && <Platform first={platform} onBack={() => setPlatform(null)} />}
+
+          <div className="chat__log" inert={platform !== null} ref={log} role="log" tabIndex={0} aria-label={ui.log[lang]}>
             {msgs.map((m, i) => {
               switch (m.kind) {
                 case 'user':
@@ -229,7 +246,7 @@ export function ChatDemo() {
                           <p>📈 <strong>{ui.gross[lang]}: {o.rate[lang]}</strong></p>
                           <p>➡️ {ui.minimum[lang]}: {o.min[lang]}</p>
                           {button(`d${i}-${n}`, `details:${n}`, ui.details, o.name, o.name[lang])}
-                          {button(`i${i}-${n}`, 'end', ui.invest, o.name, o.name[lang])}
+                          {button(`i${i}-${n}`, `invest:${n}`, ui.invest, o.name, o.name[lang])}
                         </li>
                       ))}
                     </ul>
@@ -242,7 +259,7 @@ export function ChatDemo() {
                       <p>
                         <strong>{ui.next[lang]}</strong>
                       </p>
-                      {button(`ni${i}`, 'end', ui.invest, ui.next)}
+                      {button(`ni${i}`, `invest:${m.offer}`, ui.invest, ui.next)}
                       {button(`nn${i}`, 'end', ui.notInterested, ui.next)}
                     </div>
                   )
@@ -371,6 +388,68 @@ function Details({ o }: { o: Offer }) {
           <span aria-hidden="true">{icon}</span> <strong>{k[lang]}</strong>: {v[lang]}
         </p>
       ))}
+    </div>
+  )
+}
+
+/** A tela de renda fixa da plataforma, recriada: sem o nome da empresa e com produtos fictícios. */
+function Platform({ first, onBack }: { first: number; onBack: () => void }) {
+  const lang = useLang()
+  const back = useRef<HTMLButtonElement>(null)
+  useEffect(() => back.current?.focus({ preventScroll: true }), [])
+  const list = [offers[first], ...offers.filter((_, i) => i !== first)]
+  return (
+    <div className="plat" role="region" aria-label={ui.platform[lang]}>
+      <header>
+        <button ref={back} type="button" onClick={onBack} aria-label={ui.back[lang]}>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 4l-6 6 6 6" /></svg>
+        </button>
+        <strong>{ui.shelf[lang]}</strong>
+      </header>
+      <div className="plat__scroll" tabIndex={0} aria-label={ui.offersLabel[lang]}>
+        <p className="plat__filters" aria-hidden="true">
+          <span>{ui.filters[lang]} ⌄</span>
+          <span>{ui.f2[lang]}</span>
+          <span>{ui.f3[lang]}</span>
+        </p>
+        <p className="plat__count">
+          <span>{lang === 'pt' ? `${list.length} ativos` : `${list.length} assets`}</span>
+          <strong aria-hidden="true">{ui.sort[lang]} ⇅</strong>
+        </p>
+        {list.map((o) => (
+          <article key={o.name.pt} className="plat__card">
+            <h4>{o.name[lang]}</h4>
+            <p className="plat__kind">
+              {ui.shelf[lang]} - {o.index[lang]}
+            </p>
+            <p className="plat__tags">
+              <span>{lang === 'pt' ? `Risco ${o.risk.pt}` : `${o.risk.en} risk`}</span>
+              <span>{o.tag[lang]}</span>
+            </p>
+            <dl>
+              {(
+                [
+                  [ui.rate, o.rate],
+                  [ui.minimum, o.min],
+                  [ui.redemption, ui.liqV],
+                  [ui.due, o.due],
+                ] as [L, L][]
+              ).map(([k, v]) => (
+                <div key={k.en}>
+                  <dt>{k[lang]}</dt>
+                  <dd>{v[lang]}</dd>
+                </div>
+              ))}
+            </dl>
+            {/* só ilustração: a simulação para antes de qualquer contratação */}
+            <p className="plat__cta" aria-hidden="true">
+              <span>{ui.more[lang]}</span>
+              <span>{ui.investShort[lang]}</span>
+            </p>
+          </article>
+        ))}
+        <p className="chat__end">{ui.end[lang]}</p>
+      </div>
     </div>
   )
 }

@@ -83,7 +83,7 @@ export function Phone() {
                 <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" /></svg>
                 {below ? windowTitle(below, t) : t('mobile.home')}
               </button>
-              <p className="screen__title">{windowTitle(top, t)}</p>
+              <p className="screen__title">{projects.find((p) => p.slug === top.slug)?.short ?? windowTitle(top, t)}</p>
             </header>
             <div className="screen__body">
               <ShellProvider value={{ id: top.id, active: true, mobile: true, titleId: '' }}>
@@ -157,7 +157,7 @@ function HomeScreen() {
               <span className="widget__latest-label">
                 <small>{t('widget.latest')}</small>
                 <strong>
-                  {latest.name.toLowerCase()}
+                  {(latest.short ?? latest.name).toLowerCase()}
                   <span>.</span>
                 </strong>
               </span>
@@ -213,7 +213,7 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
         <span className="tile__folder">
           <FolderIcon accent={p.accent} cover={p.cover.key} size={64} />
         </span>
-        <span className="tile__label">{p.name}</span>
+        <span className="tile__label">{p.short ?? p.name}</span>
       </button>
     )
   }
