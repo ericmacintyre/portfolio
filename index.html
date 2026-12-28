@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Eric Macintyre — Product Designer</title>
     <meta
       name="description"
-      content="Portfólio de Eric Macintyre, Product Designer. Identidade visual, rebranding e embalagem: Healthy Creatives, Kozok, Tecinsoles e Raízes — num Mac que você pode abrir."
+      content="Portfolio of Eric Macintyre, Product Designer. Conversational flows, digital product, visual identity and packaging — on a Mac you can open."
     />
     <meta name="author" content="Eric Macintyre" />
     <meta name="theme-color" content="#1d1d1b" />
@@ -14,11 +14,11 @@
 
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Eric Macintyre — Product Designer" />
-    <meta property="og:description" content="Identidade visual, rebranding e embalagem. Healthy Creatives, Kozok, Tecinsoles e Raízes." />
+    <meta property="og:description" content="Conversational flows, digital product, visual identity and packaging." />
     <meta property="og:image" content="https://portfolioericmac.vercel.app/og-image.png" />
     <meta property="og:url" content="https://portfolioericmac.vercel.app/" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_BR" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -33,6 +33,9 @@
           pref = (s.state && s.state.theme) || 'dark'
         } catch (e) {}
         var dark = pref === 'dark' || (pref === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
+        // idioma: inglês, a não ser que a pessoa tenha escolhido português (src/os/settings.ts)
+        var lang = s && s.version >= 1 && s.state && s.state.lang === 'pt' ? 'pt' : 'en'
+        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
       })()
     </script>
@@ -57,23 +60,27 @@
     </style>
   </head>
   <body>
-    <div id="boot" role="progressbar" aria-label="Iniciando o Mac do Eric">
+    <div id="boot" role="progressbar" aria-label="Starting Eric’s Mac">
       <svg viewBox="0 0 255.38 245.65" aria-hidden="true"><path d="M0 208.07a37.58 37.58 0 1 0 75.16 0a37.58 37.58 0 1 0 -75.16 0Z"/><path d="M217.8,170.49h-84.48c-20.76,0-37.58,16.83-37.58,37.58s16.83,37.58,37.58,37.58h84.48c20.76,0,37.58-16.83,37.58-37.58s-16.83-37.58-37.58-37.58Z"/><path d="M216.74,0h-83.41c-14.31,0-26.73,8.01-33.07,19.78-2.97,5.51-8.54,9.11-14.8,9.11h0c-6.26,0-11.83-3.6-14.8-9.11C64.31,8.01,51.89,0,37.58,0h-.01C21.36,0,6.57,10.23,1.81,25.73c-7.91,25.8,11.17,49.44,35.77,49.44h0c14.31,0,26.73-8.01,33.07-19.78,2.97-5.51,8.54-9.11,14.8-9.11h0c6.26,0,11.83,3.6,14.8,9.11,6.34,11.77,18.76,19.78,33.07,19.78h84.48c21.36,0,38.56-17.82,37.54-39.4C254.39,15.55,236.97,0,216.74,0Z"/><path d="M38.65,85.24h83.41c14.31,0,26.73,8.01,33.07,19.78,2.97,5.51,8.54,9.11,14.8,9.11h0c6.26,0,11.83-3.6,14.8-9.11,6.34-11.78,18.76-19.78,33.07-19.78h0c16.14,0,30.92,10.14,35.72,25.55,8.05,25.87-11.06,49.61-35.72,49.61h0c-14.31,0-26.73-8.01-33.07-19.78-2.97-5.51-8.54-9.11-14.8-9.11h0c-6.26,0-11.83,3.6-14.8,9.11-6.34,11.77-18.76,19.78-33.07,19.78H37.58c-21.36,0-38.56-17.82-37.54-39.4.95-20.21,18.37-35.77,38.6-35.77Z"/></svg>
       <i></i>
     </div>
+    <script>
+      if (document.documentElement.lang !== 'en') document.getElementById('boot').setAttribute('aria-label', 'Iniciando o Mac do Eric')
+    </script>
     <div id="root"></div>
     <noscript>
       <main style="max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; font-family: system-ui, sans-serif; line-height: 1.5">
         <h1>Eric Macintyre</h1>
-        <p>Product Designer. Identidade visual, rebranding e embalagem.</p>
-        <h2>Projetos</h2>
+        <p>Product Designer. Conversational flows, digital product, visual identity and packaging.</p>
+        <h2>Projects</h2>
         <ul>
-          <li><a href="https://www.linkedin.com/posts/eric-macintyre-61863b259_i-have-a-major-milestone-to-share-in-december-ugcPost-7427816587925282816-xKut/">Healthy Creatives — TCC de design gráfico</a></li>
-          <li><a href="https://www.behance.net/gallery/243082507/KOZOK">Kozok — rebranding</a></li>
+          <li>Reinvestment flow — reinvesting matured fixed income on WhatsApp</li>
+          <li><a href="https://www.linkedin.com/posts/eric-macintyre-61863b259_i-have-a-major-milestone-to-share-in-december-ugcPost-7427816587925282816-xKut/">Healthy Creatives — graphic design thesis</a></li>
+          <li><a href="https://www.behance.net/gallery/243082507/KOZOK">Kozok — rebrand</a></li>
           <li><a href="https://www.behance.net/gallery/220323505/TECINSOLES-redesign">Tecinsoles — redesign</a></li>
-          <li><a href="https://www.behance.net/gallery/208384195/Raizes-sabor-sem-gluten">Raízes — sabor sem glúten</a></li>
+          <li><a href="https://www.behance.net/gallery/208384195/Raizes-sabor-sem-gluten">Raízes — gluten-free flavour</a></li>
         </ul>
-        <h2>Contato</h2>
+        <h2>Contact</h2>
         <ul>
           <li><a href="mailto:oericmac@gmail.com">oericmac@gmail.com</a></li>
           <li><a href="https://wa.me/5512997489200">WhatsApp +55 12 99748-9200</a></li>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { projects } from '../data/projects'
-import { useT, useLang } from '../i18n'
+import { useT, useLang, type L } from '../i18n'
 import { useShell } from '../os/Window'
 import { useUI } from '../os/ui'
 import { openProject } from '../os/actions'
@@ -9,10 +9,10 @@ import { Dotted } from '../lib/Dotted'
 import './Misc.css'
 
 // Os "antes" de cada redesign, como arquivos esquecidos na lixeira.
-const files: Record<string, string> = {
-  kozok: 'oculos-facil.png',
-  tecinsoles: 'tecinsoles-antigo.png',
-  raizes: 'raizes-antigo.png',
+const files: Record<string, L> = {
+  kozok: { pt: 'oculos-facil.png', en: 'oculos-facil.png' },
+  tecinsoles: { pt: 'tecinsoles-antigo.png', en: 'tecinsoles-old.png' },
+  raizes: { pt: 'raizes-antigo.png', en: 'raizes-old.png' },
 }
 
 // Só redesigns têm um "antes" para jogar fora.
@@ -53,8 +53,8 @@ export function Trash() {
                 <span className="trash__thumb">
                   <Pic k={before.key} alt={before.alt[lang]} thumb sizes="240px" />
                 </span>
-                <span className="trash__name">{files[p.slug]}</span>
-                <span className="trash__meta">{t('trash.was', { name: p.name })}</span>
+                <span className="trash__name">{files[p.slug][lang]}</span>
+                <span className="trash__meta">{t('trash.was', { name: p.name[lang] })}</span>
               </button>
             </li>
           ))}

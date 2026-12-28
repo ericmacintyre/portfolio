@@ -62,12 +62,6 @@
   stroke-width: 1.4;
 }
 
-.menubar__lang {
-  font-size: var(--fs-11);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
 .menubar__clock {
   padding: 0 0.5rem;
   font-variant-numeric: tabular-nums;

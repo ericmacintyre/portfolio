@@ -536,5 +536,48 @@
 }
 
 .case__head--stack .case__title {
-  font-size: clamp(1.5rem, 8.6cqw, 4rem);
+  font-size: clamp(1.5rem, 5.2cqw, 3rem);
+  line-height: 1.05;
+}
+
+/* selo dos cases com conversa interativa: leva até o chat */
+.case__live {
+  justify-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--case-accent) 80%, var(--text));
+  border-radius: 0.75rem;
+  font-size: var(--fs-13);
+  text-align: left;
+  background: color-mix(in srgb, var(--case-accent) 22%, transparent);
+}
+
+.case__live:hover {
+  background: color-mix(in srgb, var(--case-accent) 38%, transparent);
+}
+
+.case__live > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.case__live i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #30d158;
+}
+
+.case__live strong {
+  font-weight: 650;
+}
+
+.demo .case__h {
+  scroll-margin-top: 1.5rem;
 }

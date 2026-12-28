@@ -270,3 +270,15 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.finder__live {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 0.4375rem;
+  font-size: var(--fs-11);
+  font-weight: 650;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+}

@@ -33,6 +33,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'))
   }, [lang])
 
   // a cor do projeto em foco vira a cor de destaque (o papel de parede cuida da própria cor)

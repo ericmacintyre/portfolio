@@ -60,7 +60,7 @@ export const strings = {
   'spot.empty': { pt: 'Nada com “{q}”. Tente “kozok”, “e-mail” ou “tema”.', en: 'Nothing for “{q}”. Try “kozok”, “email” or “theme”.' },
   'spot.copyEmail': { pt: 'Copiar e-mail do Eric', en: 'Copy Eric’s email' },
   'spot.toggleTheme': { pt: 'Alternar tema claro/escuro', en: 'Toggle light/dark theme' },
-  'spot.switchLang': { pt: 'Switch to English', en: 'Mudar para português' },
+  'spot.switchLang': { pt: 'Mudar para inglês', en: 'Switch to Portuguese' },
 
   // desktop
   'desk.label': { pt: 'Mesa do Eric', en: 'Eric’s desktop' },
@@ -96,7 +96,15 @@ export const strings = {
   'finder.open': { pt: 'Abrir', en: 'Open' },
   'finder.quicklook': { pt: 'Pré-visualização de {name}', en: '{name} preview' },
 
+  'meta.description': {
+    pt: 'Portfólio de Eric Macintyre, Product Designer. Fluxos conversacionais, produto digital, identidade visual e embalagem — num Mac que você pode abrir.',
+    en: 'Portfolio of Eric Macintyre, Product Designer. Conversational flows, digital product, visual identity and packaging — on a Mac you can open.',
+  },
+
   // case
+  'case.interactive': { pt: 'Protótipo interativo', en: 'Interactive prototype' },
+  'case.try': { pt: 'Testar o fluxo', en: 'Try the flow' },
+  'case.interactiveTag': { pt: 'interativo', en: 'interactive' },
   'case.client': { pt: 'Segmento', en: 'Sector' },
   'case.year': { pt: 'Publicado', en: 'Published' },
   'case.tools': { pt: 'Ferramentas', en: 'Tools' },
@@ -175,7 +183,7 @@ export const strings = {
 
   // mensagens
   'msg.from': { pt: 'Comentário no Behance · {project}', en: 'Behance comment · {project}' },
-  'msg.translation': { pt: 'Tradução', en: 'Translation' },
+  'msg.translation': { pt: 'Comentário original em português', en: 'Translated from Portuguese' },
   'msg.see': { pt: 'Abrir {project}', en: 'Open {project}' },
   'msg.inbox': { pt: 'Conversas', en: 'Conversations' },
   'msg.title': { pt: 'o que dizem.', en: 'what people say.' },

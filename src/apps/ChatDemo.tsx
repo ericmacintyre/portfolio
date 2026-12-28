@@ -10,7 +10,7 @@ import './ChatDemo.css'
 
 const ui = {
   title: { pt: 'teste o fluxo.', en: 'try the flow.' },
-  lead: { pt: 'Toque nos botões da conversa, como o cliente faria.', en: 'Tap the buttons in the chat, as a customer would.' },
+  lead: { pt: 'Este protótipo é interativo: toque nos botões da conversa, como o cliente faria.', en: 'This prototype is interactive: tap the buttons in the chat, as a customer would.' },
   notesTitle: { pt: 'O que observar', en: 'What to look for' },
   broker: { pt: 'Investimentos', en: 'Investments' },
   sub: { pt: 'nome da empresa ocultado', en: 'company name hidden' },
@@ -68,7 +68,7 @@ const notes: L[] = [
 type Offer = { name: L; rate: L; index: L; due: L; min: L; risk: L; tag: L }
 const offers: Offer[] = [
   {
-    name: { pt: 'CDB BANCO MARÉ S.A. - MAR/2029', en: 'CDB BANCO MARÉ S.A. - MAR/2029' },
+    name: { pt: 'CDB BANCO MARÉ S.A. - MAR/2029', en: 'CDB TIDE BANK - MAR/2029' },
     rate: { pt: '108% CDI', en: '108% CDI' },
     index: { pt: 'Pós-fixado', en: 'Floating' },
     due: { pt: '12/03/2029', en: '12 Mar 2029' },
@@ -77,7 +77,7 @@ const offers: Offer[] = [
     tag: { pt: 'Cobertura FGC', en: 'FGC protection' },
   },
   {
-    name: { pt: 'LCI BANCO SERRA ALTA - JUN/2028', en: 'LCI BANCO SERRA ALTA - JUN/2028' },
+    name: { pt: 'LCI BANCO SERRA ALTA - JUN/2028', en: 'LCI HIGHLAND BANK - JUN/2028' },
     rate: { pt: '10%', en: '10%' },
     index: { pt: 'Pré-fixado', en: 'Fixed' },
     due: { pt: '20/06/2028', en: '20 Jun 2028' },
@@ -86,7 +86,7 @@ const offers: Offer[] = [
     tag: { pt: 'Isento de IR', en: 'Income-tax free' },
   },
   {
-    name: { pt: 'CRA VALE DO IPÊ - SET/2031', en: 'CRA VALE DO IPÊ - SEP/2031' },
+    name: { pt: 'CRA VALE DO IPÊ - SET/2031', en: 'CRA GREEN VALLEY - SEP/2031' },
     rate: { pt: 'IPCA + 6%', en: 'IPCA + 6%' },
     index: { pt: 'Inflação', en: 'Inflation' },
     due: { pt: '15/09/2031', en: '15 Sep 2031' },

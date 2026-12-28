@@ -41,18 +41,18 @@ function Thread({ index }: { index: number }) {
       <Avatar name={m.author} />
       <div className="thread__body">
         <p className="thread__author">{m.author}</p>
-        <blockquote className="bubble" lang="pt-BR">
-          {m.text}
+        <blockquote className="bubble" >
+          {lang === 'pt' ? m.text : m.translation}
         </blockquote>
         {lang === 'en' && (
           <p className="thread__translation">
-            {t('msg.translation')}: “{m.translation}”
+            {t('msg.translation')}
           </p>
         )}
         <p className="thread__meta">
           {formatDate(m.date, lang, { day: 'numeric', month: 'long', year: 'numeric' })}
           <button type="button" className="thread__link" onClick={() => openProject(project.slug)}>
-            {t('msg.see', { project: project.name })}
+            {t('msg.see', { project: project.name[lang] })}
           </button>
         </p>
       </div>

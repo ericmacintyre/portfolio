@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, animate } from 'motion/react'
 import { projects, projectBySlug, type Project, type ProjectImage } from '../data/projects'
-import { useT, useLang, formatDate } from '../i18n'
+import { useT, useLang, formatDate, type L } from '../i18n'
 import { useShell } from '../os/Window'
 import { useWindows } from '../os/windows'
 import { useUI, copyText } from '../os/ui'
@@ -23,6 +23,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
   const prev = projects[(idx - 1 + projects.length) % projects.length]
   const scroller = useRef<HTMLDivElement>(null)
   const [lightbox, setLightbox] = useState<number | null>(null)
+  const reduced = useReducedMotion()
 
   const viewable: ProjectImage[] = [p.cover, ...(p.compare ? [p.compare.before, p.compare.after] : []), ...p.gallery]
   const galleryStart = viewable.length - p.gallery.length
@@ -51,15 +52,15 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
       {!mobile && (
         <header className="toolbar case__toolbar" data-drag>
           <div className="case__nav">
-            <button type="button" className="tool-btn" onClick={() => go(prev.slug)} aria-label={`${t('case.prev')}: ${prev.name}`}>
+            <button type="button" className="tool-btn" onClick={() => go(prev.slug)} aria-label={`${t('case.prev')}: ${prev.name[lang]}`}>
               <svg viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5" /></svg>
             </button>
-            <button type="button" className="tool-btn" onClick={() => go(next.slug)} aria-label={`${t('case.next')}: ${next.name}`}>
+            <button type="button" className="tool-btn" onClick={() => go(next.slug)} aria-label={`${t('case.next')}: ${next.name[lang]}`}>
               <svg viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5" /></svg>
             </button>
           </div>
           <div className="case__toolbar-title">
-            <p className="toolbar__title">{p.name}</p>
+            <p className="toolbar__title">{p.name[lang]}</p>
             <p className="toolbar__sub">{p.tagline[lang]}</p>
           </div>
           <span className="toolbar__spacer" />
@@ -77,12 +78,27 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           <Pic key={p.cover.key} k={p.cover.key} alt={p.cover.alt[lang]} sizes="(max-width: 900px) 100vw, 1080px" eager />
         </button>
 
-        <header className={`case__head${p.name.length > 18 ? ' case__head--stack' : ''}`}>
+        <header className={`case__head${p.demo || p.name[lang].length > 18 ? ' case__head--stack' : ''}`}>
           <h1 className="case__title">
-            {p.name.toLowerCase()}
+            {p.name[lang].toLowerCase()}
             <span className="case__dot" aria-hidden="true">.</span>
           </h1>
           <p className="case__tagline">{p.tagline[lang]}</p>
+          {p.demo && (
+            <button
+              type="button"
+              className="case__live"
+              onClick={() =>
+                document.getElementById('demo-title')?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
+              }
+            >
+              <span>
+                <i aria-hidden="true" />
+                {t('case.interactive')}
+              </span>
+              <strong>{t('case.try')} <span aria-hidden="true">↓</span></strong>
+            </button>
+          )}
           <dl className="case__facts">
             {facts.map((f) => (
               <div key={f.label}>
@@ -143,7 +159,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           <button type="button" className="case__next" onClick={() => go(next.slug)} style={{ ['--next-accent' as string]: next.accent }}>
             <span className="case__next-label">{t('case.next')}</span>
             <span className="case__next-name">
-              {next.name.toLowerCase()}
+              {next.name[lang].toLowerCase()}
               <span aria-hidden="true">.</span>
             </span>
             <span className="case__next-thumb">
@@ -224,8 +240,9 @@ function aspect(key: string) {
 
 /* ---------------------------------------------------------------- paleta */
 
-function Palette({ colours }: { colours: { name: string; hex: string }[] }) {
+function Palette({ colours }: { colours: { name: L; hex: string }[] }) {
   const t = useT()
+  const lang = useLang()
   const toast = useUI((s) => s.toast)
   return (
     <ul className="palette">
@@ -236,11 +253,11 @@ function Palette({ colours }: { colours: { name: string; hex: string }[] }) {
             className="palette__chip"
             aria-label={t('case.copyHex', { hex: c.hex })}
             onClick={async () => {
-              if (await copyText(c.hex)) toast(t('case.copied', { hex: c.hex }), c.name)
+              if (await copyText(c.hex)) toast(t('case.copied', { hex: c.hex }), c.name[lang])
             }}
           >
             <span className="palette__swatch" style={{ background: c.hex }} />
-            <span className="palette__name">{c.name}</span>
+            <span className="palette__name">{c.name[lang]}</span>
             <span className="palette__hex">{c.hex}</span>
           </button>
         </li>

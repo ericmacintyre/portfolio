@@ -37,7 +37,7 @@ a nostalgia do XP pelo macOS atual.
 | **Lixeira** | as identidades aposentadas (os "antes" dos redesigns). Não dá para esvaziar. |
 
 Também: Spotlight (`Ctrl K` / `⌘K`), menus navegáveis por teclado, menu de contexto
-na mesa, tema claro/escuro/automático, PT/EN, janelas arrastáveis e redimensionáveis,
+na mesa, tema claro/escuro/automático, EN (padrão)/PT, janelas arrastáveis e redimensionáveis,
 minimizar para o Dock, endereço por janela (`#/kozok`, `#/sobre`, `#/contato`…).
 
 ## Stack

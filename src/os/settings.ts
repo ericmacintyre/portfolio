@@ -16,12 +16,6 @@ type Settings = {
   setFollowAccent: (v: boolean) => void
 }
 
-// Português por padrão; quem chega com o navegador em outro idioma vê inglês.
-function initialLang(): Lang {
-  if (typeof navigator === 'undefined') return 'pt'
-  return navigator.language?.toLowerCase().startsWith('pt') ? 'pt' : 'en'
-}
-
 // Acesso ao storage pode lançar (aba anônima, storage bloqueado).
 const safeStorage = createJSONStorage(() => {
   try {
@@ -41,7 +35,7 @@ const safeStorage = createJSONStorage(() => {
 export const useSettings = create<Settings>()(
   persist(
     (set, get) => ({
-      lang: initialLang(),
+      lang: 'en', // inglês para todo mundo; o português é uma escolha de quem visita
       theme: 'dark',
       followAccent: true,
       setLang: (lang) => set({ lang }),
@@ -49,7 +43,13 @@ export const useSettings = create<Settings>()(
       setTheme: (theme) => set({ theme }),
       setFollowAccent: (followAccent) => set({ followAccent }),
     }),
-    { name: 'ericmac.settings', storage: safeStorage },
+    {
+      name: 'ericmac.settings',
+      storage: safeStorage,
+      // até a versão 0 o idioma vinha do navegador, então o que ficou guardado não foi escolha
+      version: 1,
+      migrate: (old) => ({ ...(old as Settings), lang: 'en' as const }),
+    },
   ),
 )
 

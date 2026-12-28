@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
+import { LangSwitch } from '../os/LangSwitch'
 import { Wallpaper } from '../os/Wallpaper'
 import { useWindows, topWindow, type AppId } from '../os/windows'
 import { ShellProvider } from '../os/Window'
@@ -61,6 +62,7 @@ export function Phone() {
     <div className="phone">
       <Wallpaper />
       <StatusBar />
+      <LangSwitch className="lang--island" />
       <main id="mesa" className="home" aria-hidden={top ? true : undefined} inert={top ? true : undefined}>
         <HomeScreen />
       </main>
@@ -83,7 +85,7 @@ export function Phone() {
                 <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" /></svg>
                 {below ? windowTitle(below, t) : t('mobile.home')}
               </button>
-              <p className="screen__title">{projects.find((p) => p.slug === top.slug)?.short ?? windowTitle(top, t)}</p>
+              <p className="screen__title">{t(projects.find((p) => p.slug === top.slug)?.short ?? { pt: windowTitle(top, t), en: windowTitle(top, t) })}</p>
             </header>
             <div className="screen__body">
               <ShellProvider value={{ id: top.id, active: true, mobile: true, titleId: '' }}>
@@ -151,13 +153,13 @@ function HomeScreen() {
                 openProject(latest.slug)
               }}
               style={{ ['--w-accent' as string]: latest.accent }}
-              aria-label={`${t('widget.latest')}: ${latest.name}`}
+              aria-label={`${t('widget.latest')}: ${latest.name[lang]}`}
             >
               <Pic k={latest.teaser ?? latest.cover.key} alt="" sizes="(min-width: 37.5em) 30vw, 50vw" />
               <span className="widget__latest-label">
                 <small>{t('widget.latest')}</small>
                 <strong>
-                  {(latest.short ?? latest.name).toLowerCase()}
+                  {(latest.short ?? latest.name)[lang].toLowerCase()}
                   <span>.</span>
                 </strong>
               </span>
@@ -213,7 +215,7 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
         <span className="tile__folder">
           <FolderIcon accent={p.accent} cover={p.cover.key} size={64} />
         </span>
-        <span className="tile__label">{p.short ?? p.name}</span>
+        <span className="tile__label">{t(p.short ?? p.name)}</span>
       </button>
     )
   }

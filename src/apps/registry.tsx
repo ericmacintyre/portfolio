@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import type { AppId, Win } from '../os/windows'
 import type { StringKey } from '../i18n/strings'
+import type { L } from '../i18n'
 import type { IconName } from '../brand/icons'
 import { projectBySlug } from '../data/projects'
 import { Projects } from './Projects'
@@ -40,8 +41,8 @@ export const appMeta: Record<AppId, { title: StringKey; icon: IconName }> = {
   trash: { title: 'app.trash', icon: 'trash' },
 }
 
-export function windowTitle(win: Pick<Win, 'app' | 'slug'>, t: (k: StringKey) => string) {
-  if (win.app === 'case' && win.slug) return projectBySlug[win.slug].name
+export function windowTitle(win: Pick<Win, 'app' | 'slug'>, t: (k: StringKey | L) => string) {
+  if (win.app === 'case' && win.slug) return t(projectBySlug[win.slug].name)
   return t(appMeta[win.app].title)
 }
 

@@ -102,13 +102,13 @@ function Widgets() {
         className="widget widget--latest"
         onClick={() => openProject(latest.slug)}
         style={{ ['--w-accent' as string]: latest.accent }}
-        aria-label={`${t('widget.latest')}: ${latest.name}, ${latest.tagline[lang]}`}
+        aria-label={`${t('widget.latest')}: ${latest.name[lang]}, ${latest.tagline[lang]}`}
       >
         <Pic k={latest.teaser ?? latest.cover.key} alt="" sizes="(max-width: 1180px) 300px, 340px" />
         <span className="widget__latest-label">
           <small>{t('widget.latest')}</small>
           <strong>
-            {latest.name.toLowerCase()}
+            {latest.name[lang].toLowerCase()}
             <span>.</span>
           </strong>
         </span>
@@ -151,10 +151,10 @@ function DesktopIcons() {
             onDoubleClick={() => openProject(p.slug)}
             onKeyDown={(e) => onKey(e, p.slug)}
             title={t('desk.openHint')}
-            aria-label={`${p.name}, ${p.tagline[lang]}`}
+            aria-label={`${p.name[lang]}, ${p.tagline[lang]}`}
           >
             <FolderIcon accent={p.accent} cover={p.cover.key} size={68} />
-            <span className="desk-icon__label">{p.name}</span>
+            <span className="desk-icon__label">{p.name[lang]}</span>
           </button>
         </li>
       ))}

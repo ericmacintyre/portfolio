@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { picture } from './images'
+import { useLang } from '../i18n'
+import { localKey, picture } from './images'
 
 type Props = {
   k: string
@@ -13,7 +14,7 @@ type Props = {
 
 /** <picture> com AVIF e WebP; aparece com um fade quando termina de carregar. */
 export function Pic({ k, alt, sizes = '100vw', className, eager, thumb, draggable = false }: Props) {
-  const p = picture(k, thumb ? 'thumb' : 'full')
+  const p = picture(localKey(k, useLang()), thumb ? 'thumb' : 'full')
   const [loaded, setLoaded] = useState(false)
   return (
     <picture className={`pic${loaded ? ' is-loaded' : ''}${className ? ` ${className}` : ''}`}>

@@ -154,8 +154,9 @@ export function Projects() {
                 >
                   <span className="finder__thumb">
                     <Pic k={p.cover.key} alt="" thumb sizes="(max-width: 900px) 90vw, 320px" />
+                    {p.demo && <span className="finder__live">{t('case.interactiveTag')}</span>}
                   </span>
-                  <span className="finder__name">{p.name}</span>
+                  <span className="finder__name">{p.name[lang]}</span>
                   <span className="finder__meta">
                     {p.tagline[lang]} · {formatDate(p.published, lang, { year: 'numeric' })}
                   </span>
@@ -179,7 +180,7 @@ export function Projects() {
                     <td>
                       <button type="button" className="finder__row-btn" onClick={() => openProject(p.slug)}>
                         <span className="sidebar__dot" style={{ background: p.accent }} aria-hidden="true" />
-                        {p.name}
+                        {p.name[lang]}
                       </button>
                     </td>
                     <td>{p.tagline[lang]}</td>
@@ -203,7 +204,7 @@ export function Projects() {
           <motion.div
             className="quicklook"
             role="dialog"
-            aria-label={t('finder.quicklook', { name: peek.name })}
+            aria-label={t('finder.quicklook', { name: peek.name[lang] })}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -220,7 +221,7 @@ export function Projects() {
               <Pic k={peek.cover.key} alt={peek.cover.alt[lang]} sizes="600px" eager />
               <figcaption>
                 <span>
-                  <strong>{peek.name}</strong> · {peek.tagline[lang]}
+                  <strong>{peek.name[lang]}</strong> · {peek.tagline[lang]}
                 </span>
                 <button
                   type="button"

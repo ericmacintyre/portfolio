@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import { LOGO_H, LOGO_PATHS, LOGO_W, SQUIRCLE } from './shapes'
-import { picture } from '../lib/images'
+import { useLang } from '../i18n'
+import { localKey, picture } from '../lib/images'
 
 export type IconName =
   | 'projects'
@@ -124,7 +125,7 @@ export function AppIcon({ name, size = 56 }: { name: IconName; size?: number }) 
 /** Pasta do macOS tingida com a cor da marca; a capa do projeto aparece por trás da frente translúcida. */
 export function FolderIcon({ accent, cover, size = 72 }: { accent: string; cover: string; size?: number }) {
   const id = useId().replace(/:/g, '')
-  const src = picture(cover, 'thumb').img.src
+  const src = picture(localKey(cover, useLang()), 'thumb').img.src
   const front = 'M2 34a5 5 0 0 1 5-5h86a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5Z'
   return (
     <svg className="folder-icon" width={rem(size)} height={rem(size * 0.82)} viewBox="0 0 100 82" aria-hidden="true" focusable="false">

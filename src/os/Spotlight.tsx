@@ -51,10 +51,10 @@ function Panel() {
     const r: Result[] = projects.map((p) => ({
       id: `p-${p.slug}`,
       group: 'projects',
-      label: p.name,
+      label: p.name[lang],
       sub: `${p.tagline[lang]} · ${p.sector[lang]}`,
       icon: { kind: 'folder', accent: p.accent, cover: p.cover.key },
-      keywords: [p.name, p.tagline.pt, p.tagline.en, p.sector.pt, p.sector.en, ...p.fields.flatMap((f) => [f.pt, f.en]), ...p.tools, 'projeto project case'].join(' '),
+      keywords: [p.name.pt, p.name.en, p.tagline.pt, p.tagline.en, p.sector.pt, p.sector.en, ...p.fields.flatMap((f) => [f.pt, f.en]), ...p.tools, 'projeto project case'].join(' '),
       run: () => openProject(p.slug),
     }))
     const apps: [string, IconName, string, () => void][] = [

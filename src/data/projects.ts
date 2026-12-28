@@ -15,9 +15,9 @@ export type Section = { heading: L; body: L[] }
 
 export type Project = {
   slug: 'fluxo-de-reinvestimento' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
-  name: string
+  name: L
   /** nome curto, para os espaços apertados do celular */
-  short?: string
+  short?: L
   tagline: L
   sector: L
   published: string // ISO
@@ -40,7 +40,7 @@ export type Project = {
   /** simulação interativa, depois da seção `afterSection` */
   demo?: { afterSection: number }
   gallery: ProjectImage[]
-  palette?: { name: string; hex: string }[]
+  palette?: { name: L; hex: string }[]
   draft?: boolean
 }
 
@@ -49,8 +49,8 @@ export const projects: Project[] = [
   // inventados. Nada aqui vem de dado real de cliente ou de investimento.
   {
     slug: 'fluxo-de-reinvestimento',
-    name: 'Fluxo de reinvestimento',
-    short: 'Reinvestimento',
+    name: { pt: 'Fluxo de reinvestimento', en: 'Reinvestment flow' },
+    short: { pt: 'Reinvestimento', en: 'Reinvestment' },
     tagline: { pt: 'vencimento de renda fixa no WhatsApp', en: 'reinvesting matured fixed income on WhatsApp' },
     sector: { pt: 'investimentos', en: 'investments' },
     published: '2026-12-28',
@@ -136,6 +136,10 @@ export const projects: Project[] = [
             pt: 'Estruturei a jornada, desenhei as telas e os cartões, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
             en: 'I structured the journey, designed the screens and cards, wrote the messages and handed the flow over to the development team.',
           },
+          {
+            pt: 'Também criei todo o sistema de imagens e planejei a API que gera os cartões do carrossel: o layout é um só, e os dados de cada opção de renda fixa entram como variáveis. Assim, a prateleira muda sem que alguém precise redesenhar cada cartão.',
+            en: 'I also created the whole image system and planned the API that generates the carousel cards: there is one layout, and the data for each fixed-income option comes in as variables. That way, the shelf changes without anyone having to redesign each card.',
+          },
         ],
       },
     ],
@@ -152,7 +156,7 @@ export const projects: Project[] = [
 
   {
     slug: 'healthy-creatives',
-    name: 'Healthy Creatives',
+    name: { pt: 'Healthy Creatives', en: 'Healthy Creatives' },
     tagline: { pt: 'TCC de design gráfico', en: 'graphic design thesis' },
     sector: { pt: 'suplementos para criativos', en: 'supplements for creatives' },
     published: '2026-02-12',
@@ -298,16 +302,16 @@ export const projects: Project[] = [
       },
     ],
     palette: [
-      { name: 'Creative Purple', hex: '#3B1E8C' },
-      { name: 'Ink Blue', hex: '#23279A' },
-      { name: 'Black', hex: '#111111' },
-      { name: 'White', hex: '#FFFFFF' },
+      { name: { pt: 'Roxo criativo', en: 'Creative Purple' }, hex: '#3B1E8C' },
+      { name: { pt: 'Azul tinta', en: 'Ink Blue' }, hex: '#23279A' },
+      { name: { pt: 'Preto', en: 'Black' }, hex: '#111111' },
+      { name: { pt: 'Branco', en: 'White' }, hex: '#FFFFFF' },
     ],
   },
 
   {
     slug: 'kozok',
-    name: 'Kozok',
+    name: { pt: 'Kozok', en: 'Kozok' },
     tagline: { pt: 'rebranding', en: 'rebrand' },
     sector: { pt: 'distribuidora', en: 'distribution' },
     published: '2026-01-28',
@@ -407,16 +411,16 @@ export const projects: Project[] = [
       },
     ],
     palette: [
-      { name: 'Blue', hex: '#0046BF' },
-      { name: 'Navy', hex: '#102133' },
-      { name: 'Black', hex: '#000000' },
-      { name: 'White', hex: '#FFFFFF' },
+      { name: { pt: 'Azul', en: 'Blue' }, hex: '#0046BF' },
+      { name: { pt: 'Azul-marinho', en: 'Navy' }, hex: '#102133' },
+      { name: { pt: 'Preto', en: 'Black' }, hex: '#000000' },
+      { name: { pt: 'Branco', en: 'White' }, hex: '#FFFFFF' },
     ],
   },
 
   {
     slug: 'tecinsoles',
-    name: 'Tecinsoles',
+    name: { pt: 'Tecinsoles', en: 'Tecinsoles' },
     tagline: { pt: 'redesign', en: 'redesign' },
     sector: { pt: 'palmilhas', en: 'insoles' },
     published: '2025-02-27',
@@ -515,15 +519,15 @@ export const projects: Project[] = [
       },
     ],
     palette: [
-      { name: 'Green', hex: '#26FF00' },
-      { name: 'Black', hex: '#000000' },
-      { name: 'White', hex: '#FFFFFF' },
+      { name: { pt: 'Verde', en: 'Green' }, hex: '#26FF00' },
+      { name: { pt: 'Preto', en: 'Black' }, hex: '#000000' },
+      { name: { pt: 'Branco', en: 'White' }, hex: '#FFFFFF' },
     ],
   },
 
   {
     slug: 'raizes',
-    name: 'Raízes',
+    name: { pt: 'Raízes', en: 'Raízes' },
     tagline: { pt: 'sabor sem glúten', en: 'gluten-free flavour' },
     sector: { pt: 'alimentação sem glúten', en: 'gluten-free food' },
     published: '2024-09-20',
@@ -625,11 +629,11 @@ export const projects: Project[] = [
       },
     ],
     palette: [
-      { name: 'Raízes Green', hex: '#05A098' },
-      { name: 'Raízes Cream', hex: '#FFF9CA' },
-      { name: 'Raízes Deep Green', hex: '#006D6A' },
-      { name: 'Raízes Yellow', hex: '#FFC200' },
-      { name: 'Raízes Red', hex: '#FF1515' },
+      { name: { pt: 'Verde Raízes', en: 'Raízes Green' }, hex: '#05A098' },
+      { name: { pt: 'Creme Raízes', en: 'Raízes Cream' }, hex: '#FFF9CA' },
+      { name: { pt: 'Verde-escuro Raízes', en: 'Raízes Deep Green' }, hex: '#006D6A' },
+      { name: { pt: 'Amarelo Raízes', en: 'Raízes Yellow' }, hex: '#FFC200' },
+      { name: { pt: 'Vermelho Raízes', en: 'Raízes Red' }, hex: '#FF1515' },
     ],
   },
 ]

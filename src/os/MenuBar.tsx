@@ -4,6 +4,7 @@ import { useUI } from './ui'
 import { useSettings } from './settings'
 import { openApp, openProject, openExternal, links } from './actions'
 import { useT, useLang } from '../i18n'
+import { LangSwitch } from './LangSwitch'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
 import { windowTitle } from '../apps/registry'
@@ -89,7 +90,7 @@ export function MenuBar() {
       id: 'go',
       label: t('menu.go'),
       items: [
-        ...projects.map((p) => ({ label: p.name, onSelect: () => openProject(p.slug) })),
+        ...projects.map((p) => ({ label: p.name[lang], onSelect: () => openProject(p.slug) })),
         'sep' as const,
         { label: 'Behance', onSelect: () => openExternal(links.behance) },
         { label: 'LinkedIn', onSelect: () => openExternal(links.linkedin) },
@@ -122,14 +123,7 @@ export function MenuBar() {
     <header className="menubar">
       <Menus menus={menus} />
       <div className="menubar__right">
-        <button
-          type="button"
-          className="menubar__btn menubar__lang"
-          onClick={() => useSettings.getState().toggleLang()}
-          aria-label={lang === 'pt' ? 'Idioma: português. Switch to English' : 'Language: English. Mudar para português'}
-        >
-          {lang.toUpperCase()}
-        </button>
+        <LangSwitch />
         <button type="button" className="menubar__btn" onClick={() => setSpotlight(true)} aria-label={t('spot.label')}>
           <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="M10.4 10.4L14 14" /></svg>
         </button>

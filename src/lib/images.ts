@@ -3,6 +3,8 @@
 // três larguras a partir dos originais, sem ampliar os que já são menores que a
 // maior largura.
 
+import type { Lang } from '../i18n'
+
 export type Picture = {
   sources: Record<string, string>
   img: { src: string; w: number; h: number }
@@ -39,6 +41,11 @@ const full = byName(originals)
 const small = byName(thumbs)
 
 export type ImageKey = string
+
+/** Peças com texto traduzível têm uma irmã `-en`; as fotos dos projetos são uma só. */
+export function localKey(key: ImageKey, lang: Lang): ImageKey {
+  return lang === 'en' && full[`${key}-en`] ? `${key}-en` : key
+}
 
 export function picture(key: ImageKey, size: 'full' | 'thumb' = 'full'): Picture {
   const pic = (size === 'thumb' ? small : full)[key]
