@@ -8,6 +8,12 @@ var MAX_POR_DIA = 10; // convites que o site pode criar por dia
 var MAX_POR_EMAIL = 2; // conversas futuras com o mesmo e-mail
 var HORA = 3600000;
 
+/** Rodar no editor depois de mudar permissões: o Google pede as que faltam. O site não chama esta função. */
+function autorizar() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  console.log('Tudo autorizado. E-mails restantes hoje: ' + MailApp.getRemainingDailyQuota());
+}
+
 function doGet() {
   try {
     var agora = Date.now();

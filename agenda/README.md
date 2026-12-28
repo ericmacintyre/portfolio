@@ -13,6 +13,7 @@ rodando na conta do Eric. Não há senha nem chave neste repositório.
 5. Cole a URL em `booking.endpoint`, em `src/data/profile.ts`, e publique o site.
 
 Para mudar o código depois: **Implantar → Gerenciar implantações → Editar → Nova versão** (a URL não muda).
+Se as permissões do manifesto mudarem, rode antes a função `autorizar` no editor.
 
 ## Regras
 
