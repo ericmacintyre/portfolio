@@ -144,9 +144,7 @@ export const strings = {
     en: 'Have a project in mind? Tell me what you need to solve.',
   },
   'about.stat1': { pt: '+3 milhões', en: '3 million+' },
-  'about.stat1Label': { pt: 'de clientes impactados', en: 'customers reached' },
-  'about.stat2': { pt: 'R$ milhões', en: 'R$ millions' },
-  'about.stat2Label': { pt: 'alocados com apoio dos projetos', en: 'invested with help from my projects' },
+  'about.stat1Label': { pt: 'de clientes impactados pelos meus projetos', en: 'customers reached by my projects' },
   'about.projects': { pt: 'Ver projetos', en: 'See projects' },
   'about.contact': { pt: 'Conversar sobre um projeto', en: 'Discuss a project' },
 

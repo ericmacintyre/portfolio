@@ -7,7 +7,7 @@ import type { L } from '../i18n'
 export const profile = {
   name: 'Eric Macintyre',
   fullName: 'Eric Macintyre',
-  role: { pt: 'UI/UX Designer', en: 'UI/UX Designer' } satisfies L,
+  role: { pt: 'Product Designer', en: 'Product Designer' } satisfies L,
   city: { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' } satisfies L,
   education: { pt: 'Design Gráfico · Belas Artes SP, 2025', en: 'Graphic Design · Belas Artes SP, 2025' } satisfies L,
   behanceSince: 2020,

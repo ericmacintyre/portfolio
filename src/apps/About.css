@@ -68,9 +68,6 @@
 }
 
 .about__stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.625rem;
   width: 100%;
 }
 
@@ -93,7 +90,7 @@
 .about__stats dd {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--fs-17);
+  font-size: var(--fs-28);
   letter-spacing: -0.03em;
 }
 

@@ -45,10 +45,6 @@ export function About() {
             <dt>{t('about.stat1Label')}</dt>
             <dd>{t('about.stat1')}</dd>
           </div>
-          <div>
-            <dt>{t('about.stat2Label')}</dt>
-            <dd>{t('about.stat2')}</dd>
-          </div>
         </dl>
         <div className="about__intro">
           <p>{t('about.p1')}</p>

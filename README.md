@@ -1,6 +1,6 @@
 # Eric Macintyre — portfólio
 
-Portfólio do **Eric Macintyre** (UI/UX Designer) como um **Mac**: barra de
+Portfólio do **Eric Macintyre** (Product Designer) como um **Mac**: barra de
 menus, Dock, janelas, Spotlight, Central de Controle. No celular, o mesmo conteúdo
 vira um **iPhone**: tela inicial com widgets, apps em tela cheia.
 
