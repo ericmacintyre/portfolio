@@ -353,7 +353,7 @@ function Banner() {
       <small>
         {pt
           ? '*Segundo o Banco Central (out/2026), R$ 4,62 bilhões de pessoas físicas permanecem esquecidos no sistema financeiro.'
-          : '*According to Brazil’s Central Bank (Oct 2026), R$4.62 billion belonging to individuals remains unclaimed in the financial system.'}
+          : '*According to Brazil’s Central Bank (Oct 2026), R$4.62 billion belonging to individuals remains forgotten in the financial system.'}
       </small>
     </div>
   )
@@ -377,8 +377,8 @@ function Notice() {
       ) : (
         <>
           <p>
-            That means <strong>your money stops earning.</strong> Don’t miss the chance to <strong>grow your wealth</strong> with our{' '}
-            <strong>best returns right now!</strong>
+            That means <strong>your money stops earning.</strong> Don’t miss the opportunity to <strong>grow your wealth</strong> with our{' '}
+            <strong>best rates right now!</strong>
           </p>
           <p>👉 Want to see them?</p>
         </>
