@@ -77,16 +77,7 @@
 }
 
 .pwidget__name {
-  margin-top: 0.375rem;
-  font-family: var(--font-brand);
-  font-weight: 700;
-  font-size: clamp(2.4rem, 13vw, 3.4rem);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
-}
-
-.pwidget__name span {
-  color: var(--accent);
+  margin: 0.75rem 0 0.375rem;
 }
 
 .pwidget__role {

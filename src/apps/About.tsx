@@ -1,3 +1,4 @@
+import { Wordmark } from '../brand/Wordmark'
 import { profile } from '../data/profile'
 import { cap, useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
@@ -33,12 +34,10 @@ export function About() {
           </div>
           <div>
             <h1 className="about__name">
-              eric{' '}
-              <br />
-              macintyre<span>.</span>
+              <Wordmark />
             </h1>
             <p className="about__role">
-              {profile.role[lang]} · {profile.city[lang]}
+              {profile.name} · {profile.role[lang]} · {profile.city[lang]}
             </p>
           </div>
         </header>
