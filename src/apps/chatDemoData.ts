@@ -1,0 +1,162 @@
+import type { L } from '../i18n'
+
+// Simulação do fluxo de reinvestimento. As mensagens seguem o fluxo original; o nome da
+// empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
+// Não trocar por dados reais.
+
+export const ui = {
+  lead: { pt: 'Este protótipo é interativo: toque nos botões da conversa, como o cliente faria.', en: 'This prototype is interactive: tap the buttons in the chat, as a customer would.' },
+  today: { pt: 'Hoje', en: 'Today' },
+  restart: { pt: 'Recomeçar conversa', en: 'Restart chat' },
+  log: { pt: 'Conversa simulada', en: 'Simulated chat' },
+  offersLabel: { pt: 'Opções de investimento', en: 'Investment options' },
+  notice: {
+    pt: 'Isto é uma simulação: nada aqui é real. O projeto existe, mas nomes, produtos, taxas, datas e valores foram ocultados ou inventados. Não é oferta de investimento.',
+    en: 'This is a simulation: nothing here is real. The project exists, but names, products, rates, dates and amounts were hidden or made up. Not an investment offer.',
+  },
+  matured: { pt: 'SUA RENDA FIXA VENCEU!', en: 'YOUR FIXED INCOME HAS MATURED!' },
+  yes: { pt: 'Sim, por favor', en: 'Yes, please' },
+  no: { pt: 'Agora não', en: 'Not now' },
+  offersMsg: { pt: 'Confira estes produtos de Renda Fixa que separamos para você:', en: 'Check out these Fixed Income products we picked for you:' },
+  details: { pt: 'Detalhes do produto', en: 'Product details' },
+  invest: { pt: 'Investir agora', en: 'Invest now' },
+  detailsMsg: { pt: 'Ótimo! Vou te apresentar mais sobre o produto.', en: 'Great! Let me tell you more about the product.' },
+  next: { pt: 'O que você deseja fazer?', en: 'What would you like to do?' },
+  notInterested: { pt: 'Não tenho interesse', en: 'I’m not interested' },
+  end: { pt: 'A simulação termina aqui', en: 'The simulation ends here' },
+  back: { pt: 'Voltar para a conversa', en: 'Back to the chat' },
+  platform: { pt: 'Você está na plataforma da empresa', en: 'You are on the company’s platform' },
+  shelf: { pt: 'Renda Fixa', en: 'Fixed Income' },
+  filters: { pt: 'Filtros', en: 'Filters' },
+  f2: { pt: 'Mercado secundário', en: 'Secondary market' },
+  f3: { pt: 'Isento de IR', en: 'Income-tax free' },
+  sort: { pt: 'Ordenar', en: 'Sort' },
+  more: { pt: 'Saiba mais', en: 'Learn more' },
+  investShort: { pt: 'Investir', en: 'Invest' },
+  redemption: { pt: 'Resgate', en: 'Redemption' },
+  asset: { pt: 'Ativo', en: 'Asset' },
+  gross: { pt: 'Taxa Bruta', en: 'Gross rate' },
+  minimum: { pt: 'Aplicação mínima', en: 'Minimum amount' },
+  rate: { pt: 'Rentabilidade', en: 'Return' },
+  index: { pt: 'Indexador', en: 'Index' },
+  liq: { pt: 'Liquidez', en: 'Liquidity' },
+  liqV: { pt: 'No Vencimento', en: 'At maturity' },
+  due: { pt: 'Vencimento', en: 'Maturity' },
+  dName: { pt: 'Nome do ativo', en: 'Asset name' },
+  dGross: { pt: 'Taxa bruta', en: 'Gross rate' },
+  dLock: { pt: 'Carência para resgate', en: 'Redemption lock-up' },
+  dDue: { pt: 'Data de vencimento', en: 'Maturity date' },
+  dMin: { pt: 'Investimento mínimo', en: 'Minimum investment' },
+  dRisk: { pt: 'Classificação de risco', en: 'Risk rating' },
+  // plataforma: detalhes do produto
+  backShelf: { pt: 'Voltar para a lista', en: 'Back to the list' },
+  pRate: { pt: 'Rentabilidade (a.a.)', en: 'Return (per year)' },
+  pDetails: { pt: 'Detalhes', en: 'Details' },
+  pMax: { pt: 'Investimento máximo', en: 'Maximum investment' },
+  pInterest: { pt: 'Juros', en: 'Interest' },
+  pAmort: { pt: 'Amortização', en: 'Amortization' },
+  pMinQty: { pt: 'Quantidade mínima', en: 'Minimum quantity' },
+  pMaxQty: { pt: 'Quantidade máxima', en: 'Maximum quantity' },
+  pUnit: { pt: 'Preço unitário', en: 'Unit price' },
+  pFgc: { pt: 'Garantia FGC', en: 'FGC guarantee' },
+  pFgcYes: {
+    pt: 'O Fundo Garantidor de Créditos protege até R$ 250 mil por pessoa ou empresa em cada instituição, com teto de R$ 1 milhão a cada quatro anos.',
+    en: 'Brazil’s Credit Guarantee Fund (FGC) protects up to R$250,000 per person or company at each institution, capped at R$1 million every four years.',
+  },
+  pFgcNo: {
+    pt: 'Este tipo de produto não tem a proteção do Fundo Garantidor de Créditos.',
+    en: 'This type of product isn’t protected by Brazil’s Credit Guarantee Fund (FGC).',
+  },
+  // plataforma: valor, a última tela
+  backDetails: { pt: 'Voltar para os detalhes', en: 'Back to the details' },
+  aTitle: { pt: 'Quanto você deseja investir?', en: 'How much would you like to invest?' },
+  aBalance: { pt: 'Saldo disponível para investir:', en: 'Available to invest:' },
+  aMin: { pt: 'O valor mínimo é', en: 'The minimum amount is' },
+  aField: { pt: 'Valor do investimento', en: 'Investment amount' },
+  aTotal: { pt: 'Total', en: 'All' },
+  aAdd: { pt: 'Somar', en: 'Add' },
+  aOver: { pt: 'O valor passa do saldo disponível.', en: 'The amount is over your available balance.' },
+  aStep: { pt: 'Use múltiplos de', en: 'Use multiples of' },
+  aMaxV: { pt: 'Valor máximo', en: 'Maximum amount' },
+  aRisk: { pt: 'Risco da sua carteira', en: 'Your portfolio’s risk' },
+  aRiskWait: { pt: 'Escolha um valor', en: 'Choose an amount' },
+  aNext: { pt: 'Continuar para o resumo', en: 'Continue to summary' },
+  aQty: { pt: 'Quantidade', en: 'Quantity' },
+  aDate: { pt: 'Data do investimento', en: 'Investment date' },
+  endTitle: { pt: 'A simulação termina aqui.', en: 'The simulation ends here.' },
+  endText: {
+    pt: 'Na plataforma, o cliente ainda confere o resumo e confirma. Nada foi contratado aqui.',
+    en: 'On the platform, customers still review the summary and confirm. Nothing was invested here.',
+  },
+} satisfies Record<string, L>
+
+export type Offer = {
+  name: L
+  rate: L
+  index: L
+  due: L
+  min: L
+  max: L
+  unit: L
+  minQty: L
+  maxQty: L
+  risk: L
+  rating: L
+  tag: L
+  fgc: boolean
+  /** mínimo e preço unitário em centavos, para as contas da tela de valor */
+  cents: { min: number; unit: number }
+}
+
+/** Saldo inventado do cliente da simulação, em centavos. */
+export const balance = 800_000
+export const offers: Offer[] = [
+  {
+    name: { pt: 'CDB BANCO MARÉ S.A. - MAR/2029', en: 'CDB TIDE BANK - MAR/2029' },
+    rate: { pt: '108% CDI', en: '108% CDI' },
+    index: { pt: 'Pós-fixado', en: 'Floating' },
+    due: { pt: '12/03/2029', en: '12 Mar 2029' },
+    min: { pt: 'R$ 500,00', en: 'R$500.00' },
+    max: { pt: 'R$ 500.000,00', en: 'R$500,000.00' },
+    unit: { pt: 'R$ 100,00', en: 'R$100.00' },
+    minQty: { pt: '5', en: '5' },
+    maxQty: { pt: '5.000', en: '5,000' },
+    risk: { pt: 'baixo', en: 'low' },
+    rating: { pt: 'AA (fictícia)', en: 'AA (fictional)' },
+    tag: { pt: 'Cobertura FGC', en: 'FGC protection' },
+    fgc: true,
+    cents: { min: 50_000, unit: 10_000 },
+  },
+  {
+    name: { pt: 'LCI BANCO SERRA ALTA - JUN/2028', en: 'LCI HIGHLAND BANK - JUN/2028' },
+    rate: { pt: '10%', en: '10%' },
+    index: { pt: 'Pré-fixado', en: 'Fixed' },
+    due: { pt: '20/06/2028', en: '20 Jun 2028' },
+    min: { pt: 'R$ 1.000,00', en: 'R$1,000.00' },
+    max: { pt: 'R$ 300.000,00', en: 'R$300,000.00' },
+    unit: { pt: 'R$ 100,00', en: 'R$100.00' },
+    minQty: { pt: '10', en: '10' },
+    maxQty: { pt: '3.000', en: '3,000' },
+    risk: { pt: 'baixo', en: 'low' },
+    rating: { pt: 'AA (fictícia)', en: 'AA (fictional)' },
+    tag: { pt: 'Isento de IR', en: 'Income-tax free' },
+    fgc: true,
+    cents: { min: 100_000, unit: 10_000 },
+  },
+  {
+    name: { pt: 'CRA VALE DO IPÊ - SET/2031', en: 'CRA GREEN VALLEY - SEP/2031' },
+    rate: { pt: 'IPCA + 6%', en: 'IPCA + 6%' },
+    index: { pt: 'Inflação', en: 'Inflation' },
+    due: { pt: '15/09/2031', en: '15 Sep 2031' },
+    min: { pt: 'R$ 2.000,00', en: 'R$2,000.00' },
+    max: { pt: 'R$ 200.000,00', en: 'R$200,000.00' },
+    unit: { pt: 'R$ 1.000,00', en: 'R$1,000.00' },
+    minQty: { pt: '2', en: '2' },
+    maxQty: { pt: '200', en: '200' },
+    risk: { pt: 'médio', en: 'medium' },
+    rating: { pt: 'BBB (fictícia)', en: 'BBB (fictional)' },
+    tag: { pt: 'Isento de IR', en: 'Income-tax free' },
+    fgc: false,
+    cents: { min: 200_000, unit: 100_000 },
+  },
+]
