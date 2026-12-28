@@ -43,16 +43,16 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  // Case de produto. Marca, produtos, taxas, datas e valores são inventados e os textos do
-  // fluxo foram reescritos: nada aqui vem de dado real de empresa ou de cliente.
+  // Case de produto. O nome da empresa foi retirado; produtos, taxas, datas e valores são
+  // inventados. Nada aqui vem de dado real de cliente ou de investimento.
   {
     slug: 'reinvestir',
     name: 'Reinvestir',
     tagline: { pt: 'fluxo de investimento no WhatsApp', en: 'an investment flow on WhatsApp' },
     sector: { pt: 'investimentos', en: 'investments' },
     published: '2026-12-28',
-    accent: '#D9480F',
-    glow: '#FF7A3D',
+    accent: '#14804A',
+    glow: '#2FCF7C',
     onAccent: '#FFFFFF',
     tools: ['Figma', 'Blip'],
     fields: [
@@ -96,8 +96,8 @@ export const projects: Project[] = [
             en: 'Each message does one job: notify, show options or explain. Replies are buttons, so customers move forward without typing.',
           },
           {
-            pt: 'As opções aparecem lado a lado e sempre na mesma ordem: rentabilidade, vencimento, aplicação mínima e risco. Quem já decidiu investe direto; quem tem dúvida abre os detalhes. E dá para dizer não em qualquer momento.',
-            en: 'Options sit side by side, always in the same order: return, maturity, minimum amount and risk. Those who have decided can invest right away; those unsure can open the details. And customers can say no at any point.',
+            pt: 'As opções aparecem lado a lado, com os mesmos dados no mesmo lugar: rentabilidade, indexador, liquidez e vencimento. Quem já decidiu investe direto; quem tem dúvida abre os detalhes. E dá para recusar sem ter que explicar.',
+            en: 'Options sit side by side, with the same data in the same place: return, index, liquidity and maturity. Those who have decided can invest right away; those unsure can open the details. And customers can decline without having to explain.',
           },
         ],
       },

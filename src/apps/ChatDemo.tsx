@@ -1,114 +1,117 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLang, type L } from '../i18n'
 import { useReducedMotion } from '../os/settings'
 import { Dotted } from '../lib/Dotted'
 import './ChatDemo.css'
 
-// Simulação do fluxo de reinvestimento. TUDO aqui é fictício: a corretora, os
-// produtos, as taxas, as datas e os valores. Não trocar por dados reais.
+// Simulação do fluxo de reinvestimento. As mensagens seguem o fluxo original; o nome da
+// empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
+// Não trocar por dados reais.
 
 const ui = {
   title: { pt: 'teste o fluxo.', en: 'try the flow.' },
   lead: { pt: 'Toque nos botões da conversa, como o cliente faria.', en: 'Tap the buttons in the chat, as a customer would.' },
   notesTitle: { pt: 'O que observar', en: 'What to look for' },
-  broker: { pt: 'Corretora Laranjeira', en: 'Laranjeira Broker' },
-  sub: { pt: 'empresa fictícia', en: 'fictional company' },
+  broker: { pt: 'Investimentos', en: 'Investments' },
+  sub: { pt: 'nome da empresa ocultado', en: 'company name hidden' },
   restart: { pt: 'Recomeçar', en: 'Restart' },
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
   typing: { pt: 'digitando…', en: 'typing…' },
-  offers: { pt: 'Opções de investimento', en: 'Investment options' },
+  offersLabel: { pt: 'Opções de investimento', en: 'Investment options' },
   notice: {
-    pt: 'Simulação com marca, produtos, taxas e valores fictícios. Não é oferta de investimento.',
-    en: 'Simulation with a fictional brand, products, rates and amounts. Not an investment offer.',
+    pt: 'Simulação: nome da empresa ocultado; produtos, taxas, datas e valores fictícios. Não é oferta de investimento.',
+    en: 'Simulation: company name hidden; products, rates, dates and amounts are fictional. Not an investment offer.',
   },
-  bannerTop: { pt: 'Seu investimento venceu', en: 'Your investment has matured' },
-  bannerBig: { pt: 'hora de escolher o próximo.', en: 'time to pick the next one.' },
-  hello: {
-    pt: 'Oi, Marina! O valor já está na sua conta e, por enquanto, parado. Quer ver onde ele pode voltar a render?',
-    en: 'Hi, Marina! The money is back in your account and, for now, sitting still. Want to see where it could start earning again?',
-  },
-  see: { pt: 'Ver opções', en: 'See options' },
+  matured: { pt: 'SUA RENDA FIXA VENCEU!', en: 'YOUR FIXED INCOME HAS MATURED!' },
+  yes: { pt: 'Sim, por favor', en: 'Yes, please' },
   no: { pt: 'Agora não', en: 'Not now' },
-  offersMsg: { pt: 'Separei três opções de renda fixa. Arraste para o lado para comparar.', en: 'Here are three fixed-income options. Swipe sideways to compare.' },
-  details: { pt: 'Ver detalhes', en: 'See details' },
-  invest: { pt: 'Investir', en: 'Invest' },
-  others: { pt: 'Ver outras opções', en: 'See other options' },
-  next: { pt: 'O que você prefere fazer?', en: 'What would you like to do?' },
-  bye: { pt: 'Tudo bem, sem pressa. Quando quiser rever as opções, é só tocar aqui.', en: 'No problem, take your time. Whenever you want to see the options again, just tap here.' },
-  end: {
-    pt: 'Tudo certo! O próximo passo seria revisar e confirmar. A simulação termina aqui.',
-    en: 'All set! The next step would be to review and confirm. The simulation ends here.',
-  },
+  offersMsg: { pt: 'Confira estes produtos de Renda Fixa que separamos para você:', en: 'Check out these Fixed Income products we picked for you:' },
+  details: { pt: 'Detalhes do produto', en: 'Product details' },
+  invest: { pt: 'Investir agora', en: 'Invest now' },
+  detailsMsg: { pt: 'Ótimo! Vou te apresentar mais sobre o produto.', en: 'Great! Let me tell you more about the product.' },
+  next: { pt: 'O que você deseja fazer?', en: 'What would you like to do?' },
+  notInterested: { pt: 'Não tenho interesse', en: 'I’m not interested' },
+  end: { pt: 'A simulação termina aqui', en: 'The simulation ends here' },
+  asset: { pt: 'Ativo', en: 'Asset' },
+  gross: { pt: 'Taxa Bruta', en: 'Gross rate' },
+  minimum: { pt: 'Aplicação mínima', en: 'Minimum amount' },
   rate: { pt: 'Rentabilidade', en: 'Return' },
+  index: { pt: 'Indexador', en: 'Index' },
+  liq: { pt: 'Liquidez', en: 'Liquidity' },
+  liqV: { pt: 'No Vencimento', en: 'At maturity' },
   due: { pt: 'Vencimento', en: 'Maturity' },
-  min: { pt: 'Aplicação mínima', en: 'Minimum amount' },
-  risk: { pt: 'Risco', en: 'Risk' },
-  liq: { pt: 'Resgate', en: 'Redemption' },
-  liqV: { pt: 'no vencimento', en: 'at maturity' },
+  dName: { pt: 'Nome do ativo', en: 'Asset name' },
+  dGross: { pt: 'Taxa bruta', en: 'Gross rate' },
+  dLock: { pt: 'Carência para resgate', en: 'Redemption lock-up' },
+  dDue: { pt: 'Data de vencimento', en: 'Maturity date' },
+  dMin: { pt: 'Investimento mínimo', en: 'Minimum investment' },
+  dRisk: { pt: 'Classificação de risco', en: 'Risk rating' },
 } satisfies Record<string, L>
 
 const notes: L[] = [
   { pt: 'O aviso explica o que aconteceu antes de oferecer qualquer coisa.', en: 'The notice explains what happened before offering anything.' },
-  { pt: 'Os cartões repetem a mesma ordem de dados, para comparar rápido.', en: 'Cards repeat the same data order, for quick comparison.' },
-  { pt: 'Depois dos detalhes, dá para investir ou voltar às opções.', en: 'After the details, customers can invest or go back to the options.' },
+  { pt: 'Os cartões mostram os mesmos dados no mesmo lugar, para comparar rápido.', en: 'Cards show the same data in the same place, for quick comparison.' },
+  { pt: 'Em cada etapa dá para avançar ou recusar, sempre com um toque.', en: 'At every step customers can move on or decline, always with one tap.' },
 ]
 
-type Offer = { name: string; rate: L; due: L; min: L; risk: L; tag: L }
+type Offer = { name: L; rate: L; index: L; due: L; min: L; risk: L; tag: L }
 const offers: Offer[] = [
   {
-    name: 'CDB Banco Maré',
-    rate: { pt: '108% do CDI', en: '108% of CDI' },
-    due: { pt: 'março de 2029', en: 'March 2029' },
-    min: { pt: 'R$ 500', en: 'R$500' },
+    name: { pt: 'CDB BANCO MARÉ S.A. - MAR/2029', en: 'CDB BANCO MARÉ S.A. - MAR/2029' },
+    rate: { pt: '108% CDI', en: '108% CDI' },
+    index: { pt: 'Pós-fixado', en: 'Floating' },
+    due: { pt: '12/03/2029', en: '12 Mar 2029' },
+    min: { pt: 'R$ 500,00', en: 'R$500.00' },
     risk: { pt: 'baixo', en: 'low' },
-    tag: { pt: 'cobertura do FGC', en: 'FGC protection' },
+    tag: { pt: 'Cobertura FGC', en: 'FGC protection' },
   },
   {
-    name: 'LCI Banco Serra Alta',
-    rate: { pt: '10% ao ano', en: '10% a year' },
-    due: { pt: 'junho de 2028', en: 'June 2028' },
-    min: { pt: 'R$ 1.000', en: 'R$1,000' },
+    name: { pt: 'LCI BANCO SERRA ALTA - JUN/2028', en: 'LCI BANCO SERRA ALTA - JUN/2028' },
+    rate: { pt: '10%', en: '10%' },
+    index: { pt: 'Pré-fixado', en: 'Fixed' },
+    due: { pt: '20/06/2028', en: '20 Jun 2028' },
+    min: { pt: 'R$ 1.000,00', en: 'R$1,000.00' },
     risk: { pt: 'baixo', en: 'low' },
-    tag: { pt: 'isento de IR', en: 'income-tax free' },
+    tag: { pt: 'Isento de IR', en: 'Income-tax free' },
   },
   {
-    name: 'CRA Vale do Ipê',
-    rate: { pt: 'IPCA + 6% ao ano', en: 'IPCA + 6% a year' },
-    due: { pt: 'setembro de 2031', en: 'September 2031' },
-    min: { pt: 'R$ 2.000', en: 'R$2,000' },
+    name: { pt: 'CRA VALE DO IPÊ - SET/2031', en: 'CRA VALE DO IPÊ - SEP/2031' },
+    rate: { pt: 'IPCA + 6%', en: 'IPCA + 6%' },
+    index: { pt: 'Inflação', en: 'Inflation' },
+    due: { pt: '15/09/2031', en: '15 Sep 2031' },
+    min: { pt: 'R$ 2.000,00', en: 'R$2,000.00' },
     risk: { pt: 'médio', en: 'medium' },
-    tag: { pt: 'isento de IR', en: 'income-tax free' },
+    tag: { pt: 'Isento de IR', en: 'Income-tax free' },
   },
 ]
 
-type Action = 'see' | 'no' | `details:${number}` | `invest:${number}`
+type Action = 'yes' | 'no' | 'end' | `details:${number}`
 type Msg =
-  | { kind: 'user'; text: string }
-  | { kind: 'text'; text: L; banner?: true; actions?: { label: L; do: Action }[] }
+  | { kind: 'user'; text: L; quote: L }
+  | { kind: 'notice' }
+  | { kind: 'text'; text: L }
   | { kind: 'offers' }
   | { kind: 'details'; offer: number }
+  | { kind: 'next'; offer: number }
+  | { kind: 'end' }
 
-const start: Msg[] = [
-  { kind: 'text', text: ui.hello, banner: true, actions: [{ label: ui.see, do: 'see' }, { label: ui.no, do: 'no' }] },
-]
+const start: Msg[] = [{ kind: 'notice' }]
 
 function reply(a: Action): Msg[] {
-  if (a === 'see') return [{ kind: 'text', text: ui.offersMsg }, { kind: 'offers' }]
-  if (a === 'no') return [{ kind: 'text', text: ui.bye, actions: [{ label: ui.see, do: 'see' }] }]
-  const [what, n] = a.split(':')
-  const i = Number(n)
-  if (what === 'details')
-    return [
-      { kind: 'details', offer: i },
-      { kind: 'text', text: ui.next, actions: [{ label: ui.invest, do: `invest:${i}` }, { label: ui.others, do: 'see' }, { label: ui.no, do: 'no' }] },
-    ]
-  return [{ kind: 'text', text: ui.end }]
+  if (a === 'yes') return [{ kind: 'text', text: ui.offersMsg }, { kind: 'offers' }]
+  if (a.startsWith('details:')) {
+    const offer = Number(a.slice(8))
+    return [{ kind: 'text', text: ui.detailsMsg }, { kind: 'details', offer }, { kind: 'next', offer }]
+  }
+  return [{ kind: 'end' }]
 }
 
 export function ChatDemo() {
   const lang = useLang()
   const reduced = useReducedMotion()
   const [msgs, setMsgs] = useState<Msg[]>(start)
+  // como no WhatsApp: só o botão já tocado apaga, os outros continuam valendo
+  const [used, setUsed] = useState<string[]>([])
   const [typing, setTyping] = useState(false)
   const log = useRef<HTMLDivElement>(null)
   const timer = useRef(0)
@@ -124,9 +127,10 @@ export function ChatDemo() {
     if (last) el.scrollTo({ top: last.offsetTop - 12, behavior: reduced ? 'auto' : 'smooth' })
   }, [msgs, typing, reduced])
 
-  function act(a: Action, label: string) {
+  function act(id: string, a: Action, text: L, quote: L) {
     if (typing) return
-    setMsgs((m) => [...m, { kind: 'user', text: label }])
+    setMsgs((m) => [...m, { kind: 'user', text, quote }])
+    setUsed((u) => [...u, id])
     setTyping(true)
     // o foco sai do botão que acabou de ser desativado e fica na conversa
     log.current?.focus({ preventScroll: true })
@@ -143,10 +147,19 @@ export function ChatDemo() {
     window.clearTimeout(timer.current)
     setTyping(false)
     setMsgs(start)
+    setUsed([])
     log.current?.scrollTo({ top: 0 })
   }
 
-  const lastUser = msgs.map((m) => m.kind).lastIndexOf('user')
+  const answered = msgs.length > 1
+
+  const button = (id: string, a: Action, text: L, quote: L, about?: string): ReactNode => (
+    <button type="button" className="chat__reply" disabled={typing || used.includes(id)} onClick={() => act(id, a, text, quote)}>
+      <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M8 2.5L2.5 7.5 8 12.5M3 7.5h9c3.5 0 5.5 1.5 5.5 6" /></svg>
+      {text[lang]}
+      {about && <span className="sr-only"> {about}</span>}
+    </button>
+  )
 
   return (
     <section className="demo" aria-labelledby="demo-title">
@@ -167,7 +180,7 @@ export function ChatDemo() {
         <div className="chat">
           <header className="chat__bar">
             <span className="chat__avatar" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="7" /><path d="M12 7c0-3 2-4.5 5-4.5 0 3-2 4.5-5 4.5Z" /></svg>
+              <svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8M15 7h5v5" /></svg>
             </span>
             <span className="chat__who">
               <strong>{ui.broker[lang]}</strong>
@@ -180,58 +193,66 @@ export function ChatDemo() {
 
           <div className="chat__log" ref={log} role="log" tabIndex={0} aria-label={ui.log[lang]}>
             {msgs.map((m, i) => {
-              const used = typing || i < lastUser
-              if (m.kind === 'user')
-                return (
-                  <p key={i} className="chat__msg chat__msg--user">
-                    {m.text}
-                  </p>
-                )
-              if (m.kind === 'offers')
-                return (
-                  <ul key={i} className="chat__offers" aria-label={ui.offers[lang]}>
-                    {offers.map((o, n) => (
-                      <li key={o.name} className="chat__card">
-                        <div className="chat__card-head">
-                          <strong>{o.name}</strong>
-                          <span>{o.tag[lang]}</span>
-                        </div>
-                        <Facts o={o} />
-                        <button type="button" className="chat__reply" disabled={used} onClick={() => act(`details:${n}`, `${ui.details[lang]}: ${o.name}`)}>
-                          {ui.details[lang]}
-                          <span className="sr-only"> {o.name}</span>
-                        </button>
-                        <button type="button" className="chat__reply" disabled={used} onClick={() => act(`invest:${n}`, `${ui.invest[lang]}: ${o.name}`)}>
-                          {ui.invest[lang]}
-                          <span className="sr-only"> {o.name}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )
-              if (m.kind === 'details')
-                return (
-                  <div key={i} className="chat__msg">
-                    <p className="chat__name">{offers[m.offer].name}</p>
-                    <Facts o={offers[m.offer]} full />
-                  </div>
-                )
-              return (
-                <div key={i} className={`chat__msg${m.actions ? ' chat__msg--actions' : ''}`}>
-                  {m.banner && (
-                    <div className="chat__banner">
-                      <span>{ui.bannerTop[lang]}</span>
-                      <strong>{ui.bannerBig[lang]}</strong>
+              switch (m.kind) {
+                case 'user':
+                  return (
+                    <div key={i} className="chat__msg chat__msg--user">
+                      <p className="chat__quote">
+                        <strong>{ui.broker[lang]}</strong>
+                        <span>{m.quote[lang]}</span>
+                      </p>
+                      <p>{m.text[lang]}</p>
                     </div>
-                  )}
-                  <p>{m.text[lang]}</p>
-                  {m.actions?.map((a) => (
-                    <button key={a.do} type="button" className="chat__reply" disabled={used} onClick={() => act(a.do, a.label[lang])}>
-                      {a.label[lang]}
-                    </button>
-                  ))}
-                </div>
-              )
+                  )
+                case 'notice':
+                  return (
+                    <div key={i} className="chat__msg chat__msg--actions">
+                      <Banner />
+                      <Notice />
+                      {button('yes', 'yes', ui.yes, ui.matured)}
+                      {button('no', 'no', ui.no, ui.matured)}
+                    </div>
+                  )
+                case 'text':
+                  return (
+                    <p key={i} className="chat__msg">
+                      {m.text[lang]}
+                    </p>
+                  )
+                case 'offers':
+                  return (
+                    <ul key={i} className="chat__offers" aria-label={ui.offersLabel[lang]}>
+                      {offers.map((o, n) => (
+                        <li key={o.name.pt} className="chat__card">
+                          <OfferArt o={o} />
+                          <p>💰 {ui.asset[lang]}: {o.name[lang]}</p>
+                          <p>📈 <strong>{ui.gross[lang]}: {o.rate[lang]}</strong></p>
+                          <p>➡️ {ui.minimum[lang]}: {o.min[lang]}</p>
+                          {button(`d${i}-${n}`, `details:${n}`, ui.details, o.name, o.name[lang])}
+                          {button(`i${i}-${n}`, 'end', ui.invest, o.name, o.name[lang])}
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                case 'details':
+                  return <Details key={i} o={offers[m.offer]} />
+                case 'next':
+                  return (
+                    <div key={i} className="chat__msg chat__msg--actions">
+                      <p>
+                        <strong>{ui.next[lang]}</strong>
+                      </p>
+                      {button(`ni${i}`, 'end', ui.invest, ui.next)}
+                      {button(`nn${i}`, 'end', ui.notInterested, ui.next)}
+                    </div>
+                  )
+                case 'end':
+                  return (
+                    <p key={i} className="chat__end">
+                      {ui.end[lang]}
+                    </p>
+                  )
+              }
             })}
             {typing && (
               <div className="chat__msg chat__typing" aria-hidden="true">
@@ -241,7 +262,7 @@ export function ChatDemo() {
               </div>
             )}
             {/* espaço para a última resposta poder subir até o topo */}
-            {lastUser >= 0 && <div className="chat__pad" aria-hidden="true" />}
+            {answered && <div className="chat__pad" aria-hidden="true" />}
           </div>
         </div>
         <figcaption>{ui.notice[lang]}</figcaption>
@@ -250,23 +271,106 @@ export function ChatDemo() {
   )
 }
 
-function Facts({ o, full }: { o: Offer; full?: boolean }) {
+function Banner() {
   const lang = useLang()
-  const rows: [L, L][] = [
+  const pt = lang === 'pt'
+  return (
+    <div className="chat__banner">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="demo-arrow" x1="0" x2="1">
+            <stop offset="0" stopColor="#a31a1a" stopOpacity="0" />
+            <stop offset=".28" stopColor="#a31a1a" />
+          </linearGradient>
+        </defs>
+        <path d="M22 130L88 190 155 121 254 220M256 138v82h-78" fill="none" stroke="url(#demo-arrow)" strokeWidth="19" />
+      </svg>
+      <p className="chat__banner-big">{pt ? '+4 BILHÕES DE REAIS' : 'R$4+ BILLION'}</p>
+      <p className="chat__banner-mid">{pt ? 'É o valor que fica parado na conta dos brasileiros.*' : 'is sitting idle in Brazilians’ accounts.*'}</p>
+      <p className="chat__banner-low">
+        {pt ? 'Não perca a chance de fazer seu dinheiro render! ' : 'Don’t miss the chance to make your money grow! '}
+        <strong>{pt ? 'Reinvista já.' : 'Reinvest now.'}</strong>
+      </p>
+      <small>
+        {pt
+          ? '*Segundo o Banco Central (out/2026), R$ 4,62 bilhões de pessoas físicas permanecem esquecidos no sistema financeiro.'
+          : '*According to Brazil’s Central Bank (Oct 2026), R$4.62 billion belonging to individuals remains unclaimed in the financial system.'}
+      </small>
+    </div>
+  )
+}
+
+function Notice() {
+  const lang = useLang()
+  return (
+    <div className="chat__notice">
+      <p>
+        <strong>{ui.matured[lang]}</strong>
+      </p>
+      {lang === 'pt' ? (
+        <>
+          <p>
+            Com isso, <strong>seu dinheiro para de render.</strong> Não perca a oportunidade de <strong>rentabilizar seu patrimônio</strong> com nossas{' '}
+            <strong>melhores rentabilidades do momento!</strong>
+          </p>
+          <p>👉 Quer conhecê-las?</p>
+        </>
+      ) : (
+        <>
+          <p>
+            That means <strong>your money stops earning.</strong> Don’t miss the chance to <strong>grow your wealth</strong> with our{' '}
+            <strong>best returns right now!</strong>
+          </p>
+          <p>👉 Want to see them?</p>
+        </>
+      )}
+    </div>
+  )
+}
+
+function OfferArt({ o }: { o: Offer }) {
+  const lang = useLang()
+  const cells: [L, L][] = [
     [ui.rate, o.rate],
+    [ui.liq, ui.liqV],
+    [ui.index, o.index],
     [ui.due, o.due],
-    [ui.min, o.min],
-    [ui.risk, o.risk],
-    ...(full ? ([[ui.liq, ui.liqV]] as [L, L][]) : []),
   ]
   return (
-    <dl className="chat__facts">
-      {rows.map(([k, v]) => (
-        <div key={k.en}>
-          <dt>{k[lang]}</dt>
-          <dd>{v[lang]}</dd>
-        </div>
+    <div className="chat__art">
+      <strong>{o.name[lang]}</strong>
+      <dl>
+        {cells.map(([k, v]) => (
+          <div key={k.en}>
+            <dt>{k[lang]}:</dt> <dd>{v[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>
+        <span>{o.tag[lang]}</span>
+        <span>{lang === 'pt' ? `Risco ${o.risk.pt}` : `${o.risk.en} risk`}</span>
+      </p>
+    </div>
+  )
+}
+
+function Details({ o }: { o: Offer }) {
+  const lang = useLang()
+  const rows: [string, L, L][] = [
+    ['🖊️', ui.dName, o.name],
+    ['📈', ui.dGross, o.rate],
+    ['📅', ui.dLock, o.due],
+    ['📅', ui.dDue, o.due],
+    ['💰', ui.dMin, o.min],
+    ['🛡️', ui.dRisk, o.risk],
+  ]
+  return (
+    <div className="chat__msg chat__details">
+      {rows.map(([icon, k, v]) => (
+        <p key={k.en}>
+          <span aria-hidden="true">{icon}</span> <strong>{k[lang]}</strong>: {v[lang]}
+        </p>
       ))}
-    </dl>
+    </div>
   )
 }
