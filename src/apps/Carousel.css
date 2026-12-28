@@ -59,8 +59,4 @@
     stroke-linejoin: round;
   }
 
-  /* espaço para a barra caber na tela junto com os cartões */
-  .demo .chat {
-    height: 44rem;
-  }
 }
