@@ -68,8 +68,8 @@ export const projects: Project[] = [
     cover: {
       key: 'reinvestimento-capa',
       alt: {
-        pt: 'Capa: um dedo toca em “Sim, por favor” na mensagem de renda fixa vencida, na tela de um celular, com fundo escuro e brilho verde.',
-        en: 'Cover: a finger taps “Yes, please” on the matured fixed-income message, on a phone screen, against a dark background with a green glow.',
+        pt: 'Capa: uma mão segura um iPhone com a mensagem “Sua renda fixa venceu!” no WhatsApp, sobre um degradê verde e azul.',
+        en: 'Cover: a hand holds an iPhone showing the WhatsApp message “Your fixed income has matured!”, over a green and blue gradient.',
       },
     },
     hero: 'reinvestimento-larga',
@@ -137,8 +137,8 @@ export const projects: Project[] = [
         key: 'reinvestimento-mockup',
         pair: true,
         alt: {
-          pt: 'Mão segurando um celular com a mensagem “Sua renda fixa venceu!”, e a outra tocando em “Sim, por favor”.',
-          en: 'A hand holding a phone with the message “Your fixed income has matured!” while the other taps “Yes, please”.',
+          pt: 'Mão segurando um iPhone com a mensagem “Sua renda fixa venceu!” e os botões “Sim, por favor” e “Agora não”.',
+          en: 'A hand holding an iPhone with the message “Your fixed income has matured!” and the buttons “Yes, please” and “Not now”.',
         },
       },
       {
