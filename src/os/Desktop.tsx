@@ -8,7 +8,7 @@ import { Spotlight } from './Spotlight'
 import { useWindows, rem } from './windows'
 import { useUI } from './ui'
 import { useSettings } from './settings'
-import { openApp, openProject } from './actions'
+import { openContact, openApp, openProject } from './actions'
 import { AppContent, windowTitle } from '../apps/registry'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
@@ -91,7 +91,7 @@ function Widgets() {
           <button type="button" className="btn btn--primary" onClick={() => openApp('projects')}>
             {t('widget.seeWork')}
           </button>
-          <button type="button" className="btn" onClick={() => openApp('contact')}>
+          <button type="button" className="btn" onClick={() => openContact('schedule')}>
             {t('widget.talk')}
           </button>
         </div>

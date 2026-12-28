@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useWindows, topWindow, type AppId } from './windows'
 import { useSettings } from './settings'
+import { useUI, type ContactTab } from './ui'
 import type { L } from '../i18n'
 import { projects, type Project } from '../data/projects'
 
@@ -14,6 +15,8 @@ const appPaths: Partial<Record<AppId, L>> = {
   notes: { pt: 'notas', en: 'notes' },
   trash: { pt: 'lixeira', en: 'trash' },
 }
+// o Contato tem duas abas, cada uma com seu endereço
+const schedulePath: L = { pt: 'agendar', en: 'schedule' }
 const slugEn: Partial<Record<Project['slug'], string>> = { 'fluxo-de-reinvestimento': 'reinvestment-flow' }
 
 const pathToApp = Object.fromEntries(
@@ -29,17 +32,20 @@ const pathToSlug = Object.fromEntries(
   ]),
 ) as Record<string, Project['slug']>
 
-export function parseHash(hash: string): { app: AppId; slug?: Project['slug'] } | null {
+export function parseHash(hash: string): { app: AppId; slug?: Project['slug']; tab?: ContactTab } | null {
   const path = decodeURIComponent(hash.replace(/^#\/?/, '')).toLowerCase()
   if (!path) return null
   if (pathToSlug[path]) return { app: 'case', slug: pathToSlug[path] }
+  if (path === schedulePath.pt || path === schedulePath.en) return { app: 'contact', tab: 'schedule' }
   const app = pathToApp[path]
+  if (app === 'contact') return { app, tab: 'write' }
   return app ? { app } : null
 }
 
 function hashFor(app: AppId, slug?: Project['slug']) {
   const { lang } = useSettings.getState()
   if (app === 'case') return `#/${(lang === 'en' && slug && slugEn[slug]) || slug}`
+  if (app === 'contact' && useUI.getState().contactTab === 'schedule') return `#/${schedulePath[lang]}`
   return `#/${appPaths[app]?.[lang]}`
 }
 
@@ -49,6 +55,7 @@ export function useHashRouting(enabled: boolean) {
     if (!enabled) return
     const openFromHash = () => {
       const r = parseHash(location.hash)
+      if (r?.tab) useUI.getState().setContactTab(r.tab)
       if (r) useWindows.getState().open(r.app, r.slug)
     }
     openFromHash()
@@ -61,10 +68,12 @@ export function useHashRouting(enabled: boolean) {
       }
     }
     const unsubWins = useWindows.subscribe(sync)
+    const unsubTab = useUI.subscribe((s, prev) => s.contactTab !== prev.contactTab && sync())
     const unsubLang = useSettings.subscribe(sync)
     return () => {
       window.removeEventListener('hashchange', openFromHash)
       unsubWins()
+      unsubTab()
       unsubLang()
     }
   }, [enabled])

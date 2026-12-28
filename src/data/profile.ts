@@ -29,6 +29,17 @@ export const profile = {
     en: ['product design', 'UX/UI', 'conversational flows', 'UX writing', 'visual identity', 'rebranding', 'packaging', 'logotype', 'icons', 'illustration'],
   },
 
+  // Agendamento (aba "Agendar conversa" do Contato). `endpoint` é a URL do Apps Script
+  // publicado na conta do Eric; vazio, a aba vira sugestão de horário. Ver agenda/README.md.
+  booking: {
+    endpoint: '' as string,
+    startHour: 9,
+    endHour: 18,
+    minutes: 30,
+    leadHours: 4,
+    horizonDays: 60,
+  },
+
   contact: {
     email: 'oericmac@gmail.com',
     phoneDisplay: '+55 12 99748-9200',

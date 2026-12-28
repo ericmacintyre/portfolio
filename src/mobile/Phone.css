@@ -479,3 +479,14 @@
     max-width: 56rem;
   }
 }
+
+/* convite para agendar, no widget de apresentação */
+.pwidget__cta {
+  justify-self: start;
+  min-height: 2.75rem;
+  margin-top: 0.625rem;
+  padding: 0.375rem 1.125rem;
+  border-radius: 0.875rem;
+  font-size: var(--fs-15);
+  font-weight: 600;
+}

@@ -1,7 +1,7 @@
 import { profile } from '../data/profile'
 import { cap, useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
-import { openApp } from '../os/actions'
+import { openApp, openContact } from '../os/actions'
 import { LOGO_H, LOGO_PATHS, LOGO_W } from '../brand/shapes'
 import avatarUrl from '../../conteudo/behance/imagens/avatar.jpg?format=webp'
 import './About.css'
@@ -52,7 +52,7 @@ export function About() {
           <p>{t('about.p2')}</p>
           <p className="about__cta">{t('about.p3')}</p>
           <div className="about__actions" data-nodrag>
-            <button type="button" className="btn btn--primary" onClick={() => openApp('contact')}>
+            <button type="button" className="btn btn--primary" onClick={() => openContact('schedule')}>
               {t('about.contact')}
             </button>
             <button type="button" className="btn" onClick={() => openApp('projects')}>

@@ -1,6 +1,7 @@
 import { useWindows, type AppId } from './windows'
 import type { Project } from '../data/projects'
 import { profile } from '../data/profile'
+import { useUI, type ContactTab } from './ui'
 
 export function openApp(app: AppId, slug?: Project['slug']) {
   return useWindows.getState().open(app, slug)
@@ -8,6 +9,12 @@ export function openApp(app: AppId, slug?: Project['slug']) {
 
 export function openProject(slug: Project['slug']) {
   return openApp('case', slug)
+}
+
+/** Abre o Contato direto numa das abas. */
+export function openContact(tab: ContactTab) {
+  useUI.getState().setContactTab(tab)
+  return openApp('contact')
 }
 
 export const links = {

@@ -31,7 +31,7 @@ a nostalgia do XP pelo macOS atual.
 | **Projetos** (Finder) | grade/lista, filtros por campo e ferramenta, tags coloridas, Quick Look com Espaço |
 | **Case** | capa, ficha técnica, texto, comparador antes/depois (nos redesigns), paleta com hex copiável, galeria com lightbox, próximo projeto |
 | **Sobre** | o "Sobre este Mac" do Eric |
-| **Contato** (Mail) | rascunho já endereçado que abre o app de e-mail; WhatsApp, ligar, LinkedIn, Behance, Instagram, vCard |
+| **Contato** (Mail) | aba para agendar uma conversa pelo Google Agenda (`agenda/README.md`) e aba de e-mail, com rascunho já endereçado; WhatsApp, ligar, LinkedIn, Behance, Instagram, vCard |
 | **Mensagens** | os comentários deixados nos projetos do Behance |
 | **Notas** | "como eu trabalho." e "sobre este mac." |
 | **Lixeira** | as identidades aposentadas (os "antes" dos redesigns). Não dá para esvaziar. |

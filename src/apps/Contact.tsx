@@ -1,21 +1,29 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { profile } from '../data/profile'
 import { useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
-import { useUI, copyText } from '../os/ui'
+import { useUI, copyText, type ContactTab } from '../os/ui'
 import { vcardHref } from '../os/actions'
 import { AppIcon, type IconName } from '../brand/icons'
 import { Dotted } from '../lib/Dotted'
+import { hasCalendar } from '../lib/booking'
+import { Schedule } from './Schedule'
 import './Contact.css'
 
 const c = profile.contact
 
-/** Uma mensagem nova já endereçada ao Eric. "Escrever e-mail" leva o texto para o app de e-mail de quem visita. */
+const tabs: ContactTab[] = ['schedule', 'write']
+
+/** Duas abas: agendar uma conversa ou escrever. A mensagem nova sai já endereçada ao Eric. "Escrever e-mail" leva o texto para o app de e-mail de quem visita. */
 export function Contact() {
   const t = useT()
   const lang = useLang()
   const { mobile } = useShell()
   const toast = useUI((s) => s.toast)
+  const tab = useUI((s) => s.contactTab)
+  const setTab = useUI((s) => s.setContactTab)
+  const tabRefs = useRef<Partial<Record<ContactTab, HTMLButtonElement | null>>>({})
+  const [manual, setManual] = useState(!hasCalendar)
   const [subject, setSubject] = useState<string | null>(null)
   const [body, setBody] = useState<string | null>(null)
 
@@ -41,7 +49,7 @@ export function Contact() {
     <div className={`mail${mobile ? ' mail--mobile' : ''}`}>
       {!mobile && (
         <header className="toolbar" data-drag>
-          <p className="toolbar__title">{t('menu.newMail')}</p>
+          <p className="toolbar__title">{t(tab === 'schedule' ? 'contact.tabSchedule' : 'menu.newMail')}</p>
           <span className="toolbar__spacer" />
         </header>
       )}
@@ -50,7 +58,48 @@ export function Contact() {
         <h1 className="eyebrow">
           <Dotted>{t('contact.title')}</Dotted>
         </h1>
-        <p>{t('contact.lead')}</p>
+        <p>{t(tab === 'write' ? 'contact.lead' : manual ? 'book.leadManual' : 'book.lead')}</p>
+        <div className="mail__tabs" role="tablist" aria-label={t('contact.tabs')}>
+          {tabs.map((id) => (
+            <button
+              key={id}
+              ref={(el) => {
+                tabRefs.current[id] = el
+              }}
+              type="button"
+              role="tab"
+              id={`contact-tab-${id}`}
+              aria-controls={`contact-panel-${id}`}
+              aria-selected={tab === id}
+              tabIndex={tab === id ? 0 : -1}
+              className="mail__tab"
+              onClick={() => setTab(id)}
+              onKeyDown={(e) => {
+                if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+                e.preventDefault()
+                const other = id === 'schedule' ? 'write' : 'schedule'
+                setTab(other)
+                tabRefs.current[other]?.focus()
+              }}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                {id === 'schedule' ? (
+                  <path d="M2.5 4.5a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5v7.500a1.5 1.5 0 0 1-1.5 1.5H4a1.5 1.5 0 0 1-1.5-1.5zM2.5 6.500h11M5.5 1.500v3M10.5 1.500v3" />
+                ) : (
+                  <path d="M2 4.500A1.5 1.5 0 0 1 3.5 3h9A1.5 1.5 0 0 1 14 4.500v7a1.5 1.5 0 0 1-1.5 1.500h-9A1.5 1.5 0 0 1 2 11.500zM2.5 4.500L8 8.500l5.5-4" />
+                )}
+              </svg>
+              {t(id === 'schedule' ? 'contact.tabSchedule' : 'contact.tabWrite')}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div role="tabpanel" id="contact-panel-schedule" aria-labelledby="contact-tab-schedule" hidden={tab !== 'schedule'}>
+        <Schedule manual={manual} onManual={() => setManual(true)} />
+      </div>
+
+      <div role="tabpanel" id="contact-panel-write" aria-labelledby="contact-tab-write" hidden={tab !== 'write'}>
         <div className="mail__topics" role="group" aria-label={t('contact.topics')}>
           {topics.map((tp) => (
             <button key={tp} type="button" className="mail__topic" aria-pressed={subj === tp} onClick={() => setSubject(tp)}>
@@ -58,7 +107,6 @@ export function Contact() {
             </button>
           ))}
         </div>
-      </header>
 
       <form
         className="mail__compose"
@@ -94,6 +142,7 @@ export function Contact() {
           </a>
         </div>
       </form>
+      </div>
 
       <section className="mail__channels" aria-label={t('contact.elsewhere')}>
         <p className="mail__channels-label">{t('contact.elsewhere')}</p>

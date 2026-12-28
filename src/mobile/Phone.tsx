@@ -6,7 +6,7 @@ import { Wallpaper } from '../os/Wallpaper'
 import { useWindows, topWindow, type AppId } from '../os/windows'
 import { ShellProvider } from '../os/Window'
 import { useReducedMotion } from '../os/settings'
-import { openApp, openProject } from '../os/actions'
+import { openApp, openContact, openProject } from '../os/actions'
 import { Toasts } from '../os/Desktop'
 import { AppContent, windowTitle, appMeta } from '../apps/registry'
 import { AppIcon, FolderIcon, type IconName } from '../brand/icons'
@@ -141,6 +141,16 @@ function HomeScreen() {
           <p className="pwidget__role">
             {profile.role[lang]}
           </p>
+          <button
+            type="button"
+            className="btn btn--primary pwidget__cta"
+            onClick={(e) => {
+              rememberTap(e)
+              openContact('schedule')
+            }}
+          >
+            {t('widget.talk')}
+          </button>
         </section>
 
         <ul className="home__grid">

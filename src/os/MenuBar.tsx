@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from 
 import { useWindows, topWindow } from './windows'
 import { useUI } from './ui'
 import { useSettings } from './settings'
-import { openApp, openProject, openExternal, links } from './actions'
+import { openApp, openContact, openProject, openExternal, links } from './actions'
 import { cap, useT, useLang } from '../i18n'
 import { LangSwitch } from './LangSwitch'
 import { projects } from '../data/projects'
@@ -69,7 +69,8 @@ export function MenuBar() {
       label: t('menu.file'),
       items: [
         { label: t('menu.openProjects'), onSelect: () => openApp('projects') },
-        { label: t('menu.newMail'), onSelect: () => openApp('contact') },
+        { label: t('contact.tabSchedule'), onSelect: () => openContact('schedule') },
+        { label: t('menu.newMail'), onSelect: () => openContact('write') },
         'sep',
         { label: t('menu.closeWindow'), disabled: !top, onSelect: () => top && useWindows.getState().close(top.id) },
       ],
