@@ -9,6 +9,7 @@ import { useUI, copyText } from '../os/ui'
 import { useReducedMotion } from '../os/settings'
 import { Pic } from '../lib/Pic'
 import { picture } from '../lib/images'
+import { Dotted } from '../lib/Dotted'
 import './CaseViewer.css'
 
 export function CaseViewer({ slug }: { slug: Project['slug'] }) {
@@ -92,7 +93,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
         {p.sections.map((s, i) => (
           <Fragment key={i}>
             <section className="case__section">
-              <h2 className="eyebrow case__h">{s.heading[lang]}</h2>
+              <h2 className="eyebrow case__h"><Dotted>{s.heading[lang]}</Dotted></h2>
               <div className="case__text">
                 {s.body.map((b, j) => (
                   <p key={j}>{b[lang]}</p>
@@ -105,14 +106,14 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
         {p.palette && (
           <section className="case__section">
-            <h2 className="eyebrow case__h">{t('case.colours')}</h2>
+            <h2 className="eyebrow case__h"><Dotted>{t('case.colours')}</Dotted></h2>
             <Palette colours={p.palette} />
           </section>
         )}
 
         <section className="case__gallery" aria-labelledby={`apps-${p.slug}`}>
           <h2 id={`apps-${p.slug}`} className="eyebrow case__h">
-            {t('case.applications')}
+            <Dotted>{t('case.applications')}</Dotted>
           </h2>
           {p.gallery.map((img, i) => (
             <button

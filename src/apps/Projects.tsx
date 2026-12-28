@@ -5,6 +5,7 @@ import { useT, useLang, formatDate, type L } from '../i18n'
 import { useShell } from '../os/Window'
 import { openProject } from '../os/actions'
 import { Pic } from '../lib/Pic'
+import { Dotted } from '../lib/Dotted'
 import './Projects.css'
 
 type Filter = { kind: 'all' } | { kind: 'field'; value: string } | { kind: 'tool'; value: string }
@@ -111,17 +112,6 @@ export function Projects() {
             icon="tool"
           />
         ))}
-      {!mobile && (
-        <>
-          <p className="sidebar__label">Tags</p>
-          {projects.map((p) => (
-            <button key={p.slug} type="button" className="sidebar__item" onClick={() => openProject(p.slug)}>
-              <span className="sidebar__dot" style={{ background: p.accent }} aria-hidden="true" />
-              {p.name}
-            </button>
-          ))}
-        </>
-      )}
     </nav>
   )
 
@@ -132,7 +122,7 @@ export function Projects() {
         {!mobile && (
           <header className="toolbar finder__toolbar" data-drag>
             <div>
-              <p className="toolbar__title">{t('app.projects')}</p>
+              <p className="toolbar__title finder__title"><Dotted>{`${t('app.projects').toLowerCase()}.`}</Dotted></p>
               <p className="toolbar__sub">{count}</p>
             </div>
             <span className="toolbar__spacer" />

@@ -525,3 +525,7 @@
 .case--mobile .case__head {
   background: linear-gradient(color-mix(in srgb, var(--case-accent) 16%, var(--surface)), var(--surface) 90%);
 }
+
+.case__h .dot {
+  color: var(--case-accent);
+}

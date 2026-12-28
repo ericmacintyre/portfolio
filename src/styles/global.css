@@ -130,6 +130,10 @@ ol {
   overscroll-behavior: contain;
 }
 
+.dot {
+  color: var(--dot, var(--violet-ui));
+}
+
 /* título de seção na voz do Eric: minúsculo, pesado, com ponto final */
 .eyebrow {
   font-family: var(--font-display);

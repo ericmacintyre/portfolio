@@ -150,7 +150,17 @@ export const strings = {
   // contato
   'contact.to': { pt: 'Para', en: 'To' },
   'contact.subject': { pt: 'Assunto', en: 'Subject' },
-  'contact.subjectValue': { pt: 'Projeto de identidade visual', en: 'Visual identity project' },
+  'contact.subjectValue': { pt: 'Novo projeto', en: 'New project' },
+  'contact.title': { pt: 'vamos conversar.', en: 'let’s talk.' },
+  'contact.lead': {
+    pt: 'Conte o que você precisa resolver. Escolha um assunto ou escreva do seu jeito.',
+    en: 'Tell me what you need to solve. Pick a subject or write your own.',
+  },
+  'contact.topics': { pt: 'Assuntos', en: 'Subjects' },
+  'contact.topic1': { pt: 'Produto digital', en: 'Digital product' },
+  'contact.topic2': { pt: 'Identidade visual', en: 'Visual identity' },
+  'contact.topic3': { pt: 'Vaga de trabalho', en: 'Job opening' },
+  'contact.viaWhatsapp': { pt: 'Chamar no WhatsApp', en: 'Message on WhatsApp' },
   'contact.body': {
     pt: 'Oi, Eric! Vi seu portfólio e queria conversar sobre…',
     en: 'Hi Eric! I saw your portfolio and would like to talk about…',
@@ -168,6 +178,8 @@ export const strings = {
   'msg.translation': { pt: 'Tradução', en: 'Translation' },
   'msg.see': { pt: 'Abrir {project}', en: 'Open {project}' },
   'msg.inbox': { pt: 'Conversas', en: 'Conversations' },
+  'msg.title': { pt: 'o que dizem.', en: 'what people say.' },
+  'msg.lead': { pt: 'Comentários deixados nos meus projetos no Behance.', en: 'Comments left on my Behance projects.' },
 
   // notas
   'notes.title': { pt: 'como eu trabalho.', en: 'how I work.' },

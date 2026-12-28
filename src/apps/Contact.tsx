@@ -5,6 +5,7 @@ import { useShell } from '../os/Window'
 import { useUI, copyText } from '../os/ui'
 import { vcardHref } from '../os/actions'
 import { AppIcon, type IconName } from '../brand/icons'
+import { Dotted } from '../lib/Dotted'
 import './Contact.css'
 
 const c = profile.contact
@@ -21,10 +22,11 @@ export function Contact() {
   // enquanto a pessoa não edita, o rascunho acompanha o idioma
   const subj = subject ?? t('contact.subjectValue')
   const text = body ?? t('contact.body')
+  const topics = [t('contact.topic1'), t('contact.topic2'), t('contact.topic3')]
+  const whats = `${c.whatsapp}?text=${encodeURIComponent(text)}`
   const mailto = `mailto:${c.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`
 
   const channels: { icon: IconName; label: string; detail: string; href: string; external?: boolean; download?: string }[] = [
-    { icon: 'whatsapp', label: t('contact.whatsapp'), detail: c.phoneDisplay, href: c.whatsapp, external: true },
     { icon: 'phone', label: t('contact.call'), detail: c.phoneDisplay, href: c.phoneHref },
     { icon: 'linkedin', label: 'LinkedIn', detail: 'eric-macintyre', href: c.linkedin, external: true },
     { icon: 'behance', label: 'Behance', detail: 'ericmacintyre1', href: c.behance, external: true },
@@ -41,12 +43,22 @@ export function Contact() {
         <header className="toolbar" data-drag>
           <p className="toolbar__title">{t('menu.newMail')}</p>
           <span className="toolbar__spacer" />
-          <a className="tool-btn mail__send" href={mailto}>
-            <svg viewBox="0 0 16 16"><path d="M2 8l12-5.5L9.5 14 7.5 9Z" /><path d="M7.5 9L14 2.5" /></svg>
-            {t('contact.send')}
-          </a>
         </header>
       )}
+
+      <header className="mail__intro">
+        <h1 className="eyebrow">
+          <Dotted>{t('contact.title')}</Dotted>
+        </h1>
+        <p>{t('contact.lead')}</p>
+        <div className="mail__topics" role="group" aria-label={t('contact.topics')}>
+          {topics.map((tp) => (
+            <button key={tp} type="button" className="mail__topic" aria-pressed={subj === tp} onClick={() => setSubject(tp)}>
+              {tp}
+            </button>
+          ))}
+        </div>
+      </header>
 
       <form
         className="mail__compose"
@@ -71,13 +83,16 @@ export function Contact() {
         </label>
         <label className="mail__body">
           <span className="sr-only">{lang === 'pt' ? 'Mensagem' : 'Message'}</span>
-          <textarea value={text} onChange={(e) => setBody(e.target.value)} rows={5} />
+          <textarea value={text} onChange={(e) => setBody(e.target.value)} rows={3} />
         </label>
-        {mobile && (
-          <button type="submit" className="btn btn--primary mail__submit">
+        <div className="mail__actions">
+          <button type="submit" className="btn btn--primary">
             {t('contact.send')}
           </button>
-        )}
+          <a className="btn" href={whats} target="_blank" rel="noopener noreferrer">
+            {t('contact.viaWhatsapp')}
+          </a>
+        </div>
       </form>
 
       <section className="mail__channels" aria-label={t('contact.elsewhere')}>

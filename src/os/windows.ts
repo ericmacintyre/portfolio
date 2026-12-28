@@ -40,11 +40,11 @@ type Size = { w: number; h: number }
 // tela), limitado a uma fração da área útil quando a tela é estreita ou baixa.
 const fit = (cap: number, frac: number, of: number) => Math.min(rem(cap), of * frac)
 const defaultSize: Record<AppId, (a: Size) => Size> = {
-  projects: (a) => ({ w: fit(48.75, 0.6, a.w), h: fit(32.5, 0.8, a.h) }),
+  projects: (a) => ({ w: fit(48.75, 0.6, a.w), h: fit(40, 0.92, a.h) }),
   case: (a) => ({ w: fit(67.5, 0.75, a.w), h: a.h - rem(1.5) }),
   about: (a) => ({ w: fit(35, 0.43, a.w), h: Math.min(rem(41.25), a.h - rem(1.5)) }),
-  contact: (a) => ({ w: fit(36.25, 0.44, a.w), h: fit(33.75, 0.8, a.h) }),
-  messages: (a) => ({ w: fit(42.5, 0.52, a.w), h: fit(30, 0.8, a.h) }),
+  contact: (a) => ({ w: fit(37.5, 0.46, a.w), h: fit(43, 0.97, a.h) }),
+  messages: (a) => ({ w: fit(35, 0.46, a.w), h: fit(27.5, 0.8, a.h) }),
   notes: (a) => ({ w: fit(43.75, 0.54, a.w), h: fit(33.75, 0.8, a.h) }),
   trash: (a) => ({ w: fit(42.5, 0.52, a.w), h: fit(27.5, 0.8, a.h) }),
 }

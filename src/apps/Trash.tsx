@@ -5,6 +5,7 @@ import { useShell } from '../os/Window'
 import { useUI } from '../os/ui'
 import { openProject } from '../os/actions'
 import { Pic } from '../lib/Pic'
+import { Dotted } from '../lib/Dotted'
 import './Misc.css'
 
 // Os "antes" de cada redesign, como arquivos esquecidos na lixeira.
@@ -43,7 +44,7 @@ export function Trash() {
         </header>
       )}
       <div className="scroll trash__scroll">
-        <h1 className="eyebrow trash__title">{t('trash.title')}</h1>
+        <h1 className="eyebrow trash__title"><Dotted>{t('trash.title')}</Dotted></h1>
         <p className="trash__hint">{t('trash.hint')}</p>
         <ul className={`trash__grid${shake ? ' is-shaking' : ''}`} key={shake}>
           {redesigns.map(({ p, before }) => (

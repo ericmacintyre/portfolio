@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { notes, type Note } from '../data/notes'
 import { useT, useLang, formatDate } from '../i18n'
 import { useShell } from '../os/Window'
+import { Dotted } from '../lib/Dotted'
 import './Misc.css'
 
 export function Notes() {
@@ -49,14 +50,14 @@ function NoteBody({ note }: { note: Note }) {
   const lang = useLang()
   return (
     <article className="note">
-      <h1 className="note__title">{note.title[lang]}</h1>
+      <h1 className="note__title"><Dotted>{note.title[lang]}</Dotted></h1>
       {note.steps && (
         <ol className="note__steps">
           {note.steps.map((s, i) => (
             <li key={i}>
               <span className="note__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div>
-                <h2 className="eyebrow">{s.title[lang]}</h2>
+                <h2 className="eyebrow"><Dotted>{s.title[lang]}</Dotted></h2>
                 <p>{s.body[lang]}</p>
               </div>
             </li>
