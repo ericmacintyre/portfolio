@@ -176,6 +176,15 @@ ol {
   background: color-mix(in srgb, var(--select-strong) 88%, #fff);
 }
 
+.btn--whats::before {
+  content: '';
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: #21c063;
+  mask: url('../brand/whatsapp.svg') center / contain no-repeat;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

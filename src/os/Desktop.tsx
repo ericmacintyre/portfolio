@@ -8,7 +8,7 @@ import { Spotlight } from './Spotlight'
 import { useWindows, rem } from './windows'
 import { useUI } from './ui'
 import { useSettings } from './settings'
-import { openContact, openApp, openProject } from './actions'
+import { whatsappHref, openContact, openApp, openProject } from './actions'
 import { AppContent, windowTitle } from '../apps/registry'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
@@ -94,6 +94,9 @@ function Widgets() {
           <button type="button" className="btn" onClick={() => openContact('schedule')}>
             {t('widget.talk')}
           </button>
+          <a className="btn btn--whats" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer">
+            {t('widget.whatsapp')}
+          </a>
         </div>
       </section>
 

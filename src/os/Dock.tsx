@@ -3,9 +3,10 @@ import { motion, useMotionValue, useSpring, useTransform, useAnimationControls, 
 import { useWindows, topWindow, rem, type AppId } from './windows'
 import { registerDockSlot } from './ui'
 import { useReducedMotion } from './settings'
-import { openApp, openExternal, links } from './actions'
+import { openApp, openExternal, links, whatsappHref } from './actions'
 import { AppIcon, type IconName } from '../brand/icons'
 import { useT } from '../i18n'
+import { profile } from '../data/profile'
 import type { StringKey } from '../i18n/strings'
 import './Dock.css'
 
@@ -21,6 +22,7 @@ const entries: DockEntry[] = [
   { kind: 'app', app: 'messages', icon: 'messages', label: 'app.messages' },
   { kind: 'app', app: 'notes', icon: 'notes', label: 'app.notes' },
   { kind: 'sep' },
+  { kind: 'link', href: profile.contact.whatsapp, icon: 'whatsapp', label: 'app.whatsapp' },
   { kind: 'link', href: links.behance, icon: 'behance', label: 'app.behance' },
   { kind: 'link', href: links.linkedin, icon: 'linkedin', label: 'app.linkedin' },
   { kind: 'link', href: links.instagram, icon: 'instagram', label: 'app.instagram' },
@@ -66,6 +68,7 @@ function DockItem({
   label: string
   mouseX: MotionValue<number>
 }) {
+  const t = useT()
   const ref = useRef<HTMLLIElement>(null)
   const bounce = useAnimationControls()
   const reduced = useReducedMotion()
@@ -93,8 +96,8 @@ function DockItem({
     return x - center.current
   })
   const target = useTransform(distance, (d) => {
-    const t = Math.max(0, 1 - Math.abs(d) / rem(REACH))
-    return BASE + (PEAK - BASE) * t
+    const near = Math.max(0, 1 - Math.abs(d) / rem(REACH))
+    return BASE + (PEAK - BASE) * near
   })
   // a mola trabalha em rem, então o Dock acompanha a tela mesmo parado
   const spring = useSpring(target, { stiffness: 380, damping: 26, mass: 0.2 })
@@ -102,7 +105,7 @@ function DockItem({
 
   function activate() {
     if (entry.kind === 'link') {
-      openExternal(entry.href)
+      openExternal(entry.icon === 'whatsapp' ? whatsappHref(t('contact.body')) : entry.href)
       return
     }
     const store = useWindows.getState()

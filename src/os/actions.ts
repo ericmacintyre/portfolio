@@ -23,6 +23,11 @@ export const links = {
   instagram: profile.contact.instagram,
 } as const
 
+/** Conversa no WhatsApp do Eric, com a primeira mensagem já escrita. */
+export function whatsappHref(text: string) {
+  return `${profile.contact.whatsapp}?text=${encodeURIComponent(text)}`
+}
+
 export function openExternal(url: string) {
   window.open(url, '_blank', 'noopener,noreferrer')
 }

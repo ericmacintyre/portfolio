@@ -3,7 +3,7 @@ import { profile } from '../data/profile'
 import { useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
 import { useUI, copyText, type ContactTab } from '../os/ui'
-import { vcardHref } from '../os/actions'
+import { vcardHref, whatsappHref } from '../os/actions'
 import { AppIcon, type IconName } from '../brand/icons'
 import { Dotted } from '../lib/Dotted'
 import { hasCalendar } from '../lib/booking'
@@ -31,10 +31,11 @@ export function Contact() {
   const subj = subject ?? t('contact.subjectValue')
   const text = body ?? t('contact.body')
   const topics = [t('contact.topic1'), t('contact.topic2'), t('contact.topic3')]
-  const whats = `${c.whatsapp}?text=${encodeURIComponent(text)}`
+  const whats = whatsappHref(text)
   const mailto = `mailto:${c.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`
 
   const channels: { icon: IconName; label: string; detail: string; href: string; external?: boolean; download?: string }[] = [
+    { icon: 'whatsapp', label: 'WhatsApp', detail: c.phoneDisplay, href: whats, external: true },
     { icon: 'phone', label: t('contact.call'), detail: c.phoneDisplay, href: c.phoneHref },
     { icon: 'linkedin', label: 'LinkedIn', detail: 'eric-macintyre', href: c.linkedin, external: true },
     { icon: 'behance', label: 'Behance', detail: 'ericmacintyre1', href: c.behance, external: true },

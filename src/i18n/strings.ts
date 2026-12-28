@@ -9,6 +9,7 @@ export const strings = {
   'app.notes': { pt: 'Notas', en: 'Notes' },
   'app.trash': { pt: 'Lixeira', en: 'Trash' },
   'app.phone': { pt: 'Telefone', en: 'Phone' },
+  'app.whatsapp': { pt: 'WhatsApp', en: 'WhatsApp' },
   'app.behance': { pt: 'Behance', en: 'Behance' },
   'app.linkedin': { pt: 'LinkedIn', en: 'LinkedIn' },
   'app.instagram': { pt: 'Instagram', en: 'Instagram' },
@@ -72,6 +73,7 @@ export const strings = {
   'widget.available': { pt: 'Disponível para freelance e tempo integral', en: 'Available for freelance and full-time' },
   'widget.seeWork': { pt: 'Ver projetos', en: 'See work' },
   'widget.talk': { pt: 'Agendar conversa', en: 'Book a time to talk' },
+  'widget.whatsapp': { pt: 'Enviar mensagem no WhatsApp', en: 'Send a WhatsApp message' },
   'widget.latest': { pt: 'Mais recente', en: 'Latest' },
 
   // janela
