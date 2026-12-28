@@ -111,10 +111,25 @@ function conversasFuturas(email) {
   return (r.items || []).length;
 }
 
-/** Horários do expediente no dia de São Paulo (-03:00) em que `ms` cai; vazio no fim de semana. */
+/** Feriado nacional pelo calendário da ANBIMA. Mesmas regras de src/lib/holidays.ts. */
+function feriado(dia) {
+  var y = dia.getUTCFullYear();
+  var hoje = Date.UTC(y, dia.getUTCMonth(), dia.getUTCDate());
+  var fixos = ['1-1', '4-21', '5-1', '9-7', '10-12', '11-2', '11-15', '11-20', '12-25'];
+  if (fixos.indexOf(dia.getUTCMonth() + 1 + '-' + dia.getUTCDate()) >= 0) return true;
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  var h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  var n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  var pascoa = Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1);
+  // Carnaval (segunda e terça), Paixão de Cristo e Corpus Christi
+  return [-48, -47, -2, 60].indexOf((hoje - pascoa) / (24 * HORA)) >= 0;
+}
+
+/** Horários do expediente no dia de São Paulo (-03:00) em que `ms` cai; vazio no fim de semana e em feriado. */
 function horariosDoDia(ms) {
   var dia = new Date(ms - 3 * HORA);
-  if (dia.getUTCDay() === 0 || dia.getUTCDay() === 6) return [];
+  if (dia.getUTCDay() === 0 || dia.getUTCDay() === 6 || feriado(dia)) return [];
   var zero = Date.UTC(dia.getUTCFullYear(), dia.getUTCMonth(), dia.getUTCDate()) + 3 * HORA;
   var out = [];
   for (var m = REGRAS.inicio * 60; m + REGRAS.minutos <= REGRAS.fim * 60; m += REGRAS.minutos) out.push(zero + m * 60000);

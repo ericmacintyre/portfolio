@@ -212,6 +212,11 @@
   min-width: 0;
 }
 
+.sched__field label small.is-required {
+  font-weight: 500;
+  color: var(--link);
+}
+
 .sched__field--wide {
   grid-column: 1 / -1;
 }
@@ -400,4 +405,28 @@
 
 .mail:not(.mail--mobile) {
   scroll-padding-top: 4rem;
+}
+
+/* feriado nacional: vermelho, como nos calendários impressos, e o nome logo abaixo */
+.sched__day.is-holiday:disabled {
+  font-weight: 700;
+  color: var(--sched-err);
+  background: color-mix(in srgb, var(--sched-err) 14%, transparent);
+  opacity: 1;
+}
+
+.sched__holidays {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.625rem;
+  padding: 0 0.375rem;
+  font-size: var(--fs-12);
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.sched__holidays strong {
+  margin-right: 0.25rem;
+  font-weight: 700;
+  color: var(--sched-err);
 }

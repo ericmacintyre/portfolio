@@ -1,4 +1,5 @@
 import { profile } from '../data/profile'
+import { holiday } from './holidays'
 
 // Agenda do Eric. As regras (dias, expediente, antecedência) são as mesmas de
 // agenda/Codigo.gs, que confere tudo de novo antes de marcar.
@@ -25,9 +26,10 @@ export function slotsOf(day: DayKey): number[] {
   return out
 }
 
+/** Segunda a sexta, menos os feriados nacionais. */
 export function isWorkday(day: DayKey) {
   const d = new Date(`${day}T12:00:00Z`).getUTCDay()
-  return d > 0 && d < 6
+  return d > 0 && d < 6 && !holiday(day)
 }
 
 export const lastDay = (now: number) => dayKey(now + horizonDays * DAY)

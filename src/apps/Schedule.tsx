@@ -3,6 +3,7 @@ import { profile } from '../data/profile'
 import { cap, useLang, useT } from '../i18n'
 import type { StringKey } from '../i18n/strings'
 import { Dotted } from '../lib/Dotted'
+import { holiday } from '../lib/holidays'
 import {
   book,
   dayKey,
@@ -93,6 +94,17 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
   const first = new Date(`${shown}-01T12:00:00Z`)
   const total = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate()
   const days = Array.from({ length: total }, (_, i) => `${shown}-${String(i + 1).padStart(2, '0')}`)
+  // feriados do mês que ainda não passaram; dias seguidos com o mesmo nome (Carnaval) viram um item só
+  const holidays: { label: string; name: string }[] = []
+  for (const d of days) {
+    const name = d >= dayKey(now) ? holiday(d)?.[lang] : undefined
+    if (!name) continue
+    const n = String(Number(d.slice(8)))
+    const last = holidays[holidays.length - 1]
+    if (last?.name === name) last.label += lang === 'pt' ? ` e ${n}` : ` & ${n}`
+    else holidays.push({ label: n, name })
+  }
+
   const weekdays = useMemo(
     () =>
       Array.from({ length: 7 }, (_, i) =>
@@ -254,10 +266,11 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
               <button
                 key={d}
                 type="button"
-                className="sched__day"
+                className={`sched__day${holiday(d) ? ' is-holiday' : ''}`}
+                title={holiday(d)?.[lang]}
                 style={i === 0 ? { gridColumnStart: first.getUTCDay() + 1 } : undefined}
                 aria-pressed={d === day}
-                aria-label={longDate(Date.parse(`${d}T12:00:00-03:00`), locale)}
+                aria-label={[longDate(Date.parse(`${d}T12:00:00-03:00`), locale), holiday(d) && t('book.holiday', { name: holiday(d)![lang] })].filter(Boolean).join('. ')}
                 disabled={taken === null || !freeDay(d, busy, now)}
                 onClick={() => {
                   setPicked(d)
@@ -268,6 +281,15 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
               </button>
             ))}
           </div>
+          {holidays.length > 0 && (
+            <ul className="sched__holidays">
+              {holidays.map((h) => (
+                <li key={h.label}>
+                  <strong>{h.label}</strong> {t('book.holiday', { name: h.name })}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="sched__slots" role="group" aria-label={t('book.times')}>
@@ -371,7 +393,7 @@ function Labeled({ id, label, optional, error, wide, children }: { id: string; l
     <div className={`sched__field${wide ? ' sched__field--wide' : ''}`}>
       <label htmlFor={id}>
         {label}
-        {optional && <small>{t('book.optional')}</small>}
+        <small className={optional ? undefined : 'is-required'}>{t(optional ? 'book.optional' : 'book.required')}</small>
       </label>
       {children}
       {error && (

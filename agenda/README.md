@@ -18,6 +18,8 @@ Para mudar o código depois: **Implantar → Gerenciar implantações → Editar
 
 Segunda a sexta, das 9h às 18h, conversas de 30 minutos, com 4 horas de antecedência e até 60 dias
 à frente. Não há pausa fixa de almoço. Qualquer evento "Ocupado" da agenda fecha o horário.
+Feriados nacionais do [calendário da ANBIMA](https://www.anbima.com.br/feriados/) ficam fechados e aparecem
+marcados no calendário do site, com o nome. As datas são calculadas (`src/lib/holidays.ts`), sem atualização manual.
 As regras ficam em dois lugares, que precisam ser iguais: `REGRAS` em `Codigo.gs` e `booking` em
 `src/data/profile.ts`.
 

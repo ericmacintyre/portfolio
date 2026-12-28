@@ -1,6 +1,9 @@
 /* A conversa é sempre escura, como uma tela de celular dentro do case. */
+/* minmax(0, 1fr): sem isso, os cartões do carrossel alargavam a coluna no celular e o
+   aparelho crescia e saía pela direita */
 .demo {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding: 2rem 2rem 0;
 }
@@ -39,6 +42,7 @@
 
 .demo__stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 0.75rem;
   min-width: 0;
@@ -274,7 +278,7 @@
 
 @container (min-width: 47.5rem) {
   .demo {
-    grid-template-columns: minmax(11.25rem, 1fr) 2.2fr;
+    grid-template-columns: minmax(11.25rem, 1fr) minmax(0, 2.2fr);
     gap: 2rem;
     padding: 2.75rem 3rem 0;
   }
