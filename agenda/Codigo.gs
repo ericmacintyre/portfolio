@@ -6,6 +6,7 @@
 var REGRAS = { inicio: 9, fim: 18, minutos: 30, antecedenciaHoras: 4, dias: 60 };
 var MAX_POR_DIA = 10; // convites que o site pode criar por dia
 var MAX_POR_EMAIL = 2; // conversas futuras com o mesmo e-mail
+var AVISAR_TAMBEM = ['oericmac@gmail.com']; // além da conta em que o script roda
 var HORA = 3600000;
 
 /** Rodar no editor depois de mudar permissões: o Google pede as que faltam. O site não chama esta função. */
@@ -111,7 +112,7 @@ function avisarEric(inicio, nome, email, telefone, empresa, site, mensagem, even
       evento.htmlLink ? 'Abrir na agenda: ' + evento.htmlLink : null,
     ].filter(function (l) { return typeof l === 'string'; }).join('\n');
     MailApp.sendEmail({
-      to: Session.getEffectiveUser().getEmail(),
+      to: [Session.getEffectiveUser().getEmail()].concat(AVISAR_TAMBEM).filter(function (e, i, l) { return l.indexOf(e) === i; }).join(','),
       replyTo: email,
       name: 'Agenda do portfólio',
       subject: 'Conversa marcada: ' + nome.replace(/\s+/g, ' ') + ', ' + quando,

@@ -24,7 +24,8 @@ marcados no calendário do site, com o nome. As datas são calculadas (`src/lib/
 As regras ficam em dois lugares, que precisam ser iguais: `REGRAS` em `Codigo.gs` e `booking` em
 `src/data/profile.ts`.
 
-A cada conversa marcada, a pessoa recebe o convite do Google Agenda e o Eric recebe um e-mail com os dados.
+A cada conversa marcada, a pessoa recebe o convite do Google Agenda e o Eric recebe um e-mail com os dados,
+na conta em que o script roda e nos endereços de `AVISAR_TAMBEM`.
 Na tela de confirmação, a pessoa também pode mandar os dados para o WhatsApp do Eric com um toque.
 
 Contra abuso: no máximo 10 conversas criadas por dia e 2 futuras por e-mail.
