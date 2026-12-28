@@ -13,40 +13,31 @@
   scrollbar-width: thin;
 }
 
-/* o retrato ocupa o círculo da forma do banner: o Eric é o ponto da marca */
+/* o retrato ocupa o círculo do logo: o Eric é o ponto da marca */
 .about__portrait {
   position: relative;
   flex: none;
-  width: min(18.75rem, 80%);
-  aspect-ratio: 212 / 112;
+  width: min(13rem, 60%);
+  aspect-ratio: 255.38 / 245.65;
 }
 
-.about__ring {
+.about__logo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  fill: none;
-  stroke: var(--violet-ui);
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-
-.about__ring path {
-  vector-effect: non-scaling-stroke;
+  fill: var(--violet-ui);
 }
 
 .about__portrait img {
   position: absolute;
-  left: calc((164 / 212) * 100%);
-  top: 50%;
-  width: calc((56 / 212) * 100%);
+  left: 0;
+  bottom: 0;
+  width: calc((75.16 / 255.38) * 100%);
   height: auto;
   aspect-ratio: 1;
-  translate: -50% -50%;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 3px var(--surface), 0 10px 24px -8px rgba(0, 0, 0, 0.5);
 }
 
 .about__info {

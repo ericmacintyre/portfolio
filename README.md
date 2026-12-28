@@ -10,10 +10,9 @@ a nostalgia do XP pelo macOS atual.
 ## O conceito
 
 - **O Mac é do Eric.** "Sobre este Mac" vira *Sobre o Eric Macintyre*. O símbolo no lugar
-  da maçã é a forma do banner dele no Behance: uma cápsula e um círculo em
-  contornos concêntricos (`src/brand/shapes.ts` desenha a forma em código).
-- **O papel de parede é a assinatura.** São os contornos do banner repetidos, com
-  uma luz que acende as linhas sob o cursor. Quando um projeto está em foco, o fundo
+  da maçã é o logo dele (`src/brand/shapes.ts`).
+- **O papel de parede é a assinatura.** É um gradiente suave em roxo e grafite, com
+  um brilho que segue o cursor. Quando um projeto está em foco, o fundo
   inteiro assume a cor da marca dele — roxo Healthy Creatives, azul Kozok, verde
   Tecinsoles, verde-petróleo Raízes — e volta ao roxo do Eric quando ele sai de foco. Dá para desligar na
   Central de Controle.

@@ -42,7 +42,7 @@ export const useSettings = create<Settings>()(
   persist(
     (set, get) => ({
       lang: initialLang(),
-      theme: 'auto',
+      theme: 'dark',
       followAccent: true,
       setLang: (lang) => set({ lang }),
       toggleLang: () => set({ lang: get().lang === 'pt' ? 'en' : 'pt' }),

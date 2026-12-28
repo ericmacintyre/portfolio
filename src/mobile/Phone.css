@@ -211,11 +211,6 @@
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
-:root:not([data-theme='dark']) .tile__label {
-  color: var(--text);
-  text-shadow: none;
-}
-
 .home__dock {
   flex: none;
   display: grid;

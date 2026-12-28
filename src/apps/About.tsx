@@ -2,11 +2,9 @@ import { profile } from '../data/profile'
 import { useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
 import { openApp } from '../os/actions'
-import { peanutContours } from '../brand/shapes'
+import { LOGO_H, LOGO_PATHS, LOGO_W } from '../brand/shapes'
 import avatarUrl from '../../conteudo/behance/imagens/avatar.jpg?format=webp'
 import './About.css'
-
-const ring = peanutContours(6, 5)
 
 /** "Sobre este Mac" — só que o Mac é o Eric. */
 export function About() {
@@ -27,9 +25,9 @@ export function About() {
   return (
     <div className={`about${mobile ? ' about--mobile' : ''}`} data-drag>
       <div className="about__portrait">
-        <svg className="about__ring" viewBox="-6 -6 212 112" aria-hidden="true">
-          {ring.map((d, i) => (
-            <path key={i} d={d} style={{ opacity: 1 - i * 0.14 }} />
+        <svg className="about__logo" viewBox={`0 0 ${LOGO_W} ${LOGO_H}`} aria-hidden="true">
+          {LOGO_PATHS.map((d, i) => (
+            <path key={i} d={d} />
           ))}
         </svg>
         <img src={avatarUrl} width={276} height={276} alt={lang === 'pt' ? 'Retrato do Eric Macintyre' : 'Portrait of Eric Macintyre'} />

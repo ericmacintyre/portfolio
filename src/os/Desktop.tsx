@@ -213,7 +213,7 @@ export function Toasts() {
             layout
           >
             <span className="toast__icon" aria-hidden="true">
-              <Mark size={10} />
+              <Mark size={18} />
             </span>
             <span className="toast__text">
               <strong>{n.title}</strong>

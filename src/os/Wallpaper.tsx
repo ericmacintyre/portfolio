@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useFocusedAccent } from './windows'
-import { useSettings, useResolvedTheme } from './settings'
+import { useSettings } from './settings'
 import './Wallpaper.css'
 
 /** raio da luz: 29% do lado menor da tela (260px numa tela de 900px de altura) */
@@ -23,14 +23,13 @@ type Look = { line?: string; key: string }
 
 export function Wallpaper({ interactive = true }: { interactive?: boolean }) {
   const lamp = useRef<HTMLDivElement>(null)
-  const theme = useResolvedTheme()
   const follow = useSettings((s) => s.followAccent)
-  const accent = useFocusedAccent(theme)
+  const accent = useFocusedAccent('dark')
   const line = follow && accent ? accent : undefined
 
   // A troca de cor é um cruzamento: a cena nova aparece por cima só com opacidade,
   // que o compositor faz sozinho, em vez de repintar a tela toda a cada quadro.
-  const want: Look = { line, key: `${theme}|${line ?? ''}` }
+  const want: Look = { line, key: line ?? '' }
   const [base, setBase] = useState<Look>(want)
   const [next, setNext] = useState<Look | null>(null)
   if (want.key !== (next ?? base).key) setNext(want.key === base.key ? null : want)

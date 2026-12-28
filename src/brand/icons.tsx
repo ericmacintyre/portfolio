@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react'
-import { SQUIRCLE, peanutContours } from './shapes'
+import { LOGO_H, LOGO_PATHS, LOGO_W, SQUIRCLE } from './shapes'
 import { picture } from '../lib/images'
 
 export type IconName =
@@ -14,8 +14,6 @@ export type IconName =
   | 'instagram'
   | 'whatsapp'
   | 'phone'
-
-const markContours = peanutContours(3, 12)
 
 // Ícones que o Eric escolheu (src/brand/app-icons), reduzidos a WebP de 256 px.
 const pngs = import.meta.glob<string>('./app-icons/*.png', {
@@ -42,21 +40,19 @@ for (const [name, file] of Object.entries(pngFile)) pngIcon[name as IconName] = 
  *  base de tamanho da tela. É atributo, então qualquer regra de CSS ainda manda. */
 const rem = (px: number) => `${+(px / 16).toFixed(4)}rem`
 
-/** Símbolo do Eric: a forma do banner em quatro contornos. Faz o papel da maçã. */
+/** Logo do Eric. Faz o papel da maçã. `size` é a altura. */
 export function Mark({ size = 16, title }: { size?: number; title?: string }) {
   return (
     <svg
-      width={rem(size * 2)}
+      width={rem((size * LOGO_W) / LOGO_H)}
       height={rem(size)}
-      viewBox="-4 -4 208 108"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={8}
+      viewBox={`0 0 ${LOGO_W} ${LOGO_H}`}
+      fill="currentColor"
       role={title ? 'img' : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      {markContours.map((d, i) => (
+      {LOGO_PATHS.map((d, i) => (
         <path key={i} d={d} />
       ))}
     </svg>

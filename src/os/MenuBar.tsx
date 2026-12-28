@@ -44,7 +44,7 @@ export function MenuBar() {
   const menus: MenuDef[] = [
     {
       id: 'mark',
-      label: <Mark size={9} />,
+      label: <Mark size={14} />,
       ariaLabel: profile.name,
       items: [
         { label: t('menu.aboutEric'), onSelect: () => openApp('about') },

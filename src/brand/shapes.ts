@@ -1,71 +1,15 @@
-// Geometria da marca, derivada do banner do Behance do Eric: uma cápsula e um
-// círculo que se tocam por um "pescoço", desenhados em contornos concêntricos.
-// Os contornos de fora contornam a forma inteira; os de dentro se separam em
-// duas ilhas, como curvas de nível de um metaball.
+// Logo do Eric, do SVG original dele (Ativo 24). O círculo é o ponto da marca.
 
-/** Caixa de referência da forma: 200 × 100. */
-export const PEANUT_W = 200
-export const PEANUT_H = 100
+export const LOGO_W = 255.38
+export const LOGO_H = 245.65
 
-const CAP_CX = 50 // centro do semicírculo esquerdo da cápsula
-const CAP_END = 104 // onde a reta da cápsula começa a curvar para o pescoço
-const CAP_R = 40
-const CIR_CX = 158
-const CIR_R = 30
-const NECK_X = 134
-const NECK = 9 // meia-altura do pescoço no contorno de fora
-
-/** Contorno externo (d = 0) e contornos internos (d > 0) que ainda passam pelo pescoço. */
-function joined(d: number) {
-  const top = 50 - CAP_R + d
-  const bot = 50 + CAP_R - d
-  const r = CAP_R - d
-  const cr = CIR_R - d
-  const n = NECK - d
-  const ct = 50 - cr
-  const cb = 50 + cr
-  return [
-    `M${CAP_CX} ${top}`,
-    `L${CAP_END} ${top}`,
-    `C${CAP_END + 16} ${top} ${NECK_X - 8} ${50 - n} ${NECK_X} ${50 - n}`,
-    `C${NECK_X + 7} ${50 - n} ${CIR_CX - 16} ${ct} ${CIR_CX} ${ct}`,
-    `A${cr} ${cr} 0 0 1 ${CIR_CX} ${cb}`,
-    `C${CIR_CX - 16} ${cb} ${NECK_X + 7} ${50 + n} ${NECK_X} ${50 + n}`,
-    `C${NECK_X - 8} ${50 + n} ${CAP_END + 16} ${bot} ${CAP_END} ${bot}`,
-    `L${CAP_CX} ${bot}`,
-    `A${r} ${r} 0 0 1 ${CAP_CX} ${top}Z`,
-  ].join('')
-}
-
-/** Contornos internos que já se separaram: cápsula e círculo sozinhos. */
-function split(d: number) {
-  const top = 50 - CAP_R + d
-  const bot = 50 + CAP_R - d
-  const r = CAP_R - d
-  const capRight = NECK_X - d * 0.9
-  const rr = Math.min(r, (capRight - CAP_CX) / 1.2)
-  const cr = CIR_R - d
-  const capsule = [
-    `M${CAP_CX} ${top}`,
-    `L${capRight - rr} ${top}`,
-    `A${rr} ${rr} 0 0 1 ${capRight - rr} ${bot}`,
-    `L${CAP_CX} ${bot}`,
-    `A${r} ${r} 0 0 1 ${CAP_CX} ${top}Z`,
-  ].join('')
-  const circle = cr > 1 ? `M${CIR_CX - cr} 50a${cr} ${cr} 0 1 0 ${cr * 2} 0a${cr} ${cr} 0 1 0 ${-cr * 2} 0Z` : ''
-  return capsule + circle
-}
-
-/** `count` contornos, de fora para dentro, espaçados de `gap`. */
-export function peanutContours(count: number, gap: number): string[] {
-  const out: string[] = []
-  for (let i = 0; i < count; i++) {
-    const d = i * gap
-    if (CAP_R - d < 2) break
-    out.push(d < NECK - 1 ? joined(d) : split(d))
-  }
-  return out
-}
+/** As quatro peças: círculo, cápsula de baixo, onda de cima e onda do meio. */
+export const LOGO_PATHS = [
+  'M0 208.07a37.58 37.58 0 1 0 75.16 0a37.58 37.58 0 1 0 -75.16 0Z',
+  'M217.8,170.49h-84.48c-20.76,0-37.58,16.83-37.58,37.58s16.83,37.58,37.58,37.58h84.48c20.76,0,37.58-16.83,37.58-37.58s-16.83-37.58-37.58-37.58Z',
+  'M216.74,0h-83.41c-14.31,0-26.73,8.01-33.07,19.78-2.97,5.51-8.54,9.11-14.8,9.11h0c-6.26,0-11.83-3.6-14.8-9.11C64.31,8.01,51.89,0,37.58,0h-.01C21.36,0,6.57,10.23,1.81,25.73c-7.91,25.8,11.17,49.44,35.77,49.44h0c14.31,0,26.73-8.01,33.07-19.78,2.97-5.51,8.54-9.11,14.8-9.11h0c6.26,0,11.83,3.6,14.8,9.11,6.34,11.77,18.76,19.78,33.07,19.78h84.48c21.36,0,38.56-17.82,37.54-39.4C254.39,15.55,236.97,0,216.74,0Z',
+  'M38.65,85.24h83.41c14.31,0,26.73,8.01,33.07,19.78,2.97,5.51,8.54,9.11,14.8,9.11h0c6.26,0,11.83-3.6,14.8-9.11,6.34-11.78,18.76-19.78,33.07-19.78h0c16.14,0,30.92,10.14,35.72,25.55,8.05,25.87-11.06,49.61-35.72,49.61h0c-14.31,0-26.73-8.01-33.07-19.78-2.97-5.51-8.54-9.11-14.8-9.11h0c-6.26,0-11.83,3.6-14.8,9.11-6.34,11.77-18.76,19.78-33.07,19.78H37.58c-21.36,0-38.56-17.82-37.54-39.4.95-20.21,18.37-35.77,38.6-35.77Z',
+]
 
 /** Superelipse (n = 5) em 0..100, próxima da máscara dos ícones do macOS. */
 export const SQUIRCLE = (() => {
