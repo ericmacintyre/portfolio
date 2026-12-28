@@ -77,6 +77,7 @@
 }
 
 .pwidget__name {
+  max-width: 15rem;
   margin: 0.75rem 0 0.375rem;
 }
 
@@ -297,7 +298,7 @@
   }
 
   .pwidget__name {
-    font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+    max-width: 12rem;
   }
 
   .home__grid {
@@ -339,7 +340,7 @@
   }
 
   .pwidget__name {
-    font-size: clamp(3.4rem, 9vw, 5.5rem);
+    max-width: 19rem;
   }
 
   .pwidget--latest .widget__latest-label strong {

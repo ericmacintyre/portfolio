@@ -1,4 +1,4 @@
-import { Wordmark } from '../brand/Wordmark'
+import { Lockup } from '../brand/Wordmark'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
@@ -135,7 +135,7 @@ function HomeScreen() {
             {t('widget.available')}
           </p>
           <h1 className="pwidget__name">
-            <Wordmark />
+            <Lockup />
           </h1>
           <p className="pwidget__role">
             {profile.name} · {profile.role[lang]}

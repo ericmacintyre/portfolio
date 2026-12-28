@@ -1,6 +1,21 @@
-.wordmark {
+/* as larguras seguem a proporção de cada desenho, então a altura é a mesma */
+.lockup {
+  display: grid;
+  grid-template-columns: 1.0396fr 1.7733fr;
+  gap: 6%;
+  width: 100%;
+}
+
+.lockup svg {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.lockup__mark {
+  fill: var(--logo-mark);
+}
+
+.lockup__word {
   fill: var(--wordmark);
 }

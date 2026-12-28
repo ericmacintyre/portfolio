@@ -1,9 +1,8 @@
-import { Wordmark } from '../brand/Wordmark'
+import { Lockup } from '../brand/Wordmark'
 import { profile } from '../data/profile'
 import { cap, useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
 import { openApp, openContact } from '../os/actions'
-import { LOGO_H, LOGO_PATHS, LOGO_W } from '../brand/shapes'
 import avatarUrl from '../../conteudo/behance/imagens/avatar.jpg?format=webp'
 import './About.css'
 
@@ -24,20 +23,16 @@ export function About() {
     <div className={`about${mobile ? ' about--mobile' : ''}`} data-drag>
       <article className="about__page">
         <header className="about__head">
-          <div className="about__portrait">
-            <svg className="about__logo" viewBox={`0 0 ${LOGO_W} ${LOGO_H}`} aria-hidden="true">
-              {LOGO_PATHS.map((d, i) => (
-                <path key={i} d={d} />
-              ))}
-            </svg>
+          <h1 className="about__name">
+            <Lockup />
+          </h1>
+          <div className="about__me">
             <img src={avatarUrl} width={276} height={276} alt={lang === 'pt' ? 'Retrato do Eric Macintyre' : 'Portrait of Eric Macintyre'} />
-          </div>
-          <div>
-            <h1 className="about__name">
-              <Wordmark />
-            </h1>
-            <p className="about__role">
-              {profile.name} · {profile.role[lang]} · {profile.city[lang]}
+            <p>
+              <strong>{profile.name}</strong>
+              <span>
+                {profile.role[lang]} · {profile.city[lang]}
+              </span>
             </p>
           </div>
         </header>

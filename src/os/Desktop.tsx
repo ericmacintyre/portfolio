@@ -1,4 +1,4 @@
-import { Wordmark } from '../brand/Wordmark'
+import { Lockup } from '../brand/Wordmark'
 import { useEffect, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Wallpaper } from './Wallpaper'
@@ -81,7 +81,7 @@ function Widgets() {
           {t('widget.available')}
         </p>
         <h1 className="widget__name">
-          <Wordmark />
+          <Lockup />
         </h1>
         <p className="widget__role">
           {profile.name} · {profile.role[lang]}

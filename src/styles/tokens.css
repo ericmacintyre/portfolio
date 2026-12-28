@@ -17,6 +17,7 @@
   --graphite: #1d1d1b;
   --cream: #f5f8e1;
   --wordmark: var(--graphite);
+  --logo-mark: var(--violet-ui);
   --violet: #6a22e0; /* roxo do banner, clareado para ser linha visível */
   --violet-deep: #4f09bc;
   --violet-ui: #7a3cff;
