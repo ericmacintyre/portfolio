@@ -159,7 +159,7 @@ function HomeScreen() {
               <span className="widget__latest-label">
                 <small>{t('widget.latest')}</small>
                 <strong>
-                  {(latest.short ?? latest.name)[lang].toLowerCase()}
+                  {(latest.short ?? latest.name)[lang]}
                   <span>.</span>
                 </strong>
               </span>

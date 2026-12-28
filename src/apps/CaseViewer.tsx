@@ -80,7 +80,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
         <header className={`case__head${p.demo || p.name[lang].length > 18 ? ' case__head--stack' : ''}`}>
           <h1 className="case__title">
-            {p.name[lang].toLowerCase()}
+            {p.name[lang]}
             <span className="case__dot" aria-hidden="true">.</span>
           </h1>
           <p className="case__tagline">{p.tagline[lang]}</p>
@@ -159,7 +159,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           <button type="button" className="case__next" onClick={() => go(next.slug)} style={{ ['--next-accent' as string]: next.accent }}>
             <span className="case__next-label">{t('case.next')}</span>
             <span className="case__next-name">
-              {next.name[lang].toLowerCase()}
+              {next.name[lang]}
               <span aria-hidden="true">.</span>
             </span>
             <span className="case__next-thumb">

@@ -3,7 +3,7 @@ import { useWindows, topWindow } from './windows'
 import { useUI } from './ui'
 import { useSettings } from './settings'
 import { openApp, openProject, openExternal, links } from './actions'
-import { useT, useLang } from '../i18n'
+import { cap, useT, useLang } from '../i18n'
 import { LangSwitch } from './LangSwitch'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
@@ -161,7 +161,7 @@ function Clock() {
   const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit' }).format(now)
   return (
     <time className="menubar__clock" dateTime={now.toISOString()}>
-      <span className="menubar__date">{date.replace(/\./g, '')}</span> {time}
+      <span className="menubar__date">{cap(date.replace(/\./g, ''))}</span> {time}
     </time>
   )
 }

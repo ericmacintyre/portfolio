@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLang, type L } from '../i18n'
 import { useReducedMotion } from '../os/settings'
 import { Dotted } from '../lib/Dotted'
+import { Carousel } from './Carousel'
 import './ChatDemo.css'
 
 // Simulação do fluxo de reinvestimento. As mensagens seguem o fluxo original; o nome da
@@ -9,14 +10,14 @@ import './ChatDemo.css'
 // Não trocar por dados reais.
 
 const ui = {
-  title: { pt: 'teste o fluxo.', en: 'try the flow.' },
+  title: { pt: 'Teste o fluxo.', en: 'Try the flow.' },
   lead: { pt: 'Este protótipo é interativo: toque nos botões da conversa, como o cliente faria.', en: 'This prototype is interactive: tap the buttons in the chat, as a customer would.' },
   notesTitle: { pt: 'O que observar', en: 'What to look for' },
   broker: { pt: 'Investimentos', en: 'Investments' },
-  sub: { pt: 'nome da empresa ocultado', en: 'company name hidden' },
+  sub: { pt: 'Nome da empresa ocultado', en: 'Company name hidden' },
   restart: { pt: 'Recomeçar', en: 'Restart' },
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
-  typing: { pt: 'digitando…', en: 'typing…' },
+  typing: { pt: 'Digitando…', en: 'Typing…' },
   offersLabel: { pt: 'Opções de investimento', en: 'Investment options' },
   notice: {
     pt: 'Simulação: nome da empresa ocultado; produtos, taxas, datas e valores fictícios. Não é oferta de investimento.',
@@ -238,7 +239,7 @@ export function ChatDemo() {
                   )
                 case 'offers':
                   return (
-                    <ul key={i} className="chat__offers" aria-label={ui.offersLabel[lang]}>
+                    <Carousel key={i} label={ui.offersLabel[lang]}>
                       {offers.map((o, n) => (
                         <li key={o.name.pt} className="chat__card">
                           <OfferArt o={o} />
@@ -249,7 +250,7 @@ export function ChatDemo() {
                           {button(`i${i}-${n}`, `invest:${n}`, ui.invest, o.name, o.name[lang])}
                         </li>
                       ))}
-                    </ul>
+                    </Carousel>
                   )
                 case 'details':
                   return <Details key={i} o={offers[m.offer]} />
@@ -303,7 +304,7 @@ function Banner() {
         <path d="M22 130L88 190 155 121 254 220M256 138v82h-78" fill="none" stroke="url(#demo-arrow)" strokeWidth="19" />
       </svg>
       <p className="chat__banner-big">{pt ? '+4 BILHÕES DE REAIS' : 'R$4+ BILLION'}</p>
-      <p className="chat__banner-mid">{pt ? 'É o valor que fica parado na conta dos brasileiros.*' : 'is sitting idle in Brazilians’ accounts.*'}</p>
+      <p className="chat__banner-mid">{pt ? 'É o valor que fica parado na conta dos brasileiros.*' : 'That’s how much sits idle in Brazilians’ accounts.*'}</p>
       <p className="chat__banner-low">
         {pt ? 'Não perca a chance de fazer seu dinheiro render! ' : 'Don’t miss the chance to make your money grow! '}
         <strong>{pt ? 'Reinvista já.' : 'Reinvest now.'}</strong>

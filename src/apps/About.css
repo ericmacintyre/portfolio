@@ -95,7 +95,8 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.125rem 0.625rem;
+  gap: 0.125rem;
+  flex-direction: column;
   padding: 0.5rem 0.875rem;
   border: 1px solid color-mix(in srgb, var(--violet-ui) 55%, transparent);
   border-radius: 0.75rem;

@@ -18,8 +18,11 @@ export function useT() {
   }
 }
 
+/** Primeira letra maiúscula, para textos que abrem uma linha. */
+export function cap(text: string) {
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 export function formatDate(iso: string, lang: Lang, opts: Intl.DateTimeFormatOptions) {
-  return new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-US', opts).format(
-    new Date(iso + 'T12:00:00'),
-  )
+  return cap(new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-US', opts).format(new Date(iso + 'T12:00:00')))
 }

@@ -51,8 +51,8 @@ export const projects: Project[] = [
     slug: 'fluxo-de-reinvestimento',
     name: { pt: 'Fluxo de reinvestimento', en: 'Reinvestment flow' },
     short: { pt: 'Reinvestimento', en: 'Reinvestment' },
-    tagline: { pt: 'vencimento de renda fixa no WhatsApp', en: 'reinvesting matured fixed income on WhatsApp' },
-    sector: { pt: 'investimentos', en: 'investments' },
+    tagline: { pt: 'Vencimento de renda fixa no WhatsApp', en: 'Reinvesting matured fixed income on WhatsApp' },
+    sector: { pt: 'Investimentos', en: 'Investments' },
     published: '2026-12-28',
     accent: '#14804A',
     glow: '#2FCF7C',
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     demo: { afterSection: 3 },
     sections: [
       {
-        heading: { pt: 'um projeto real.', en: 'a real project.' },
+        heading: { pt: 'Um projeto real.', en: 'A real project.' },
         body: [
           {
             pt: 'Este é um fluxo de reinvestimento para clientes com renda fixa vencida. Ele existe e chega a clientes de verdade. Por confidencialidade, ocultei o nome da empresa e troquei produtos, taxas, datas e valores por dados fictícios. A jornada é a mesma.',
@@ -82,7 +82,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'o ponto de partida.', en: 'the starting point.' },
+        heading: { pt: 'O ponto de partida.', en: 'The starting point.' },
         body: [
           {
             pt: 'Quando uma aplicação de renda fixa vence, o dinheiro volta para a conta e para de render. Se o cliente não percebe, ele fica parado ali.',
@@ -91,7 +91,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'o objetivo.', en: 'the goal.' },
+        heading: { pt: 'O objetivo.', en: 'The goal.' },
         body: [
           {
             pt: 'Avisar no momento do vencimento e encurtar o caminho até a próxima aplicação: o cliente vê, compara e escolhe na própria conversa.',
@@ -100,7 +100,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'como funciona.', en: 'how it works.' },
+        heading: { pt: 'Como funciona.', en: 'How it works.' },
         body: [
           {
             pt: '1. A mensagem chega só para quem teve um investimento vencido.',
@@ -117,7 +117,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'as decisões.', en: 'the decisions.' },
+        heading: { pt: 'As decisões.', en: 'The decisions.' },
         body: [
           {
             pt: 'Cada mensagem tem uma função só: avisar, mostrar opções ou explicar. A resposta vem em botões, para o cliente avançar sem digitar.',
@@ -130,7 +130,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'meu papel.', en: 'my role.' },
+        heading: { pt: 'Meu papel.', en: 'My role.' },
         body: [
           {
             pt: 'Estruturei a jornada, desenhei as telas e os cartões, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
@@ -157,8 +157,8 @@ export const projects: Project[] = [
   {
     slug: 'healthy-creatives',
     name: { pt: 'Healthy Creatives', en: 'Healthy Creatives' },
-    tagline: { pt: 'TCC de design gráfico', en: 'graphic design thesis' },
-    sector: { pt: 'suplementos para criativos', en: 'supplements for creatives' },
+    tagline: { pt: 'TCC de design gráfico', en: 'Graphic design thesis' },
+    sector: { pt: 'Suplementos para criativos', en: 'Supplements for creatives' },
     published: '2026-02-12',
     accent: '#3B1E8C',
     glow: '#8C6CFF',
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     draft: true, // TODO(Eric): seção "o sistema." e paleta escritas a partir das fotos; revisar.
     sections: [
       {
-        heading: { pt: 'o ponto de partida.', en: 'the starting point.' },
+        heading: { pt: 'O ponto de partida.', en: 'The starting point.' },
         body: [
           {
             pt: 'Healthy Creatives é o meu trabalho de conclusão de curso em Design Gráfico no Centro Universitário Belas Artes de São Paulo, concluído em dezembro de 2025. O projeto nasceu de uma preocupação real: profissionais criativos lidam todos os dias com estresse, rotina sedentária e falta de foco.',
@@ -193,7 +193,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'a proposta.', en: 'the proposal.' },
+        heading: { pt: 'A proposta.', en: 'The proposal.' },
         body: [
           {
             pt: 'A proposta foi conectar saúde, suplementação funcional e design da informação para apoiar a performance criativa com clareza, responsabilidade e sem promessas exageradas.',
@@ -202,7 +202,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'o princípio.', en: 'the principle.' },
+        heading: { pt: 'O princípio.', en: 'The principle.' },
         body: [
           {
             pt: 'Desenvolvi a estratégia de marca, a identidade visual e a linha de embalagens guiado por um princípio simples: menos ruído, mais clareza. Menos atrito, mais execução.',
@@ -211,7 +211,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'o sistema.', en: 'the system.' },
+        heading: { pt: 'O sistema.', en: 'The system.' },
         body: [
           {
             pt: 'A linha tem três suplementos, Curcumina, Vitamina B12 e Bacopa Monnieri, em potes e caixas brancas com o nome da marca em caixa alta condensada e ilustrações de traço azul de criativos no dia a dia. Os três se juntam no Kit Criatividade, que chega numa caixa roxa, acompanhado de uma ecobag de algodão cru.',
@@ -312,8 +312,8 @@ export const projects: Project[] = [
   {
     slug: 'kozok',
     name: { pt: 'Kozok', en: 'Kozok' },
-    tagline: { pt: 'rebranding', en: 'rebrand' },
-    sector: { pt: 'distribuidora', en: 'distribution' },
+    tagline: { pt: 'Rebranding', en: 'Rebrand' },
+    sector: { pt: 'Distribuidora', en: 'Distribution' },
     published: '2026-01-28',
     accent: '#0046BF',
     glow: '#3F7BFF',
@@ -351,7 +351,7 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: { pt: 'o ponto de partida.', en: 'the starting point.' },
+        heading: { pt: 'O ponto de partida.', en: 'The starting point.' },
         body: [
           {
             pt: 'A Kozok passou por um processo completo de rebranding com o objetivo de corrigir limitações da identidade anterior e alinhar a marca a um posicionamento mais claro, profissional e tecnológico.',
@@ -360,7 +360,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'antes.', en: 'before.' },
+        heading: { pt: 'Antes.', en: 'Before.' },
         body: [
           {
             pt: 'A identidade antiga utilizava um símbolo literal, baseado em um ícone de carrinho de compras dentro de um smartphone. Embora funcional em um primeiro momento, esse visual apresentava limitações evidentes. Comunicação excessivamente óbvia, baixa diferenciação no mercado e pouca flexibilidade para aplicações institucionais e de escala. A marca ficava restrita a uma leitura simplista de e-commerce, sem refletir a complexidade logística, estratégica e operacional do negócio.',
@@ -369,7 +369,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'o conceito.', en: 'the concept.' },
+        heading: { pt: 'O conceito.', en: 'The concept.' },
         body: [
           {
             pt: 'O novo sistema visual da Kozok foi desenvolvido para resolver esses pontos. O logotipo e o ícone abandonam a representação literal e passam a trabalhar conceitos mais abstratos e duradouros, como movimento, direção, transporte, fluxo e visão estratégica. As formas sugerem caminhos, rotas e deslocamento, reforçando a ideia de logística eficiente e clareza nos processos.',
@@ -378,7 +378,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'o sistema.', en: 'the system.' },
+        heading: { pt: 'O sistema.', en: 'The system.' },
         body: [
           {
             pt: 'A escolha das cores, tipografia e grafismos segue uma lógica tecnológica e contemporânea, priorizando legibilidade, impacto visual e reconhecimento rápido. A identidade foi pensada para funcionar de forma consistente em ambientes digitais, físicos e institucionais, garantindo versatilidade e solidez de marca.',
@@ -421,8 +421,8 @@ export const projects: Project[] = [
   {
     slug: 'tecinsoles',
     name: { pt: 'Tecinsoles', en: 'Tecinsoles' },
-    tagline: { pt: 'redesign', en: 'redesign' },
-    sector: { pt: 'palmilhas', en: 'insoles' },
+    tagline: { pt: 'Redesign', en: 'Redesign' },
+    sector: { pt: 'Palmilhas', en: 'Insoles' },
     published: '2025-02-27',
     accent: '#26FF00',
     glow: '#3DFF1F',
@@ -461,7 +461,7 @@ export const projects: Project[] = [
     draft: true, // TODO(Eric): texto escrito a partir das peças; revisar.
     sections: [
       {
-        heading: { pt: 'o ponto de partida.', en: 'the starting point.' },
+        heading: { pt: 'O ponto de partida.', en: 'The starting point.' },
         body: [
           {
             pt: 'A Tecinsoles é uma marca de palmilhas. A identidade anterior, uma engrenagem com ondas azuis ao lado de uma tipografia genérica, falava de indústria, não de quem calça o produto.',
@@ -470,7 +470,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'atributos da marca.', en: 'brand attributes.' },
+        heading: { pt: 'Atributos da marca.', en: 'Brand attributes.' },
         body: [
           {
             pt: 'O redesign partiu de três atributos: confiança, modernidade e tecnologia. Eles orientaram cada decisão, da forma do logotipo à escolha da cor.',
@@ -479,7 +479,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'o conceito.', en: 'the concept.' },
+        heading: { pt: 'O conceito.', en: 'The concept.' },
         body: [
           {
             pt: 'No novo logotipo, o L vira a sola de um pé e se desdobra num traço contínuo que percorre as aplicações, do ícone do app à ecobag. O verde-limão sobre preto dá energia e contraste à marca.',
@@ -528,8 +528,8 @@ export const projects: Project[] = [
   {
     slug: 'raizes',
     name: { pt: 'Raízes', en: 'Raízes' },
-    tagline: { pt: 'sabor sem glúten', en: 'gluten-free flavour' },
-    sector: { pt: 'alimentação sem glúten', en: 'gluten-free food' },
+    tagline: { pt: 'Sabor sem glúten', en: 'Gluten-free flavour' },
+    sector: { pt: 'Alimentação sem glúten', en: 'Gluten-free food' },
     published: '2024-09-20',
     accent: '#05A098',
     glow: '#12C9BE',
@@ -567,7 +567,7 @@ export const projects: Project[] = [
     },
     sections: [
       {
-        heading: { pt: 'a marca.', en: 'the brand.' },
+        heading: { pt: 'A marca.', en: 'The brand.' },
         body: [
           {
             pt: 'Há alguns anos, o Raízes surgiu de uma ambição empreendedora e da necessidade de se reinventar em um mercado competitivo. Com o intuito de inovar e atender às necessidades de um público com restrições alimentares, Lailah, a fundadora da empresa, criou o conceito do RAÍZES, um sabor sem glúten.',
@@ -580,7 +580,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'a nova identidade.', en: 'the new identity.' },
+        heading: { pt: 'A nova identidade.', en: 'The new identity.' },
         body: [
           {
             pt: 'Com o intuito de consolidar sua posição no mercado de alimentos, o Raízes adotou uma nova Identidade Visual, a qual busca firmar a empresa em seu ramo, por meio de cores mais marcantes e tipografias adequadas para o mercado em que se encaixa. A nova identidade visual foi pensada para destacar a empresa em relação aos produtos de empresas concorrentes e trazer mais facilidade de assimilação da marca.',
@@ -589,7 +589,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'o próximo passo.', en: 'the next step.' },
+        heading: { pt: 'O próximo passo.', en: 'The next step.' },
         body: [
           {
             pt: 'Com essa visão de se tornar uma referência no mercado de alimentos, o RAÍZES busca ser conhecido por sua qualidade e sabores diferenciados, e a adoção de uma nova Identidade Visual é um passo importante nessa direção.',

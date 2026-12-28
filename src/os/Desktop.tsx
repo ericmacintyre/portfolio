@@ -108,7 +108,7 @@ function Widgets() {
         <span className="widget__latest-label">
           <small>{t('widget.latest')}</small>
           <strong>
-            {latest.name[lang].toLowerCase()}
+            {latest.name[lang]}
             <span>.</span>
           </strong>
         </span>

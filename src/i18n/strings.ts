@@ -69,7 +69,7 @@ export const strings = {
   'desk.useFollow': { pt: 'Seguir projeto em foco', en: 'Follow focused project' },
 
   // widget
-  'widget.available': { pt: 'disponível para freelance e tempo integral', en: 'available for freelance and full-time' },
+  'widget.available': { pt: 'Disponível para freelance e tempo integral', en: 'Available for freelance and full-time' },
   'widget.seeWork': { pt: 'Ver projetos', en: 'See work' },
   'widget.talk': { pt: 'Falar comigo', en: 'Get in touch' },
   'widget.latest': { pt: 'Mais recente', en: 'Latest' },
@@ -104,17 +104,17 @@ export const strings = {
   // case
   'case.interactive': { pt: 'Protótipo interativo', en: 'Interactive prototype' },
   'case.try': { pt: 'Testar o fluxo', en: 'Try the flow' },
-  'case.interactiveTag': { pt: 'interativo', en: 'interactive' },
+  'case.interactiveTag': { pt: 'Interativo', en: 'Interactive' },
   'case.client': { pt: 'Segmento', en: 'Sector' },
   'case.year': { pt: 'Publicado', en: 'Published' },
   'case.tools': { pt: 'Ferramentas', en: 'Tools' },
   'case.fields': { pt: 'Campos', en: 'Fields' },
-  'case.before': { pt: 'antes', en: 'before' },
-  'case.after': { pt: 'depois', en: 'after' },
+  'case.before': { pt: 'Antes', en: 'Before' },
+  'case.after': { pt: 'Depois', en: 'After' },
   'case.compare': { pt: 'Arraste para comparar antes e depois', en: 'Drag to compare before and after' },
   'case.compareLabel': { pt: 'Comparar antes e depois', en: 'Compare before and after' },
-  'case.colours': { pt: 'cores.', en: 'colours.' },
-  'case.applications': { pt: 'aplicações.', en: 'applications.' },
+  'case.colours': { pt: 'Cores.', en: 'Colours.' },
+  'case.applications': { pt: 'Aplicações.', en: 'Applications.' },
   'case.copyHex': { pt: 'Copiar {hex}', en: 'Copy {hex}' },
   'case.copied': { pt: '{hex} copiado', en: '{hex} copied' },
   'case.behance': { pt: 'Ver no Behance', en: 'View on Behance' },
@@ -128,7 +128,7 @@ export const strings = {
   'case.imageOf': { pt: '{i} de {n}', en: '{i} of {n}' },
 
   // sobre
-  'about.profile': { pt: 'perfil', en: 'profile' },
+  'about.profile': { pt: 'Perfil', en: 'Profile' },
   'about.open': { pt: 'Aberto a', en: 'Open to' },
   'about.education': { pt: 'Formação', en: 'Education' },
   'about.tools': { pt: 'Ferramentas', en: 'Tools' },
@@ -151,7 +151,7 @@ export const strings = {
     en: 'Have a project in mind? Tell me what you need to solve.',
   },
   'about.stat1': { pt: '+3 milhões', en: '3 million+' },
-  'about.stat1Label': { pt: 'de clientes impactados pelos meus projetos', en: 'customers reached by my projects' },
+  'about.stat1Label': { pt: 'Clientes impactados pelos meus projetos', en: 'Customers reached by my projects' },
   'about.projects': { pt: 'Ver projetos', en: 'See projects' },
   'about.contact': { pt: 'Conversar sobre um projeto', en: 'Discuss a project' },
 
@@ -159,7 +159,7 @@ export const strings = {
   'contact.to': { pt: 'Para', en: 'To' },
   'contact.subject': { pt: 'Assunto', en: 'Subject' },
   'contact.subjectValue': { pt: 'Novo projeto', en: 'New project' },
-  'contact.title': { pt: 'vamos conversar.', en: 'let’s talk.' },
+  'contact.title': { pt: 'Vamos conversar.', en: 'Let’s talk.' },
   'contact.lead': {
     pt: 'Conte o que você precisa resolver. Escolha um assunto ou escreva do seu jeito.',
     en: 'Tell me what you need to solve. Pick a subject or write your own.',
@@ -186,20 +186,20 @@ export const strings = {
   'msg.translation': { pt: 'Comentário original em português', en: 'Translated from Portuguese' },
   'msg.see': { pt: 'Abrir {project}', en: 'Open {project}' },
   'msg.inbox': { pt: 'Conversas', en: 'Conversations' },
-  'msg.title': { pt: 'o que dizem.', en: 'what people say.' },
+  'msg.title': { pt: 'O que dizem.', en: 'What people say.' },
   'msg.lead': { pt: 'Comentários deixados nos meus projetos no Behance.', en: 'Comments left on my Behance projects.' },
 
   // notas
-  'notes.title': { pt: 'como eu trabalho.', en: 'how I work.' },
+  'notes.title': { pt: 'Como eu trabalho.', en: 'How I work.' },
   'notes.folder': { pt: 'Notas do Eric', en: 'Eric’s notes' },
 
   // lixeira
-  'trash.title': { pt: 'identidades aposentadas.', en: 'retired identities.' },
+  'trash.title': { pt: 'Identidades aposentadas.', en: 'Retired identities.' },
   'trash.hint': {
     pt: 'O que ficou para trás em cada redesign. Não dá para esvaziar.',
     en: 'What each redesign left behind. It can’t be emptied.',
   },
-  'trash.was': { pt: 'antes de {name}', en: 'before {name}' },
+  'trash.was': { pt: 'Antes de {name}', en: 'Before {name}' },
   'trash.empty': { pt: 'Esvaziar', en: 'Empty' },
   'trash.nope': { pt: 'Melhor guardar. É a prova do antes.', en: 'Better keep them. They’re the proof of the before.' },
 

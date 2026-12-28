@@ -134,12 +134,11 @@ ol {
   color: var(--dot, var(--violet-ui));
 }
 
-/* título de seção na voz do Eric: minúsculo, pesado, com ponto final */
+/* título de seção na voz do Eric: inicial maiúscula, pesado, com ponto final */
 .eyebrow {
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.01em;
-  text-transform: lowercase;
 }
 
 .btn {

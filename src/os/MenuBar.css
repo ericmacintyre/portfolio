@@ -68,10 +68,6 @@
   white-space: nowrap;
 }
 
-.menubar__date {
-  text-transform: capitalize;
-}
-
 /* em telas estreitas somem os menus secundários */
 @media (max-width: 67.5em) {
   .menubar__menu:nth-child(n + 5) {

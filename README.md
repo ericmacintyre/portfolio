@@ -16,8 +16,8 @@ a nostalgia do XP pelo macOS atual.
   inteiro assume a cor da marca dele — roxo Healthy Creatives, azul Kozok, verde
   Tecinsoles, verde-petróleo Raízes — e volta ao roxo do Eric quando ele sai de foco. Dá para desligar na
   Central de Controle.
-- **A voz é a dele.** Títulos em minúsculas com ponto final ("o conceito.",
-  "aplicações."), como nos cases do Behance, na fonte display (Unbounded). Todo case
+- **A voz é a dele.** Títulos com inicial maiúscula e ponto final ("O conceito.",
+  "Aplicações."), como nos cases do Behance, na fonte display (Unbounded). Todo case
   segue a ordem dele: ponto de partida → antes → conceito → sistema → aplicações.
   Os redesigns têm **antes/depois**, num comparador arrastável; o Healthy Creatives,
   marca criada do zero (TCC dele), não tem.

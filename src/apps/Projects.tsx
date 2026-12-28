@@ -122,7 +122,7 @@ export function Projects() {
         {!mobile && (
           <header className="toolbar finder__toolbar" data-drag>
             <div>
-              <p className="toolbar__title finder__title"><Dotted>{`${t('app.projects').toLowerCase()}.`}</Dotted></p>
+              <p className="toolbar__title finder__title"><Dotted>{`${t('app.projects')}.`}</Dotted></p>
               <p className="toolbar__sub">{count}</p>
             </div>
             <span className="toolbar__spacer" />

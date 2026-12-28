@@ -17,40 +17,40 @@ export type Note = {
 export const notes: Note[] = [
   {
     id: 'metodo',
-    title: { pt: 'como eu trabalho.', en: 'how I work.' },
+    title: { pt: 'Como eu trabalho.', en: 'How I work.' },
     date: '2026-09-22',
     draft: true, // TODO(Eric): revisar
     steps: [
       {
-        title: { pt: 'diagnóstico.', en: 'diagnosis.' },
+        title: { pt: 'Diagnóstico.', en: 'Diagnosis.' },
         body: {
           pt: 'Antes de desenhar, entendo o que a identidade atual não consegue dizer. Na Kozok era um símbolo literal demais; no Raízes, cores e tipografia que não marcavam posição no mercado.',
           en: 'Before drawing anything, I figure out what the current identity can’t say. At Kozok it was an overly literal symbol; at Raízes, colours and type that didn’t claim a place in the market.',
         },
       },
       {
-        title: { pt: 'atributos.', en: 'attributes.' },
+        title: { pt: 'Atributos.', en: 'Attributes.' },
         body: {
           pt: 'Escolho poucas palavras que a marca precisa carregar e toda decisão responde a elas. Na Tecinsoles foram confiança, modernidade e tecnologia.',
           en: 'I pick a few words the brand has to carry, and every decision answers to them. For Tecinsoles they were trust, modernity and technology.',
         },
       },
       {
-        title: { pt: 'conceito.', en: 'concept.' },
+        title: { pt: 'Conceito.', en: 'Concept.' },
         body: {
           pt: 'Troco a representação literal por uma ideia que dura: rota e fluxo na Kozok, o pé que vira traço na Tecinsoles.',
           en: 'I swap the literal depiction for an idea that lasts: route and flow at Kozok, the foot that becomes a line at Tecinsoles.',
         },
       },
       {
-        title: { pt: 'sistema.', en: 'system.' },
+        title: { pt: 'Sistema.', en: 'System.' },
         body: {
           pt: 'Cor, tipografia e grafismos que funcionam do digital ao físico: caixa, fita, embalagem, app.',
           en: 'Colour, type and graphics that work from digital to physical: box, tape, packaging, app.',
         },
       },
       {
-        title: { pt: 'antes e depois.', en: 'before and after.' },
+        title: { pt: 'Antes e depois.', en: 'Before and after.' },
         body: {
           pt: 'Mostro sempre de onde a marca saiu. É o jeito mais honesto de medir um redesign.',
           en: 'I always show where the brand came from. It’s the most honest way to measure a redesign.',
@@ -60,7 +60,7 @@ export const notes: Note[] = [
   },
   {
     id: 'este-mac',
-    title: { pt: 'sobre este mac.', en: 'about this mac.' },
+    title: { pt: 'Sobre este mac.', en: 'About this mac.' },
     date: '2026-09-22',
     paragraphs: [
       {

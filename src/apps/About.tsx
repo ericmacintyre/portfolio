@@ -1,5 +1,5 @@
 import { profile } from '../data/profile'
-import { useT, useLang } from '../i18n'
+import { cap, useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
 import { openApp } from '../os/actions'
 import { LOGO_H, LOGO_PATHS, LOGO_W } from '../brand/shapes'
@@ -14,8 +14,8 @@ export function About() {
 
   const rows = [
     { k: t('about.education'), v: profile.education[lang] },
-    { k: t('about.open'), v: profile.availability[lang].join(', ') },
-    { k: t('about.does'), v: profile.disciplines[lang].join(', ') },
+    { k: t('about.open'), v: cap(profile.availability[lang].join(', ')) },
+    { k: t('about.does'), v: cap(profile.disciplines[lang].join(', ')) },
     { k: t('about.since'), v: String(profile.behanceSince) },
   ]
 
@@ -74,7 +74,7 @@ export function About() {
         </section>
 
         <section className="about__section" aria-labelledby="about-tools">
-          <h2 id="about-tools">{t('about.tools').toLowerCase()}<span>.</span></h2>
+          <h2 id="about-tools">{t('about.tools')}<span>.</span></h2>
           <dl className="about__rows about__rows--tools">
             {profile.toolGroups.map((g) => (
               <div key={g.label.en}>
