@@ -2,11 +2,12 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cap, useLang, type Lang, type L } from '../i18n'
 import { balance, offers, ui, type Offer } from './chatDemoData'
 
-// A plataforma, no fim do fluxo de reinvestimento: prateleira → detalhes → valor.
+// A plataforma, no fim do fluxo de reinvestimento: prateleira → detalhes → valor →
+// resumo → assinatura → comprovante.
 // Recriada sem o nome da empresa. Produtos, taxas, limites, notas e saldo são inventados.
 // Não trocar por dados reais.
 
-type Step = { kind: 'shelf' } | { kind: 'details' | 'amount'; offer: number }
+type Step = { kind: 'shelf' } | { kind: 'details'; offer: number } | { kind: 'amount' | 'summary' | 'sign' | 'done'; offer: number; cents: number }
 
 const icons = {
   rate: 'M3 14l5-5 3 3 6-7M12.5 5H17v4.5',
@@ -31,10 +32,31 @@ export function Platform({ first, onBack, onRestart }: { first: number; onBack: 
 
   if (step.kind === 'details')
     return (
-      <Details key="details" o={offers[step.offer]} onBack={() => setStep({ kind: 'shelf' })} onInvest={() => setStep({ kind: 'amount', offer: step.offer })} />
+      <Details key="details" o={offers[step.offer]} onBack={() => setStep({ kind: 'shelf' })} onInvest={() => setStep({ kind: 'amount', offer: step.offer, cents: 0 })} />
     )
   if (step.kind === 'amount')
-    return <Amount key="amount" o={offers[step.offer]} onBack={() => setStep({ kind: 'details', offer: step.offer })} onRestart={onRestart} />
+    return (
+      <Amount
+        key="amount"
+        o={offers[step.offer]}
+        start={step.cents}
+        onBack={() => setStep({ kind: 'details', offer: step.offer })}
+        onNext={(cents) => setStep({ ...step, kind: 'summary', cents })}
+      />
+    )
+  if (step.kind === 'summary' || step.kind === 'sign')
+    return (
+      <Summary
+        key="summary"
+        o={offers[step.offer]}
+        cents={step.cents}
+        signing={step.kind === 'sign'}
+        onBack={() => setStep({ ...step, kind: 'amount' })}
+        onSign={(open) => setStep({ ...step, kind: open ? 'sign' : 'summary' })}
+        onDone={() => setStep({ ...step, kind: 'done' })}
+      />
+    )
+  if (step.kind === 'done') return <Receipt key="done" o={offers[step.offer]} cents={step.cents} onChat={onBack} onRestart={onRestart} />
   return (
     <Shelf
       key="shelf"
@@ -231,17 +253,11 @@ function money(cents: number, lang: Lang, symbol = true) {
   return symbol ? (lang === 'pt' ? `R$ ${n}` : `R$${n}`) : n
 }
 
-/** Última tela: o valor do investimento. "Continuar" encerra a simulação, antes de qualquer contratação. */
-function Amount({ o, onBack, onRestart }: { o: Offer; onBack: () => void; onRestart: () => void }) {
+/** O valor do investimento. */
+function Amount({ o, start, onBack, onNext }: { o: Offer; start: number; onBack: () => void; onNext: (cents: number) => void }) {
   const lang = useLang()
-  const [cents, setCents] = useState(0)
-  const [done, setDone] = useState(false)
-  const end = useRef<HTMLElement>(null)
+  const [cents, setCents] = useState(start)
   const { min, unit } = o.cents
-
-  useEffect(() => {
-    if (done) end.current?.focus({ preventScroll: true })
-  }, [done])
 
   const error =
     cents === 0 ? null : cents > balance ? ui.aOver[lang] : cents < min ? `${ui.aMin[lang]} ${money(min, lang)}` : cents % unit ? `${ui.aStep[lang]} ${money(unit, lang)}` : null
@@ -253,31 +269,19 @@ function Amount({ o, onBack, onRestart }: { o: Offer; onBack: () => void; onRest
       backLabel={ui.backDetails[lang]}
       onBack={onBack}
       footer={
-        done ? (
-          <div className="plat__end" key="end">
-            <strong ref={end} tabIndex={-1}>
-              {ui.endTitle[lang]}
-            </strong>
-            <p>{ui.endText[lang]}</p>
-            <button type="button" className="plat__main" onClick={onRestart}>
-              {ui.restart[lang]}
-            </button>
-          </div>
-        ) : (
-          <div className="plat__sheet" key="next">
+          <div className="plat__sheet">
             <p>
               <strong>{ui.aRisk[lang]}</strong>
               <span>{valid ? cap(o.risk[lang]) : ui.aRiskWait[lang]}</span>
             </p>
-            <button type="button" className="plat__main" disabled={!valid} onClick={() => setDone(true)}>
+            <button type="button" className="plat__main" disabled={!valid} onClick={() => onNext(cents)}>
               {ui.aNext[lang]}
             </button>
           </div>
-        )
       }
     >
       {() => (
-        <div className="plat__amount" inert={done}>
+        <div className="plat__amount">
           <p className="plat__steps" aria-hidden="true">
             <i />
             <i />
@@ -302,7 +306,7 @@ function Amount({ o, onBack, onRestart }: { o: Offer; onBack: () => void; onRest
                 if (e.currentTarget.selectionStart !== e.currentTarget.selectionEnd) return
                 if (e.currentTarget.selectionStart !== end) e.currentTarget.setSelectionRange(end, end)
               }}
-              onKeyDown={(e) => e.key === 'Enter' && valid && setDone(true)}
+              onKeyDown={(e) => e.key === 'Enter' && valid && onNext(cents)}
             />
           </label>
           <p id="plat-hint" className={`plat__hint${error ? ' is-error' : ''}`} aria-live="polite">
@@ -333,5 +337,157 @@ function Amount({ o, onBack, onRestart }: { o: Offer; onBack: () => void; onRest
         </div>
       )}
     </Screen>
+  )
+}
+
+/** O resumo: tudo o que vai ser contratado, em uma tela só, e a assinatura por cima. */
+function Summary({ o, cents, signing, onBack, onSign, onDone }: { o: Offer; cents: number; signing: boolean; onBack: () => void; onSign: (open: boolean) => void; onDone: () => void }) {
+  const lang = useLang()
+  const [agreed, setAgreed] = useState(false)
+  const qty = String(cents / o.cents.unit)
+  return (
+    <>
+      <Screen
+        label={ui.sTitle[lang]}
+        backLabel={ui.backAmount[lang]}
+        onBack={onBack}
+        footer={
+          <div className="plat__sheet" inert={signing}>
+            <label className="plat__agree">
+              <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+              <span>{ui.sTerms[lang]}</span>
+            </label>
+            <button type="button" className="plat__main" disabled={!agreed} onClick={() => onSign(true)}>
+              {ui.sNext[lang]}
+            </button>
+          </div>
+        }
+      >
+        {() => (
+          <div className="plat__amount" inert={signing}>
+            <p className="plat__steps is-last" aria-hidden="true">
+              <i />
+              <i />
+            </p>
+            <h4 className="plat__ask">{ui.sTitle[lang]}</h4>
+            <div className="plat__hero">
+              <span>{ui.sYou[lang]}</span>
+              <strong>{money(cents, lang)}</strong>
+              <span>{o.name[lang]}</span>
+            </div>
+            <dl className="plat__sum">
+              <Rows
+                rows={[
+                  [ui.rate, o.rate],
+                  [ui.due, o.due],
+                  [ui.liq, ui.liqV],
+                  [ui.aQty, { pt: qty, en: qty }],
+                  [ui.sTax, o.tag.en === 'Income-tax free' ? ui.sTaxNo : ui.sTaxYes],
+                  [ui.aDate, ui.today],
+                  [ui.sAfter, { pt: money(balance - cents, 'pt'), en: money(balance - cents, 'en') }],
+                ]}
+              />
+            </dl>
+          </div>
+        )}
+      </Screen>
+      {signing && <Sign onClose={() => onSign(false)} onDone={onDone} />}
+    </>
+  )
+}
+
+/** Assinatura eletrônica. Já vem preenchida: ninguém deve digitar uma senha de verdade aqui. */
+function Sign({ onClose, onDone }: { onClose: () => void; onDone: () => void }) {
+  const lang = useLang()
+  const [sending, setSending] = useState(false)
+  const main = useRef<HTMLButtonElement>(null)
+  const timer = useRef(0)
+  useEffect(() => {
+    main.current?.focus({ preventScroll: true })
+    return () => window.clearTimeout(timer.current)
+  }, [])
+  return (
+    <div
+      className="plat__sign"
+      role="dialog"
+      aria-modal="true"
+      aria-label={ui.gTitle[lang]}
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape') return
+        e.stopPropagation()
+        onClose()
+      }}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div>
+        <header>
+          <h4>{ui.gTitle[lang]}</h4>
+          <button type="button" onClick={onClose} aria-label={ui.backSummary[lang]}>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+          </button>
+        </header>
+        <p>{ui.gText[lang]}</p>
+        <p className="plat__pin" role="img" aria-label={ui.gField[lang]}>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <i key={i} />
+          ))}
+        </p>
+        <button
+          ref={main}
+          type="button"
+          className="plat__main"
+          aria-busy={sending}
+          onClick={() => {
+            if (sending) return
+            setSending(true)
+            timer.current = window.setTimeout(onDone, 1100)
+          }}
+        >
+          {(sending ? ui.gWait : ui.gNext)[lang]}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** O comprovante, última tela. */
+function Receipt({ o, cents, onChat, onRestart }: { o: Offer; cents: number; onChat: () => void; onRestart: () => void }) {
+  const lang = useLang()
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => title.current?.focus({ preventScroll: true }), [])
+  return (
+    <div className="plat plat--done" role="region" aria-label={ui.okTitle[lang]}>
+      <div className="plat__scroll">
+        <span className="plat__check">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.5 4.5 8.5-9.5" /></svg>
+        </span>
+        <h4 className="plat__title" ref={title} tabIndex={-1}>
+          {ui.okTitle[lang]}
+        </h4>
+        <p>{ui.okText[lang]}</p>
+        <article className="plat__card">
+          <h4>{o.name[lang]}</h4>
+          <dl>
+            <Rows
+              rows={[
+                [ui.okValue, { pt: money(cents, 'pt'), en: money(cents, 'en') }],
+                [ui.rate, o.rate],
+                [ui.due, o.due],
+                [ui.okStatus, ui.okStatusV],
+              ]}
+            />
+          </dl>
+        </article>
+        <p className="plat__note">{ui.endText[lang]}</p>
+      </div>
+      <div className="plat__foot">
+        <button type="button" className="plat__main" onClick={onChat}>
+          {ui.back[lang]}
+        </button>
+        <button type="button" className="plat__second" onClick={onRestart}>
+          {ui.restart[lang]}
+        </button>
+      </div>
+    </div>
   )
 }
