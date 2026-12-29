@@ -544,6 +544,8 @@
     gap: 0.25rem;
     align-content: start;
     padding-top: 0.5rem;
+    /* o nome em duas linhas nunca sobe para cima do ícone */
+    grid-auto-rows: max-content;
   }
 
   /* 1.25rem = o respiro e a linha do nome */
