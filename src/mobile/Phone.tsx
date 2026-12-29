@@ -29,11 +29,6 @@ type Tile =
 
 // Grade de iPhone: 4 colunas, um widget médio (4×2) que passa por todos os projetos e,
 // embaixo, os apps; 4 apps ficam fixos no Dock.
-const apps: Tile[] = [
-  { kind: 'app', app: 'about', icon: 'about' },
-  { kind: 'app', app: 'trash', icon: 'trash' },
-]
-
 const social: Extract<Tile, { kind: 'link' }>[] = [
   { kind: 'link', href: profile.contact.linkedin, icon: 'linkedin', label: 'LinkedIn' },
   { kind: 'link', href: profile.contact.behance, icon: 'behance', label: 'Behance' },
@@ -175,13 +170,14 @@ function HomeScreen() {
             <TileButton tile={{ kind: 'app', app: 'projects', icon: 'files' }} />
           </li>
           <li>
+            <TileButton tile={{ kind: 'app', app: 'about', icon: 'about' }} />
+          </li>
+          <li>
             <SocialFolder />
           </li>
-          {apps.map((tile, i) => (
-            <li key={i}>
-              <TileButton tile={tile} />
-            </li>
-          ))}
+          <li>
+            <TileButton tile={{ kind: 'app', app: 'trash', icon: 'trash' }} />
+          </li>
         </ul>
       </div>
 
@@ -211,7 +207,8 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
       </a>
     )
 
-  const label = t(appMeta[tile.app].title)
+  // na tela inicial, a lixeira diz de quem é: guarda as versões antigas dos projetos
+  const label = tile.app === 'trash' ? t('mobile.trash') : t(appMeta[tile.app].title)
   return (
     <button
       ref={ref}
