@@ -32,6 +32,7 @@ type Tile =
 // quatro projetos, e embaixo os apps com as redes juntas numa pasta, como no iOS.
 const grid: Tile[] = [
   ...projects.map((p) => ({ kind: 'project' as const, slug: p.slug })),
+  { kind: 'link', href: profile.contact.linkedin, icon: 'linkedin', label: 'LinkedIn' },
   { kind: 'app', app: 'messages', icon: 'messages' },
   { kind: 'app', app: 'notes', icon: 'notes' },
   { kind: 'app', app: 'trash', icon: 'trash' },
@@ -39,7 +40,6 @@ const grid: Tile[] = [
 
 const social: Extract<Tile, { kind: 'link' }>[] = [
   { kind: 'link', href: profile.contact.behance, icon: 'behance', label: 'Behance' },
-  { kind: 'link', href: profile.contact.linkedin, icon: 'linkedin', label: 'LinkedIn' },
   { kind: 'link', href: profile.contact.instagram, icon: 'instagram', label: 'Instagram' },
 ]
 

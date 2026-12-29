@@ -430,3 +430,10 @@
   font-weight: 700;
   color: var(--sched-err);
 }
+
+.sched__slot small {
+  display: block;
+  font-size: var(--fs-11);
+  font-weight: 400;
+  opacity: 0.75;
+}

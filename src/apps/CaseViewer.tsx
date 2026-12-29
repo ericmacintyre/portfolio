@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, animate } from 'motion/react'
-import { projects, projectBySlug, type Project, type ProjectImage } from '../data/projects'
-import { useT, useLang, formatDate, type L } from '../i18n'
+import { projects, projectBySlug, type Project, type ProjectImage, yearOf } from '../data/projects'
+import { useT, useLang, type L } from '../i18n'
 import { useShell } from '../os/Window'
 import { useWindows } from '../os/windows'
 import { useUI, copyText } from '../os/ui'
@@ -31,6 +31,8 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
   const viewable: ProjectImage[] = [p.cover, ...(p.compare ? [p.compare.before, p.compare.after] : []), ...p.gallery]
   const galleryStart = viewable.length - p.gallery.length
+  // capa quadrada numa janela larga: aparece inteira, com ela mesma desfocada nas laterais
+  const fit = !mobile && !p.hero
   const linkLabel = t(p.link?.kind === 'linkedin' ? 'case.linkedin' : 'case.behance')
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
   const facts = [
     { label: t('case.client'), value: p.sector[lang] },
-    { label: t('case.year'), value: formatDate(p.published, lang, { month: 'long', year: 'numeric' }) },
+    { label: t('case.year'), value: yearOf(p) },
     ...(p.tools.length ? [{ label: t('case.tools'), value: p.tools.join(' · ') }] : []),
     { label: t('case.fields'), value: p.fields.map((f) => f[lang]).join(' · ') },
   ]
@@ -81,7 +83,8 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
       )}
 
       <div className="case__scroll scroll" ref={scroller}>
-        <button type="button" className="case__cover" onClick={() => setLightbox(0)} aria-label={`${t('case.zoom')}: ${p.cover.alt[lang]}`}>
+        <button type="button" className={`case__cover${fit ? ' case__cover--fit' : ''}`} onClick={() => setLightbox(0)} aria-label={`${t('case.zoom')}: ${p.cover.alt[lang]}`}>
+          {fit && <Pic key={`${p.cover.key}-bg`} k={p.cover.key} alt="" thumb className="case__cover-bg" />}
           <Pic key={p.cover.key} k={(!mobile && p.hero) || p.cover.key} alt={p.cover.alt[lang]} sizes={p.hero ? '(max-width: 900px) 180vw, 1600px' : '(max-width: 900px) 100vw, 1080px'} eager />
         </button>
 

@@ -21,6 +21,8 @@ export type Project = {
   tagline: L
   sector: L
   published: string // ISO
+  /** ano do projeto, quando não é o da publicação */
+  year?: number
   /** cor principal da marca, como aparece nas peças */
   accent: string
   /** versão da cor que funciona como luz sobre o grafite do desktop */
@@ -86,8 +88,8 @@ export const projects: Project[] = [
             en: 'When a fixed-income investment matures, the money stops earning. This flow lets customers know right away and shortens the path to the next investment.',
           },
           {
-            pt: 'É um projeto real, que chega a clientes de verdade. Por confidencialidade, ocultei o nome da empresa e troquei os dados por fictícios.',
-            en: 'It is a real project that reaches real customers. For confidentiality, I hid the company’s name and replaced the data with fictional data.',
+            pt: 'O projeto é real e chega a clientes de verdade; os dados são fictícios. Por confidencialidade, ocultei o nome da empresa.',
+            en: 'The project is real and reaches real customers; the data is fictional. For confidentiality, I hid the company’s name.',
           },
         ],
       },
@@ -116,8 +118,8 @@ export const projects: Project[] = [
             en: 'Each message does one thing: notify, show options or explain. Replies are buttons, so customers move forward without typing.',
           },
           {
-            pt: 'Os cartões trazem os mesmos dados no mesmo lugar. Quem já decidiu investe direto; quem tem dúvida abre os detalhes; e recusar também exige só um toque.',
-            en: 'Cards show the same data in the same place. Those who have decided invest right away, those who are unsure open the details, and declining also takes just one tap.',
+            pt: 'Os cartões trazem os mesmos dados no mesmo lugar. Quem já decidiu vai direto para a plataforma; quem tem dúvida abre os detalhes na conversa; e recusar exige só um toque.',
+            en: 'Cards show the same data in the same place. Those who have decided go straight to the platform, those who are unsure open the details in the chat, and declining takes just one tap.',
           },
         ],
       },
@@ -166,9 +168,9 @@ export const projects: Project[] = [
   // valores, prazos e parcelas inventados.
   {
     slug: 'fluxo-de-criacao-de-consorcio',
-    name: { pt: 'Fluxo de criação de consórcio', en: 'Purchase plan flow' },
-    short: { pt: 'Consórcio', en: 'Purchase plan' },
-    tagline: { pt: 'Da simulação ao especialista, no WhatsApp', en: 'From simulation to specialist, on WhatsApp' },
+    name: { pt: 'Fluxo de criação de consórcio', en: 'Consórcio flow' },
+    short: { pt: 'Consórcio', en: 'Consórcio' },
+    tagline: { pt: 'Compra em grupo, da simulação ao especialista, no WhatsApp', en: 'Brazil’s group purchase plan, from simulation to specialist, on WhatsApp' },
     sector: { pt: 'Investimentos', en: 'Investments' },
     published: '2026-12-28',
     accent: '#94600F',
@@ -199,8 +201,8 @@ export const projects: Project[] = [
             en: 'A consórcio is a Brazilian group purchase plan: each person pays installments and receives credit to buy a home or a vehicle. This flow simulates offers inside WhatsApp and takes those interested to a specialist.',
           },
           {
-            pt: 'O protótipo é apenas uma simulação: nada nele é real. Mas ele vem de um projeto verdadeiro. Por confidencialidade, ocultei os nomes e troquei valores, prazos e parcelas por fictícios.',
-            en: 'The prototype is only a simulation: nothing in it is real. But it comes from a real project. For confidentiality, I hid the names and replaced amounts, terms and installments with fictional ones.',
+            pt: 'O projeto é real; os valores, prazos e parcelas são fictícios. Por confidencialidade, ocultei os nomes.',
+            en: 'The project is real; the amounts, terms and installments are fictional. For confidentiality, I hid the names.',
           },
         ],
       },
@@ -281,6 +283,7 @@ export const projects: Project[] = [
     tagline: { pt: 'TCC de design gráfico', en: 'Graphic design thesis' },
     sector: { pt: 'Suplementos para criativos', en: 'Supplements for creatives' },
     published: '2026-02-12',
+    year: 2025,
     accent: '#3B1E8C',
     glow: '#8C6CFF',
     onAccent: '#FFFFFF',
@@ -436,6 +439,7 @@ export const projects: Project[] = [
     tagline: { pt: 'Rebranding', en: 'Rebrand' },
     sector: { pt: 'Distribuidora', en: 'Distribution' },
     published: '2026-01-28',
+    year: 2023,
     accent: '#0046BF',
     glow: '#3F7BFF',
     onAccent: '#FFFFFF',
@@ -758,6 +762,9 @@ export const projects: Project[] = [
     ],
   },
 ]
+
+/** Ano mostrado no site. */
+export const yearOf = (p: Project) => String(p.year ?? p.published.slice(0, 4))
 
 export const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p])) as Record<
   Project['slug'],

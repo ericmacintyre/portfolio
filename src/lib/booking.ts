@@ -52,20 +52,30 @@ export function firstFree(taken: Set<number>, now: number): DayKey | null {
 }
 
 export function hour(ms: number, locale: string, timeZone = SP) {
-  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: false, hourCycle: 'h23', timeZone }).format(ms)
+  return new Intl.DateTimeFormat(locale, { hour: locale === 'en-US' ? 'numeric' : '2-digit', minute: '2-digit', hour12: locale === 'en-US', timeZone }).format(ms)
 }
 
 export function longDate(ms: number, locale: string, timeZone = SP) {
   return new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone }).format(ms)
 }
 
-/** O mesmo horário no fuso de quem visita, só quando é diferente do de São Paulo. */
-export function visitorTime(ms: number, locale: string): string | null {
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  const mine = `${longDate(ms, locale, zone)}, ${hour(ms, locale, zone)}`
-  if (mine === `${longDate(ms, locale)}, ${hour(ms, locale)}`) return null
-  return mine
+const zoneDay = (ms: number, timeZone: string) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms)
+
+/** Fuso de quem visita, ou o de São Paulo quando os relógios marcam a mesma hora. */
+export function visitorZone(ms: number) {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || SP
+  const same = hour(ms, 'pt-BR', zone) === hour(ms, 'pt-BR') && zoneDay(ms, zone) === zoneDay(ms, SP)
+  return { zone: same ? SP : zone, same }
 }
+
+/** -1, 0 ou 1: em que dia o horário cai no fuso `zone`, em relação ao de São Paulo. */
+export function dayShift(ms: number, zone: string) {
+  const [a, b] = [zoneDay(ms, zone), zoneDay(ms, SP)]
+  return a === b ? 0 : a > b ? 1 : -1
+}
+
+/** "America/New_York" vira "New York". */
+export const zoneName = (zone: string) => zone.split('/').pop()!.replace(/_/g, ' ')
 
 export async function fetchTaken(signal?: AbortSignal): Promise<Set<number>> {
   const res = await fetch(endpoint, { signal })

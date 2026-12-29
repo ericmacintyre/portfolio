@@ -17,7 +17,9 @@ import {
   lastDay,
   longDate,
   slotsOf,
-  visitorTime,
+  dayShift,
+  visitorZone,
+  zoneName,
   type DayKey,
 } from '../lib/booking'
 import './Schedule.css'
@@ -126,6 +128,12 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
   const phone = form.phone.trim() ? `+${countries.find(([code]) => code === country)![1]} ${form.phone.trim()}` : ''
   const when = (ms: number) => cap(t('book.when', { date: longDate(ms, locale), time: hour(ms, locale) }))
 
+  // o visitante vê tudo no próprio fuso; o que vai para o Eric (e-mail, WhatsApp) sai no de São Paulo
+  const whenHere = (ms: number) => {
+    const { zone } = visitorZone(ms)
+    return cap(t('book.when', { date: longDate(ms, locale, zone), time: hour(ms, locale, zone) }))
+  }
+
   function validate() {
     const e: Partial<Record<Field, StringKey>> = {}
     if (slot === null) e.slot = 'book.errSlot'
@@ -192,7 +200,7 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
   }
 
   if (typeof status === 'object') {
-    const yours = visitorTime(status.slot, locale)
+    const { same } = visitorZone(status.slot)
     return (
       <section className="sched sched--done">
         <span className="sched__ok" aria-hidden="true">
@@ -201,8 +209,8 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
         <h2 ref={done} tabIndex={-1}>
           <Dotted>{t('book.done')}</Dotted>
         </h2>
-        <p className="sched__when">{when(status.slot)}</p>
-        <p>{yours ? t('book.yours', { when: yours }) : t('book.zone')}</p>
+        <p className="sched__when">{whenHere(status.slot)}</p>
+        <p>{same ? t('book.zone') : t('book.inSp', { when: when(status.slot) })}</p>
         <p>{t('book.doneLead', { email: status.email })}</p>
         <p>{t('book.doneWhats')}</p>
         <div className="mail__actions">
@@ -236,7 +244,7 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
     )
   }
 
-  const yours = slot !== null ? visitorTime(slot, locale) : null
+  const here = visitorZone(slot ?? slotsOf(day ?? dayKey(now))[0])
 
   function field(k: 'name' | 'email' | 'company' | 'site', props: { type?: string; autoComplete: string; placeholder?: string; inputMode?: 'url' | 'email' }) {
     const required = k === 'name' || k === 'email'
@@ -321,7 +329,8 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
                   setNotice(null)
                 }}
               >
-                {hour(s, locale)}
+                {hour(s, locale, here.zone)}
+                {dayShift(s, here.zone) !== 0 && <small>{t(dayShift(s, here.zone) > 0 ? 'book.nextDay' : 'book.prevDay')}</small>}
               </button>
             )
           })}
@@ -329,10 +338,10 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
 
         <div className="sched__summary" aria-live="polite">
           <strong className={errors.slot ? 'is-error' : undefined}>
-            {taken === null ? t('book.loading') : slot !== null ? when(slot) : t(errors.slot ?? 'book.choose')}
+            {taken === null ? t('book.loading') : slot !== null ? whenHere(slot) : t(errors.slot ?? 'book.choose')}
           </strong>
-          <span>{t('book.zone')}</span>
-          {yours && <span>{t('book.yours', { when: yours })}</span>}
+          <span>{here.same ? t('book.zone') : t('book.zoneYours', { zone: zoneName(here.zone) })}</span>
+          {!here.same && slot !== null && <span>{t('book.inSp', { when: when(slot) })}</span>}
         </div>
       </div>
 
