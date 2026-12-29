@@ -178,31 +178,30 @@ export function ChatDemo() {
   )
 }
 
+/** Arte da mensagem, na identidade visual do portfólio: uma linha parada que volta a subir. */
 function Banner() {
   const lang = useLang()
-  const pt = lang === 'pt'
+  const line = 'M0 172H158C250 172 262 92 336 62'
   return (
     <div className="chat__banner">
-      <svg viewBox="0 0 300 300" aria-hidden="true">
+      <svg viewBox="0 0 320 198" fill="none" strokeLinecap="round" aria-hidden="true">
         <defs>
-          <linearGradient id="demo-arrow" x1="0" x2="1">
-            <stop offset="0" stopColor="#a31a1a" stopOpacity="0" />
-            <stop offset=".28" stopColor="#a31a1a" />
+          <linearGradient id="demo-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+            <stop offset="0" stopColor="#7a3cff" stopOpacity="0" />
+            <stop offset=".45" stopColor="#7a3cff" />
+            <stop offset="1" stopColor="#d9c6ff" />
+          </linearGradient>
+          <linearGradient id="demo-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#7a3cff" stopOpacity=".6" />
+            <stop offset="1" stopColor="#4f09bc" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path d="M22 130L88 190 155 121 254 220M256 138v82h-78" fill="none" stroke="url(#demo-arrow)" strokeWidth="19" />
+        <path d={`${line}V198H0z`} fill="url(#demo-fill)" />
+        <path d={line} stroke="url(#demo-line)" strokeWidth="9" />
+        <circle cx="158" cy="172" r="9" fill="#f5f8e1" />
       </svg>
-      <p className="chat__banner-big">{pt ? '+4 BILHÕES DE REAIS' : 'OVER R$4 BILLION'}</p>
-      <p className="chat__banner-mid">{pt ? 'É o valor que fica parado na conta dos brasileiros.*' : 'That’s how much sits idle in Brazilians’ accounts.*'}</p>
-      <p className="chat__banner-low">
-        {pt ? 'Não perca a chance de fazer seu dinheiro render! ' : 'Don’t miss the chance to make your money grow! '}
-        <strong>{pt ? 'Reinvista já.' : 'Reinvest now.'}</strong>
-      </p>
-      <small>
-        {pt
-          ? '*Segundo o Banco Central (out/2026), R$ 4,62 bilhões de pessoas físicas permanecem esquecidos no sistema financeiro.'
-          : '*According to Brazil’s Central Bank (Oct 2026), R$4.62 billion belonging to individuals remains forgotten in the financial system.'}
-      </small>
+      <p className="chat__banner-big">{ui.artTitle[lang]}</p>
+      <p className="chat__banner-low">{ui.artText[lang]}</p>
     </div>
   )
 }
@@ -214,23 +213,7 @@ function Notice() {
       <p>
         <strong>{ui.matured[lang]}</strong>
       </p>
-      {lang === 'pt' ? (
-        <>
-          <p>
-            Com isso, <strong>seu dinheiro para de render.</strong> Não perca a oportunidade de <strong>rentabilizar seu patrimônio</strong> com nossas{' '}
-            <strong>melhores rentabilidades do momento!</strong>
-          </p>
-          <p>👉 Quer conhecê-las?</p>
-        </>
-      ) : (
-        <>
-          <p>
-            That means <strong>your money stops earning.</strong> Don’t miss the opportunity to <strong>grow your wealth</strong> with our{' '}
-            <strong>best rates right now!</strong>
-          </p>
-          <p>👉 Want to see them?</p>
-        </>
-      )}
+      <p>{ui.maturedText[lang]}</p>
     </div>
   )
 }

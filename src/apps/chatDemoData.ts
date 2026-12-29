@@ -1,7 +1,7 @@
 import type { L } from '../i18n'
 
-// Simulação do fluxo de reinvestimento. As mensagens seguem o fluxo original; o nome da
-// empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
+// Simulação do fluxo de reinvestimento. A notificação e o visual foram refeitos para o
+// portfólio; o nome da empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
 // Não trocar por dados reais. Os emissores se chamam “Fictício” de propósito: nomes inventados
 // podem coincidir com bancos e empresas que existem.
 
@@ -12,11 +12,14 @@ export const ui = {
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
   offersLabel: { pt: 'Opções de investimento', en: 'Investment options' },
   notice: {
-    pt: 'O projeto é real; os dados são fictícios. O nome da empresa foi ocultado, e produtos, taxas, datas e valores foram inventados. Não é oferta de investimento.',
-    en: 'The project is real; the data is fictional. The company’s name is hidden, and products, rates, dates and amounts are made up. Not an investment offer.',
+    pt: 'O projeto é real; textos e visual foram adaptados para o portfólio. O nome da empresa foi ocultado, e produtos, taxas, datas e valores foram inventados. Não é oferta de investimento.',
+    en: 'The project is real; copy and visuals were adapted for this portfolio. The company’s name is hidden, and products, rates, dates and amounts are made up. Not an investment offer.',
   },
-  matured: { pt: 'SUA RENDA FIXA VENCEU!', en: 'YOUR FIXED INCOME HAS MATURED!' },
-  yes: { pt: 'Sim, por favor', en: 'Yes, please' },
+  artTitle: { pt: 'Dinheiro parado não cresce.', en: 'Idle money doesn’t grow.' },
+  artText: { pt: 'Em poucos toques, isso muda.', en: 'A few taps can change that.' },
+  matured: { pt: 'Seu investimento venceu.', en: 'Your investment has matured.' },
+  maturedText: { pt: 'Separamos opções para o seu dinheiro voltar a render. Quer dar uma olhada?', en: 'We picked some options to get your money growing again. Want to take a look?' },
+  yes: { pt: 'Quero ver', en: 'Show me' },
   no: { pt: 'Agora não', en: 'Not now' },
   offersMsg: { pt: 'Confira estes produtos de Renda Fixa que separamos para você:', en: 'Check out these Fixed Income products we picked for you:' },
   details: { pt: 'Detalhes do produto', en: 'Product details' },

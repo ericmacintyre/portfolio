@@ -87,8 +87,8 @@ export const projects: Project[] = [
     cover: {
       key: 'reinvestimento-capa',
       alt: {
-        pt: 'Capa: uma mão segura um iPhone com a mensagem “Sua renda fixa venceu!” no WhatsApp, sobre um degradê verde e azul.',
-        en: 'Cover: a hand holds an iPhone showing the WhatsApp message “Your fixed income has matured!”, over a green and blue gradient.',
+        pt: 'Capa: uma mão segura um iPhone com a mensagem “Seu investimento venceu.” no WhatsApp, sobre um degradê verde e azul.',
+        en: 'Cover: a hand holds an iPhone showing the WhatsApp message “Your investment has matured.”, over a green and blue gradient.',
       },
     },
     hero: 'reinvestimento-larga',
