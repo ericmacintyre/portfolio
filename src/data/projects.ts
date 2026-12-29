@@ -143,11 +143,11 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'O que é meu e o que é do time.', en: 'What’s mine and what’s the team’s.' },
+        heading: { pt: 'O que eu fiz e o que foi em equipe.', en: 'What I did and what was teamwork.' },
         body: [
           {
-            pt: 'No WhatsApp, a jornada, as telas, as mensagens e a passagem para o desenvolvimento são minhas.',
-            en: 'On WhatsApp, the journey, the screens, the messages and the developer handoff are mine.',
+            pt: 'No WhatsApp, estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o desenvolvimento.',
+            en: 'On WhatsApp, I structured the journey, designed the screens, wrote the messages and handed the flow over to development.',
           },
           {
             pt: 'A parte do aplicativo foi feita em equipe, e eu participei dela. Recriei essa etapa aqui para a jornada não terminar no meio.',
@@ -244,8 +244,8 @@ export const projects: Project[] = [
         heading: { pt: 'Eu era novo no time.', en: 'I was new to the team.' },
         body: [
           {
-            pt: 'Fiz este fluxo quando ainda era recente na equipe, e é o projeto que melhor mostra a minha evolução. Estruturei a jornada, desenhei as telas, escrevi as mensagens, testei as conversas e passei tudo para o desenvolvimento.',
-            en: 'I made this flow when I was still new to the team, and it is the project that best shows how I’ve grown. I structured the journey, designed the screens, wrote the messages, tested the conversations and handed it all over to development.',
+            pt: 'Entrei neste projeto ainda recente na equipe. Era tudo muito inovador para mim, e é o trabalho que melhor mostra a minha evolução. Estruturei a jornada, desenhei as telas, escrevi as mensagens, testei as conversas e passei tudo para o desenvolvimento.',
+            en: 'I was still new to the team when I took on this project. It was all very new ground for me, and it is the work that best shows how I’ve grown. I structured the journey, designed the screens, wrote the messages, tested the conversations and handed it all over to development.',
           },
           {
             pt: 'As telas do aplicativo, no fim da etapa 3, foram feitas em equipe. Somando este e os outros projetos, são mais de 3 milhões de clientes.',

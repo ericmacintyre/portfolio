@@ -141,12 +141,12 @@ export const strings = {
   'about.does': { pt: 'Especialidades', en: 'Skills' },
   'about.since': { pt: 'No Behance desde', en: 'On Behance since' },
   'about.lead': {
-    pt: 'Vim do design gráfico e aprendi UX trabalhando. Hoje cuido sozinho do design dos fluxos de WhatsApp da XP Investimentos.',
-    en: 'I came from graphic design and learned UX on the job. Today I’m the sole designer of XP Investimentos’ WhatsApp flows.',
+    pt: 'Vim do design gráfico e aprendi UX trabalhando. Hoje sou um dos responsáveis pela frente de WhatsApp da XP Investimentos.',
+    en: 'I came from graphic design and learned UX on the job. Today I’m one of the people responsible for WhatsApp at XP Investimentos.',
   },
   'about.p1': {
-    pt: 'Entrei na XP em 2025 para fazer e-mail marketing e o site da Expert, o evento anual da empresa. Três meses depois, passei para o WhatsApp: estruturo as jornadas, desenho as telas, escrevo as mensagens e fecho tudo com stakeholders e desenvolvedores.',
-    en: 'I joined XP in 2025 to work on email marketing and the website for Expert, the company’s annual event. Three months later I moved to WhatsApp: I structure the journeys, design the screens, write the messages and work it all out with stakeholders and developers.',
+    pt: 'Entrei na XP em 2025 para fazer e-mail marketing e o site da Expert, o evento anual da empresa. Três meses depois, passei para o time de WhatsApp. Lá, estruturo jornadas, desenho telas, escrevo mensagens e alinho tudo com stakeholders e desenvolvedores.',
+    en: 'I joined XP in 2025 to work on email marketing and the website for Expert, the company’s annual event. Three months later I moved to the WhatsApp team, where I structure journeys, design screens, write messages and work it all out with stakeholders and developers.',
   },
   'about.p2': {
     pt: 'O design gráfico continua por aqui, em identidades visuais e embalagens como as da Kozok, da Tecinsoles e da Healthy Creatives.',
