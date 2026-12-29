@@ -57,7 +57,7 @@ export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart
           ))}
         </ol>
         {glossary && (
-          <details className="demo__terms" >
+          <details className="demo__terms" open={!mobile}>
             <summary>{ui.glossary[lang]}</summary>
             <dl>
               {glossary.map(([term, text]) => (
