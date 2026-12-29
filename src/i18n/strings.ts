@@ -7,7 +7,7 @@ export const strings = {
   'app.contact': { pt: 'Contato', en: 'Contact' },
   'app.messages': { pt: 'Mensagens', en: 'Messages' },
   'app.notes': { pt: 'Notas', en: 'Notes' },
-  'app.trash': { pt: 'Lixeira', en: 'Trash' },
+  'app.trash': { pt: 'Marcas antigas', en: 'Old brands' },
   'app.phone': { pt: 'Telefone', en: 'Phone' },
   'app.whatsapp': { pt: 'WhatsApp', en: 'WhatsApp' },
   'app.behance': { pt: 'Behance', en: 'Behance' },
@@ -273,7 +273,7 @@ export const strings = {
   // mobile
   'mobile.home': { pt: 'Início', en: 'Home' },
   'mobile.back': { pt: 'Voltar', en: 'Back' },
-  'mobile.trash': { pt: 'Lixeira de projetos', en: 'Project trash' },
+  'mobile.trash': { pt: 'Marcas antigas', en: 'Old brands' },
 
   // boot
   'boot.label': { pt: 'Iniciando o Mac do Eric', en: 'Starting Eric’s Mac' },

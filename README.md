@@ -34,7 +34,7 @@ a nostalgia do XP pelo macOS atual.
 | **Contato** (Mail) | aba para agendar uma conversa pelo Google Agenda (`agenda/README.md`) e aba de e-mail, com rascunho já endereçado; WhatsApp, ligar, LinkedIn, Behance, Instagram, vCard |
 | **Mensagens** | fora do Dock e da busca; o endereço `#/mensagens` ainda abre. O melhor comentário aparece no case da Tecinsoles |
 | **Notas** | "Como eu trabalho." (produto e UX, depois marca) e "Sobre este Mac." |
-| **Lixeira** | as identidades aposentadas (os "antes" dos redesigns). Não dá para esvaziar. |
+| **Marcas antigas** (a Lixeira) | as identidades aposentadas (os "antes" dos redesigns). Não dá para esvaziar. |
 
 Também: Spotlight (`Ctrl K` / `⌘K`), menus navegáveis por teclado, menu de contexto
 na mesa, tema claro/escuro/automático, EN (padrão)/PT, janelas arrastáveis e redimensionáveis,
