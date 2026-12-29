@@ -92,8 +92,8 @@ function Widgets() {
           <button type="button" className="btn" onClick={() => openContact('schedule')}>
             {t('widget.talk')}
           </button>
-          <a className="btn btn--whats" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer">
-            {t('widget.whatsapp')}
+          <a className="btn btn--whats" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer" aria-label={t('widget.whatsapp')}>
+            {t('app.whatsapp')}
           </a>
         </div>
       </section>

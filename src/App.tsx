@@ -46,16 +46,16 @@ export default function App() {
 
   const finishBoot = useCallback(() => setBooting(false), [setBooting])
 
-  // tira a tela de boot do index.html quando o shell já está na tela; no Mac, Projetos
-  // e Sobre abrem enquanto ela some (a não ser que o endereço peça outra janela)
+  // tira a tela de boot do index.html quando o shell já está na tela; no Mac, o Sobre
+  // abre enquanto ela some (a não ser que o endereço peça outra janela)
   const onShellReady = useCallback(() => {
     if (ready) return
     setReady(true)
     hideBootScreen().then(() => {
       prefetchApps()
-      // #/projetos também é a tela inicial: é o endereço que fica depois da primeira visita
+      // #/sobre também é a tela inicial: é o endereço que fica depois da primeira visita
       const asked = parseHash(location.hash)
-      const start = (!asked || asked.app === 'projects') && Object.keys(useWindows.getState().wins).every((id) => id === 'projects')
+      const start = (!asked || asked.app === 'about') && Object.keys(useWindows.getState().wins).every((id) => id === 'about')
       if (!mobile && start) openStart()
     })
   }, [ready, mobile])

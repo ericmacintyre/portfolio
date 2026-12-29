@@ -1,4 +1,8 @@
 /* "Sobre" como uma folha de papel: uma margem só, tudo alinhado à esquerda */
+.about:not(.about--mobile) {
+  container-type: inline-size;
+}
+
 .about {
   height: 100%;
   overflow: auto;
@@ -211,4 +215,19 @@
 
 .about--mobile .about__stat {
   flex-direction: column;
+}
+
+/* janela pequena, como a que abre com o site: logo menor, para não repetir o destaque do widget */
+@container (max-width: 25rem) {
+  .about:not(.about--mobile) .about__name {
+    max-width: 10rem;
+  }
+
+  .about:not(.about--mobile) .about__head {
+    gap: 1.25rem;
+  }
+
+  .about:not(.about--mobile) .about__page {
+    gap: 1.5rem;
+  }
 }

@@ -1,4 +1,4 @@
-import { sideBySide, useWindows, type AppId } from './windows'
+import { startAbout, useWindows, type AppId } from './windows'
 import type { Area, Project } from '../data/projects'
 import { profile } from '../data/profile'
 import { useUI, type ContactTab } from './ui'
@@ -9,15 +9,12 @@ export function openApp(app: AppId, slug?: Project['slug']) {
   return useWindows.getState().open(app, slug)
 }
 
-/** As janelas com que o site abre no computador: Projetos na frente e, se couber ao lado, Sobre. */
+/** No computador, o site abre só com o Sobre; os projetos ficam nas pastas e no widget. */
 export function openStart() {
-  const places = sideBySide()
-  if (places) openApp('about')
-  openApp('projects')
-  if (!places) return
-  const { setRect } = useWindows.getState()
-  setRect('about', places.about)
-  setRect('projects', places.projects)
+  const place = startAbout()
+  useWindows.getState().open('about', undefined, place)
+  // se o endereço já tinha aberto o Sobre no tamanho comum, ele vai para o lugar
+  useWindows.getState().setRect('about', place)
 }
 
 /** Abre Projetos já filtrado por um campo (as pastas da tela inicial). */

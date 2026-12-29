@@ -71,23 +71,15 @@ export function workArea() {
   return { x: 0, y: top, w: vw, h: vh - top - dockReserve() + rem(0.5) }
 }
 
-/**
- * Projetos e Sobre lado a lado, entre os widgets e as pastas da mesa: é assim que o site abre.
- * Projetos precisa de duas colunas de cartões; se a tela não comporta as duas janelas, devolve nada.
- */
-export function sideBySide(): { projects: Rect; about: Rect } | undefined {
+/** O Sobre com que o site abre: pequeno, encostado nas pastas, para não disputar com os projetos. */
+export function startAbout(): Rect {
   const area = workArea()
-  const gap = rem(1)
-  const left = rem(23.75)
-  const room = area.w - rem(9.75) - left - gap
-  const about = Math.min(rem(32), Math.max(rem(25), room * 0.38))
-  const projects = Math.min(rem(48.75), room - about)
-  if (projects < rem(36.5)) return undefined
-  const h = defaultSize.projects(area).h
-  const y = Math.round(area.y + Math.max(rem(0.75), (area.h - h) / 2 - rem(1.25)))
-  const x = Math.round(left + (room - projects - about) / 2)
-  return { projects: { x, y, w: projects, h }, about: { x: x + projects + gap, y, w: about, h } }
+  const w = rem(25)
+  return { x: area.w - rem(11.25) - w, y: area.y + rem(1.5), w, h: Math.min(rem(31), area.h - rem(3)) }
 }
+
+/** onde termina a coluna de widgets (as larguras são as do Desktop.css) */
+const widgetsEnd = () => (window.innerWidth <= 1180 ? rem(31) : rem(34.5))
 
 export function windowId(app: AppId, slug?: string) {
   return app === 'case' ? `case:${slug}` : app
@@ -147,7 +139,7 @@ export const useWindows = create<State>()((set, get) => ({
     const step = (visible % 6) * rem(1.75)
     // a área livre fica entre os widgets (esquerda) e os ícones da mesa (direita);
     // se a janela cabe ali, abre centrada nela, senão centrada na tela
-    const freeLeft = area.w >= rem(68.75) ? rem(22.5) : 0
+    const freeLeft = area.w >= rem(68.75) ? widgetsEnd() : 0
     const freeRight = area.w - rem(9.75)
     const free = freeRight - freeLeft
     // janelas de apoio encolhem para caber na área livre; o case prefere a tela toda
