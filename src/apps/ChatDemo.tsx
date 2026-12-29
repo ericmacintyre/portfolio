@@ -5,7 +5,7 @@ import { Carousel } from './Carousel'
 import { IPhone } from './IPhone'
 import { Platform } from './Platform'
 import { glossary, offers, ui, type Offer } from './chatDemoData'
-import { broker, ChatBar, DemoStage, Reply, Time, Typing, useFollow } from './chat'
+import { broker, ChatBar, DemoStage, NoticeArt, Reply, Time, Typing, useFollow } from './chat'
 
 const notes: L[] = [
   { pt: 'O aviso explica o que aconteceu antes de oferecer qualquer coisa.', en: 'The notice explains what happened before offering anything.' },
@@ -109,7 +109,7 @@ export function ChatDemo() {
                 case 'notice':
                   return (
                     <div key={i} className="chat__msg chat__msg--actions">
-                      <Banner />
+                      <NoticeArt title={ui.artTitle} text={ui.artText} art="curve" />
                       <Notice />
                       <Time />
                       {button('yes', 'yes', ui.yes, ui.matured)}
@@ -175,34 +175,6 @@ export function ChatDemo() {
           </div>
         </IPhone>
     </DemoStage>
-  )
-}
-
-/** Arte da mensagem, na identidade visual do portfólio: uma linha parada que volta a subir. */
-function Banner() {
-  const lang = useLang()
-  const line = 'M0 172H158C250 172 262 92 336 62'
-  return (
-    <div className="chat__banner">
-      <svg viewBox="0 0 320 198" fill="none" strokeLinecap="round" aria-hidden="true">
-        <defs>
-          <linearGradient id="demo-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
-            <stop offset="0" stopColor="#7a3cff" stopOpacity="0" />
-            <stop offset=".45" stopColor="#7a3cff" />
-            <stop offset="1" stopColor="#d9c6ff" />
-          </linearGradient>
-          <linearGradient id="demo-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#7a3cff" stopOpacity=".6" />
-            <stop offset="1" stopColor="#4f09bc" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d={`${line}V198H0z`} fill="url(#demo-fill)" />
-        <path d={line} stroke="url(#demo-line)" strokeWidth="9" />
-        <circle cx="158" cy="172" r="9" fill="#f5f8e1" />
-      </svg>
-      <p className="chat__banner-big">{ui.artTitle[lang]}</p>
-      <p className="chat__banner-low">{ui.artText[lang]}</p>
-    </div>
   )
 }
 

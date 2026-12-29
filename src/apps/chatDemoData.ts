@@ -1,7 +1,7 @@
 import type { L } from '../i18n'
 
-// Simulação do fluxo de reinvestimento. A notificação e o visual foram refeitos para o
-// portfólio; o nome da empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
+// Simulação do fluxo de reinvestimento. A notificação e o visual foram refeitos para o portfólio;
+// o nome da empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
 // Não trocar por dados reais. Os emissores se chamam “Fictício” de propósito: nomes inventados
 // podem coincidir com bancos e empresas que existem.
 
@@ -15,7 +15,7 @@ export const ui = {
     pt: 'O projeto é real; textos e visual foram adaptados para o portfólio. O nome da empresa foi ocultado, e produtos, taxas, datas e valores foram inventados. Não é oferta de investimento.',
     en: 'The project is real; copy and visuals were adapted for this portfolio. The company’s name is hidden, and products, rates, dates and amounts are made up. Not an investment offer.',
   },
-  artTitle: { pt: 'Dinheiro parado não cresce.', en: 'Idle money doesn’t grow.' },
+  artTitle: { pt: 'Dinheiro parado\nnão cresce.', en: 'Idle money\ndoesn’t grow.' },
   artText: { pt: 'Em poucos toques, isso muda.', en: 'A few taps can change that.' },
   matured: { pt: 'Seu investimento venceu.', en: 'Your investment has matured.' },
   maturedText: { pt: 'Separamos opções para o seu dinheiro voltar a render. Quer dar uma olhada?', en: 'We picked some options to get your money growing again. Want to take a look?' },

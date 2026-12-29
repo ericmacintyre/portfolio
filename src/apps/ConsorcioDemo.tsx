@@ -19,8 +19,8 @@ const ui = {
     en: 'This prototype is interactive: choose what to buy, type any amount and tap the offers, as a customer would.',
   },
   notice: {
-    pt: 'O projeto é real; os dados são fictícios. Os nomes foram ocultados, e valores, prazos e parcelas foram inventados. Não é oferta de consórcio.',
-    en: 'The project is real; the data is fictional. Names are hidden, and amounts, terms and installments are made up. Not a purchase plan offer.',
+    pt: 'O projeto é real; o visual foi adaptado para o portfólio. Os nomes foram ocultados, e valores, prazos e parcelas foram inventados. Não é oferta de consórcio.',
+    en: 'The project is real; visuals were adapted for this portfolio. Names are hidden, and amounts, terms and installments are made up. Not a purchase plan offer.',
   },
   today: { pt: 'Hoje', en: 'Today' },
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
@@ -496,8 +496,8 @@ function Building() {
     <svg viewBox="0 0 130 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <defs>
         <linearGradient id="cons-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#8fb4cf" />
-          <stop offset="1" stopColor="#f3d9b1" />
+          <stop offset="0" stopColor="#7a3cff" />
+          <stop offset="1" stopColor="#e5d8ff" />
         </linearGradient>
         <linearGradient id="cons-front" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#f4f1ea" />
@@ -532,9 +532,9 @@ function Car() {
     <svg viewBox="0 0 130 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="cons-dusk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#25324a" />
-          <stop offset=".45" stopColor="#c9785a" />
-          <stop offset=".62" stopColor="#f5c27a" />
+          <stop offset="0" stopColor="#2a0a63" />
+          <stop offset=".45" stopColor="#7a3cff" />
+          <stop offset=".62" stopColor="#e5d8ff" />
         </linearGradient>
         <linearGradient id="cons-body" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#f6f7f8" />
@@ -545,7 +545,7 @@ function Car() {
       <circle cx="96" cy="70" r="13" fill="#ffe3ae" />
       <path fill="#4b3a4d" d="M0 86l24-20 22 16 26-28 30 28 28-16v44H0z" />
       <path fill="#2b2c31" d="M0 104h130v86H0z" />
-      <path stroke="#e5b93a" strokeWidth="2.5" strokeDasharray="14 10" d="M0 146h130" />
+      <path stroke="#f5f8e1" strokeWidth="2.5" strokeDasharray="14 10" d="M0 146h130" />
       <path fill="url(#cons-body)" d="M8 118c1-9 7-11 19-13l15-14c4-3 8-4 14-4h22c7 0 11 2 15 6l12 12c11 1 17 4 18 13l1 7c0 3-2 4-5 4H12c-3 0-5-2-5-5z" />
       <path fill="#29353d" d="M35 105l12-11c2-2 5-3 9-3h7v14zM67 91h11c5 0 8 1 11 4l9 10H67z" />
       <path fill="#ffe9b8" d="M113 109l8 2 1 4h-9z" />

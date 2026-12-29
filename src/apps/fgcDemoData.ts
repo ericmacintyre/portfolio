@@ -1,7 +1,7 @@
 import type { L } from '../i18n'
 import { offers as reinvest, ui as shared, type Offer } from './chatDemoData'
 
-// Simulação do fluxo do FGC, em três etapas. A ordem e o tom das mensagens seguem o fluxo original;
+// Simulação do fluxo do FGC, em três etapas. A ordem das mensagens segue o fluxo original; notificações e visual foram refeitos para o portfólio;
 // a empresa e o banco que quebrou não são citados, e produtos, taxas, prazos e valores são inventados.
 // Os bancos se chamam "Fictício A, B e C" de propósito: não trocar por nome que possa existir.
 
@@ -13,8 +13,8 @@ export const ui = {
     en: 'This prototype is interactive: pick a stage, tap the buttons and type your questions, as a customer would. In real life, the three messages arrive at different times.',
   },
   notice: {
-    pt: 'O projeto é real; os dados são fictícios. Os nomes foram ocultados, e bancos, produtos, taxas e prazos foram inventados. Não é oferta de investimento.',
-    en: 'The project is real; the data is fictional. Names are hidden, and banks, products, rates and terms are made up. Not an investment offer.',
+    pt: 'O projeto é real; textos e visual foram adaptados para o portfólio. Os nomes foram ocultados, e bancos, produtos, taxas e prazos foram inventados. Não é oferta de investimento.',
+    en: 'The project is real; copy and visuals were adapted for this portfolio. Names are hidden, and banks, products, rates and terms are made up. Not an investment offer.',
   },
   stages: { pt: 'Etapas do fluxo', en: 'Flow stages' },
   stage: { pt: 'Etapa', en: 'Stage' },
@@ -153,8 +153,8 @@ export const flow: Record<Node, { msgs: Bot[]; phase?: Phase }> = {
         kind: 'notice',
         stage: 0,
         text: {
-          pt: '**Entenda como abrir a sua solicitação no Fundo Garantidor de Créditos (FGC).**\n\nPreparamos um vídeo rápido, com o passo a passo, para ajudar você nesse processo. É simples e leva menos de 5 minutos!\n\n**Vamos começar?**',
-          en: '**Learn how to open your claim with the Credit Guarantee Fund (FGC).**\n\nWe made a quick step-by-step video to help you through the process. It’s simple and takes less than 5 minutes!\n\n**Shall we start?**',
+          pt: '**Veja como pedir a garantia do Fundo Garantidor de Créditos (FGC).**\n\nUm vídeo rápido mostra cada passo. É simples e leva menos de 5 minutos.\n\n**Vamos começar?**',
+          en: '**See how to claim the Credit Guarantee Fund (FGC) guarantee.**\n\nA quick video covers every step. It’s simple and takes less than 5 minutes.\n\n**Shall we start?**',
         },
         acts: [act('Vamos começar', 'Let’s start', 'learn'), act('Agora não', 'Not now', 'later')],
       },
@@ -181,8 +181,8 @@ export const flow: Record<Node, { msgs: Bot[]; phase?: Phase }> = {
         kind: 'notice',
         stage: 1,
         text: {
-          pt: '✅ **Solicitação de garantia no FGC disponível!**\n\nVocê já pode solicitar a garantia do FGC dos seus ativos emitidos pelo Banco Fictício X, diretamente pelo app do FGC.\n\nClique em **“Saber mais”** ou conte com a ajuda da nossa assessoria.',
-          en: '✅ **You can now claim your FGC guarantee!**\n\nYou can now claim the FGC guarantee for your assets issued by Fictional Bank X, directly in the FGC app.\n\nTap **“Learn more”** or count on our advisors for help.',
+          pt: '**Você já pode pedir a sua garantia do FGC.**\n\nO pedido é feito direto no app do FGC, em poucos passos.\n\nToque em **“Saber mais”** ou fale com a nossa assessoria.',
+          en: '**You can now claim your FGC guarantee.**\n\nThe claim is made directly in the FGC app, in a few steps.\n\nTap **“Learn more”** or talk to our advisors.',
         },
         acts: [act('Saber mais', 'Learn more', 'ready'), act('Falar com assessor', 'Talk to an advisor', 'advisor')],
       },
@@ -213,8 +213,8 @@ export const flow: Record<Node, { msgs: Bot[]; phase?: Phase }> = {
         kind: 'notice',
         stage: 2,
         text: {
-          pt: 'Olá! **Seus valores depositados pelo FGC já estão disponíveis em sua conta!**\n\nPara potencializar seus investimentos e continuar investindo, separamos as opções ideais para o seu perfil.\n\nSe preferir, fale com seu assessor para saber mais sobre as oportunidades disponíveis!',
-          en: 'Hello! **The amount deposited by the FGC is now available in your account!**\n\nTo boost your investments and keep investing, we picked the ideal options for your profile.\n\nIf you prefer, talk to your advisor to learn more about the opportunities available!',
+          pt: '**O valor do FGC já está na sua conta.**\n\nSeparamos opções para você continuar investindo.\n\nSe preferir, fale com o seu assessor.',
+          en: '**The FGC amount is already in your account.**\n\nWe picked some options for you to keep investing.\n\nIf you prefer, talk to your advisor.',
         },
         acts: [act('Ver produtos', 'See products', 'shelf'), act('Falar com assessor', 'Talk to an advisor', 'advisor')],
       },

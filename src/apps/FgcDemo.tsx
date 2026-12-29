@@ -7,7 +7,7 @@ import { Details, OfferArt } from './ChatDemo'
 import { IPhone } from './IPhone'
 import { Platform } from './Platform'
 import { ui as shared, type Offer } from './chatDemoData'
-import { broker, ChatBar, DemoStage, Reply, Rich, Time, Typing, useFollow } from './chat'
+import { broker, ChatBar, DemoStage, NoticeArt, Reply, Rich, Time, Typing, useFollow } from './chat'
 import { answer, doubt, flow, glossary, offers, stages, starts, suggestions, ui, wish, type Act, type Bot, type Node, type Phase, type Stage } from './fgcDemoData'
 import './ConsorcioDemo.css'
 import './FgcDemo.css'
@@ -144,7 +144,7 @@ export function FgcDemo() {
                 case 'notice':
                   return (
                     <div key={i} className="chat__msg chat__msg--actions">
-                      <Banner stage={m.stage} />
+                      <NoticeArt {...art[m.stage]} />
                       <p className="chat__pre">
                         <Rich>{m.text[lang]}</Rich>
                       </p>
@@ -284,63 +284,31 @@ function Stages({ at, onPick }: { at: Stage; onPick: (s: Stage) => void }) {
   )
 }
 
-/**
- * As imagens das notificações, recriadas com a estrutura e o texto das originais. A paleta é a do
- * case; o logo da empresa virou o símbolo neutro da corretora, e o banco, a data e a tela do app
- * são fictícios. A da etapa 1 segue o mesmo modelo, porque a original não foi localizada.
- */
-const art: { title: L; lines: Record<'pt' | 'en', string[]> }[] = [
+/** As imagens das notificações, uma para cada etapa. */
+const art: { title: L; text: L; art: 'trail' | 'shield' | 'waves' }[] = [
   {
-    title: { pt: 'Passo a Passo', en: 'Step by Step' },
-    lines: { pt: ['Entenda como abrir', 'a sua solicitação', 'no FGC.'], en: ['Learn how to open', 'your claim with', 'the FGC.'] },
+    title: { pt: 'Sua garantia,\npasso a passo.', en: 'Your guarantee,\nstep by step.' },
+    text: { pt: 'Leva menos de 5 minutos.', en: 'It takes under 5 minutes.' },
+    art: 'trail',
   },
   {
-    title: { pt: 'Solicitação Disponível', en: 'Claims Now Open' },
-    lines: { pt: ['Você já pode solicitar a garantia', 'dos seus investimentos no', 'Banco Fictício X.'], en: ['You can now claim the guarantee', 'for your investments in', 'Fictional Bank X.'] },
+    title: { pt: 'Seu pedido já\nestá aberto.', en: 'Your claim\nis open.' },
+    text: { pt: 'Peça direto no app.', en: 'Claim it in the app.' },
+    art: 'shield',
   },
   {
-    title: { pt: 'Saldo em Conta', en: 'Balance Available' },
-    lines: { pt: ['Seus valores depositados', 'pelo FGC já estão', 'disponíveis para reinvestir.'], en: ['The amount deposited by', 'the FGC is now available', 'to reinvest.'] },
+    title: { pt: 'O valor do FGC\njá está com você.', en: 'Your FGC money\nhas arrived.' },
+    text: { pt: 'Pronto para render de novo.', en: 'Ready to grow again.' },
+    art: 'waves',
   },
 ]
-const tag: L = { pt: 'PROTEÇÃO DO FGC', en: 'FGC PROTECTION' }
 
 function Mark({ x, y, s }: { x: number; y: number; s: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s / 24})`}>
       <rect width="24" height="24" rx="4" fill="#fff" />
-      <path d="M5 16l4.5-4.5 3.5 2.6L19 8M14.5 8H19v4.5" fill="none" stroke="#17100e" strokeWidth="2.2" />
+      <path d="M5 16l4.5-4.5 3.5 2.6L19 8M14.5 8H19v4.5" fill="none" stroke="#4f09bc" strokeWidth="2.2" />
     </g>
-  )
-}
-
-function Banner({ stage }: { stage: Stage }) {
-  const lang = useLang()
-  const { title, lines } = art[stage]
-  return (
-    <svg className="fgc__art" viewBox="0 0 1080 540" role="img" aria-label={`${tag[lang]}. ${title[lang]}. ${lines[lang].join(' ')}`}>
-      <rect width="1080" height="540" fill="#120a08" />
-      <circle cx="888" cy="270" r="310" fill="#1d1310" />
-      <circle cx="888" cy="270" r="236" fill="#241814" stroke="#3a2720" strokeWidth="1.5" />
-      <circle cx="888" cy="270" r="162" fill="#30211c" stroke="#cbb9b2" strokeWidth="1.5" />
-      <g fill="none" stroke="#efe6e2" strokeWidth="8">
-        <circle cx="888" cy="270" r="82" />
-        {stage === 0 ? (
-          <path d="M868 236l52 34-52 34z" strokeLinejoin="round" />
-        ) : (
-          <path d="M888 217v106M912 252c0-13-10-20-24-20s-24 7-24 19c0 26 49 12 49 39 0 13-11 20-25 20s-25-7-25-20" />
-        )}
-      </g>
-      <path d="M0 48h528a39 39 0 0 1 0 78H0z" fill="#ff8a6b" />
-      <text x="80" y="102" fontSize="41" fontWeight="800" fill="#17100e">{tag[lang]}</text>
-      <text x="80" y="232" fontSize="52" fontWeight="800" fontStyle="italic" fill="#ff8a6b">{title[lang]}</text>
-      <text fontSize="36" fill="#fff">
-        {lines[lang].map((l, i) => (
-          <tspan key={l} x="80" y={290 + i * 46}>{l}</tspan>
-        ))}
-      </text>
-      <Mark x={80} y={434} s={60} />
-    </svg>
   )
 }
 
@@ -357,8 +325,14 @@ function ClaimArt() {
   const lang = useLang()
   return (
     <svg className="fgc__art" viewBox="0 0 1080 674" role="img" aria-label={`${claim.title[lang].join(' ')}. ${claim.text[lang].join(' ')}. ${claim.bank[lang]}: ${claim.open[lang]}`}>
-      <rect width="1080" height="674" fill="#120a08" />
-      <text fontSize="56" fontWeight="800" fontStyle="italic" fill="#ff8a6b">
+      <defs>
+        <linearGradient id="fgc-claim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2a0a63" />
+          <stop offset="1" stopColor="#7a3cff" />
+        </linearGradient>
+      </defs>
+      <rect width="1080" height="674" fill="url(#fgc-claim)" />
+      <text fontSize="56" fontWeight="750" letterSpacing="-1.5" fill="#f5f8e1">
         {claim.title[lang].map((l, i) => (
           <tspan key={l} x="80" y={128 + i * 62}>{l}</tspan>
         ))}
@@ -372,13 +346,13 @@ function ClaimArt() {
       <path d="M372 674V226a60 60 0 0 1 60-60h568a60 60 0 0 1 60 60v448z" fill="#fff" />
       <rect x="690" y="194" width="52" height="8" rx="4" fill="#c4c4c4" />
       <rect x="434" y="254" width="564" height="340" rx="14" fill="#fff" stroke="#c9c9c9" strokeWidth="3" />
-      <rect x="459" y="280" width="290" height="56" rx="8" fill="#dff5e1" />
-      <text x="478" y="318" fontSize="29" fontWeight="700" fill="#2f7a3f">{claim.open[lang]}</text>
+      <rect x="459" y="280" width="290" height="56" rx="28" fill="#ede4ff" />
+      <text x="478" y="318" fontSize="29" fontWeight="700" fill="#4f09bc">{claim.open[lang]}</text>
       <text x="459" y="388" fontSize="33" fontWeight="700" fill="#4d4d4d">{claim.bank[lang]}</text>
       <text x="459" y="462" fontSize="30" fill="#666">{claim.date[lang]}</text>
-      <rect x="459" y="498" width="512" height="70" rx="6" fill="#a63f2a" />
+      <rect x="459" y="498" width="512" height="70" rx="35" fill="#7a3cff" />
       <text x="715" y="544" fontSize="31" fontWeight="500" fill="#fff" textAnchor="middle">{claim.cta[lang]}</text>
-      <rect x="664" y="646" width="32" height="13" rx="6.5" fill="#a63f2a" />
+      <rect x="664" y="646" width="32" height="13" rx="6.5" fill="#7a3cff" />
       {[713, 737, 761].map((x) => (
         <circle key={x} cx={x} cy="652.5" r="6.5" fill="#d9d9d9" />
       ))}

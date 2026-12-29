@@ -1,4 +1,4 @@
-import { Fragment, useEffect, type ReactNode, type RefObject } from 'react'
+import { Fragment, useEffect, useId, type ReactNode, type RefObject } from 'react'
 import { useLang, type L } from '../i18n'
 import { useReducedMotion } from '../os/settings'
 import { Dotted } from '../lib/Dotted'
@@ -116,6 +116,95 @@ export function Reply({ text, about, disabled, onClick, list, link }: { text: L;
       {text[lang]}
       {about && <span className="sr-only"> {about}</span>}
     </button>
+  )
+}
+
+/**
+ * Imagem das notificações ativas, na identidade visual do portfólio: fundo grafite, um desenho que
+ * ocupa a cena e sai pela borda, degradê roxo e um único ponto claro. O desenho muda conforme a
+ * mensagem. Quebras de linha do título vão no próprio texto (\n).
+ */
+export function NoticeArt({ title, text, art }: { title: L; text: L; art: 'curve' | 'trail' | 'shield' | 'waves' }) {
+  const lang = useLang()
+  const id = useId()
+  const line = `url(#${id}l)`
+  const fill = `url(#${id}f)`
+  const edge = `url(#${id}e)`
+  const dot = (cx: number, cy: number) => <circle cx={cx} cy={cy} r="9" fill="#f5f8e1" />
+  const path = art === 'curve' ? 'M0 172H158C250 172 262 92 336 62' : 'M-4 160C40 160 52 182 92 182S150 128 190 128 230 158 262 140 292 70 334 62'
+  return (
+    <div className="chat__banner">
+      <svg viewBox="0 0 320 198" fill="none" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <defs>
+          <linearGradient id={`${id}l`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0">
+            <stop offset="0" stopColor="#7a3cff" stopOpacity="0" />
+            <stop offset=".45" stopColor="#7a3cff" />
+            <stop offset="1" stopColor="#d9c6ff" />
+          </linearGradient>
+          {art === 'shield' ? (
+            <linearGradient id={`${id}f`} gradientUnits="userSpaceOnUse" x1="300" y1="60" x2="220" y2="210">
+              <stop offset="0" stopColor="#7a3cff" stopOpacity=".75" />
+              <stop offset="1" stopColor="#4f09bc" stopOpacity=".05" />
+            </linearGradient>
+          ) : (
+            <linearGradient id={`${id}f`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#7a3cff" stopOpacity=".62" />
+              <stop offset="1" stopColor="#4f09bc" stopOpacity="0" />
+            </linearGradient>
+          )}
+          {art === 'shield' && (
+            <linearGradient id={`${id}e`} gradientUnits="userSpaceOnUse" x1="210" y1="0" x2="320" y2="0">
+              <stop offset="0" stopColor="#8f5cff" />
+              <stop offset="1" stopColor="#e0d0ff" />
+            </linearGradient>
+          )}
+          {art === 'waves' && (
+            <radialGradient id={`${id}e`} gradientUnits="userSpaceOnUse" cx="246" cy="198" r="170">
+              <stop offset="0" stopColor="#d9c6ff" />
+              <stop offset=".45" stopColor="#7a3cff" />
+              <stop offset="1" stopColor="#7a3cff" stopOpacity="0" />
+            </radialGradient>
+          )}
+        </defs>
+        {(art === 'curve' || art === 'trail') && (
+          <>
+            <path d={`${path}V200H-4z`} fill={fill} />
+            <path d={path} stroke={line} />
+          </>
+        )}
+        {art === 'curve' && dot(158, 172)}
+        {/* a trilha do passo a passo: três paradas, todas em cima da linha */}
+        {art === 'trail' && (
+          <>
+            <circle cx="190" cy="128" r="10" fill="#1c1430" stroke="#b794ff" strokeWidth="4" />
+            <circle cx="294.25" cy="97.25" r="10" fill="#1c1430" stroke="#d9c6ff" strokeWidth="4" />
+            {dot(92, 182)}
+          </>
+        )}
+        {/* o pedido aberto: o contorno do escudo tem uma abertura, e o ponto está nela */}
+        {art === 'shield' && (
+          <>
+            <path d="M262 66C286 80 312 86 342 88V210H200C188 192 182 172 182 150V88C212 86 238 80 262 66z" fill={fill} />
+            <path d="M182 122V150C182 172 188 192 200 210" stroke={line} />
+            <path d="M216 83C232 80 247 75 262 66C286 80 312 86 342 88" stroke={edge} />
+            {dot(186, 94)}
+          </>
+        )}
+        {/* o valor que caiu na conta: as ondas a partir dele */}
+        {art === 'waves' && (
+          <>
+            <g stroke={edge}>
+              <circle cx="246" cy="200" r="34" fill="#7a3cff" fillOpacity=".5" />
+              <circle cx="246" cy="200" r="64" strokeOpacity=".85" />
+              <circle cx="246" cy="200" r="92" strokeOpacity=".55" />
+            </g>
+            {dot(246, 136)}
+          </>
+        )}
+      </svg>
+      <p className="chat__banner-big">{title[lang]}</p>
+      <p className="chat__banner-low">{text[lang]}</p>
+    </div>
   )
 }
 
