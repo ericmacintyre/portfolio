@@ -16,7 +16,6 @@
   padding: 0 0.875rem;
   border: 0.5px solid var(--chat-line);
   border-radius: 100vmax;
-  /* 16px: abaixo disso o iPhone dá zoom na página ao tocar */
   font: inherit;
   font-size: 1rem;
   color: #e9edef;
@@ -311,5 +310,13 @@
   .cons__sheet > div,
   .cons__hint {
     animation: none;
+  }
+}
+
+/* só no iPhone de verdade: com o aparelho reduzido, a letra precisa continuar em 16px na tela,
+   senão o Safari dá zoom na página ao tocar no campo */
+@supports (-webkit-touch-callout: none) {
+  .chat__input--live input {
+    font-size: calc(1rem / var(--fit, 1));
   }
 }

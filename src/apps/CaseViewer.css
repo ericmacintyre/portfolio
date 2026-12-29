@@ -656,3 +656,13 @@
 .case--mobile:not(.case--demo) .case__cover {
   padding-top: 5.75rem;
 }
+
+/* ---------- protótipo: o aparelho para inteiro na tela ---------- */
+.case--demo .case__scroll {
+  scroll-padding-top: var(--demo-top, 0);
+}
+
+/* no toque, ao parar perto do aparelho, a página termina de encaixá-lo */
+.case--mobile.case--demo .case__scroll {
+  scroll-snap-type: y proximity;
+}

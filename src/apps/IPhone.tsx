@@ -1,12 +1,66 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useLang } from '../i18n'
+import { useReducedMotion } from '../os/settings'
 import './IPhone.css'
+
+const FULL = 46.5 // altura do aparelho em tamanho natural, em rem
+const GAP = 12 // respiro acima e abaixo, em px
+
+/**
+ * Faz o aparelho inteiro caber na parte visível do case. Ele encolhe por igual, como uma imagem:
+ * a proporção do iPhone nunca muda. Ao tocar num aparelho cortado pela rolagem da página, ele se
+ * encaixa sozinho.
+ */
+function useFit() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduced = useReducedMotion()
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    const page = el?.closest<HTMLElement>('.case__scroll')
+    if (!el || !page) return
+    // no celular, a barra de vidro fica por cima do case
+    const bar = page.closest('.screen')?.querySelector<HTMLElement>('.screen__bar')
+    let top = GAP
+
+    const fit = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize)
+      top = (bar?.offsetHeight ?? 0) + GAP
+      const room = (page.clientHeight - top - GAP) / rem
+      if (room <= 0) return
+      el.style.setProperty('--fit', Math.min(1, room / FULL).toFixed(3))
+      page.style.setProperty('--demo-top', `${top}px`)
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(page)
+    if (bar) ro.observe(bar)
+
+    const settle = (e: MouseEvent) => {
+      // no campo de texto, quem posiciona a página é o teclado do celular
+      if ((e.target as Element).closest('input')) return
+      const box = el.getBoundingClientRect()
+      const view = page.getBoundingClientRect()
+      if (box.top >= view.top + top - GAP && box.bottom <= view.bottom) return
+      page.scrollBy({ top: box.top - view.top - top, behavior: reduced ? 'auto' : 'smooth' })
+    }
+    el.addEventListener('click', settle)
+    return () => {
+      ro.disconnect()
+      el.removeEventListener('click', settle)
+      page.style.removeProperty('--demo-top')
+    }
+  }, [reduced])
+
+  return ref
+}
 
 /** Moldura de iPhone dos protótipos interativos: corpo, ilha, hora, sinal, Wi-Fi e bateria. */
 export function IPhone({ children }: { children: ReactNode }) {
   const lang = useLang()
+  const ref = useFit()
   return (
-    <div className="iphone">
+    <div className="iphone" id="demo-device" ref={ref}>
       <i className="iphone__key iphone__key--action" />
       <i className="iphone__key iphone__key--up" />
       <i className="iphone__key iphone__key--down" />

@@ -1214,7 +1214,8 @@
 }
 
 .plat--done .plat__scroll {
-  align-content: center;
+  /* safe: em tela baixa, começa do topo em vez de cortar o ícone */
+  align-content: safe center;
   padding-top: 4rem;
   text-align: center;
   font-size: var(--fs-13);
