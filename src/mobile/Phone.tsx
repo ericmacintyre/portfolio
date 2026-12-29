@@ -1,3 +1,4 @@
+import { WidgetStack } from '../os/WidgetStack'
 import { Lockup } from '../brand/Wordmark'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -13,7 +14,6 @@ import { AppContent, windowTitle, appMeta } from '../apps/registry'
 import { AppIcon, FolderIcon, type IconName } from '../brand/icons'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
-import { Pic } from '../lib/Pic'
 import { useT, useLang } from '../i18n'
 import './Phone.css'
 
@@ -124,7 +124,6 @@ function StatusBar() {
 function HomeScreen() {
   const t = useT()
   const lang = useLang()
-  const latest = projects[0]
 
   return (
     <>
@@ -165,25 +164,15 @@ function HomeScreen() {
 
         <ul className="home__grid">
           <li className="home__feature">
-            <button
-              type="button"
+            <WidgetStack
               className="pwidget pwidget--latest"
-              onClick={(e) => {
+              compact
+              sizes="(min-width: 37.5em) 30vw, 50vw"
+              onOpen={(slug, e) => {
                 rememberTap(e)
-                openProject(latest.slug)
+                openProject(slug)
               }}
-              style={{ ['--w-accent' as string]: latest.accent }}
-              aria-label={`${t('widget.latest')}: ${latest.name[lang]}`}
-            >
-              <Pic k={latest.teaser ?? latest.cover.key} alt="" sizes="(min-width: 37.5em) 30vw, 50vw" />
-              <span className="widget__latest-label">
-                <small>{t('widget.latest')}</small>
-                <strong>
-                  {(latest.short ?? latest.name)[lang]}
-                  <span>.</span>
-                </strong>
-              </span>
-            </button>
+            />
           </li>
           {grid.map((tile, i) => (
             <li key={i}>
