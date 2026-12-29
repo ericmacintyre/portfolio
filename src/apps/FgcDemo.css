@@ -87,7 +87,6 @@
 }
 
 /* ---------- peças da conversa ---------- */
-.fgc__banner,
 .fgc__video {
   position: relative;
   display: flex;
@@ -99,33 +98,9 @@
   background: radial-gradient(90% 130% at 100% 0, #6d2a1b, transparent), #17100e;
 }
 
-.fgc__banner {
-  justify-content: space-between;
-  gap: 0.5rem;
-  min-height: 8.5rem;
-  padding: 1rem 0.75rem 1rem 1.125rem;
-}
-
-.fgc__banner p {
-  max-width: 11ch;
-  font-size: var(--fs-20);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.fgc__pic {
-  flex: none;
-  width: 6rem;
-}
-
 .fgc__video {
   justify-content: center;
   aspect-ratio: 16 / 9;
-}
-
-.fgc__video .fgc__pic {
-  opacity: 0.45;
 }
 
 .fgc__play {
@@ -175,4 +150,13 @@
 
 .fgc__gap {
   height: 1.75rem;
+}
+
+/* mesma proporção e posição das imagens originais */
+.fgc__art {
+  display: block;
+  max-width: none;
+  width: calc(100% + 1rem);
+  margin: -0.375rem -0.5rem 0.625rem;
+  border-radius: 0.25rem 0.75rem 0.375rem 0.375rem;
 }

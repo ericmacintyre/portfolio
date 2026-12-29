@@ -108,6 +108,7 @@ export type Bot =
   | { kind: 'text'; text: L; acts?: Act[] }
   | { kind: 'notice'; stage: Stage; text: L; acts: Act[] }
   | { kind: 'video'; text: L }
+  | { kind: 'claim'; text: L }
   | { kind: 'offers' }
   | { kind: 'end' }
 
@@ -132,10 +133,13 @@ const steps: Bot[] = [
     '**To add your account in the FGC app:**\n\n1. Go to “My profile”, then “Bank accounts”.\n2. Find our broker and enter your account details.\n3. Done! Your account is set to receive the guarantee.',
   ),
 ]
-const follow = says(
-  '**Para acompanhar sua solicitação:**\n\n📱 Acesse o app oficial do FGC.\n🪪 Confirme sua identidade com RG ou CNH e assine o termo.\n🔎 Acompanhe o andamento pelo app.\n💰 O pagamento cai na conta que você indicou.',
-  '**To follow your claim:**\n\n📱 Open the official FGC app.\n🪪 Confirm your identity with an ID and sign the agreement.\n🔎 Track progress in the app.\n💰 The payment goes to the account you chose.',
-)
+const follow: Bot = {
+  kind: 'claim',
+  text: {
+    pt: '**Segue o passo a passo** para acompanhar sua solicitação do Fundo Garantidor de Créditos (FGC):\n\n1. Acesse o aplicativo oficial do FGC no seu celular.\n2. Solicite a garantia com identificação pessoal, a partir de RG ou CNH, e assinatura do termo de cessão.\n3. Acompanhe sua solicitação pelo app do FGC.\n4. O pagamento da garantia será feito na conta indicada, de sua titularidade.',
+    en: '**Here are the steps** to follow your claim with the Credit Guarantee Fund (FGC):\n\n1. Open the official FGC app on your phone.\n2. Claim the guarantee by confirming your identity with an ID and signing the assignment agreement.\n3. Track your claim in the FGC app.\n4. The guarantee will be paid into the account you chose, held in your name.',
+  },
+}
 export const doubt = (stage: Stage): Bot =>
   says('Ainda tem alguma dúvida? Pode escrever que eu te ajudo!', 'Any questions left? Just type them and I’ll help!', [
     act('Não tenho dúvidas', 'No questions', stage === 0 ? 'apps0' : 'apps1'),
@@ -177,8 +181,8 @@ export const flow: Record<Node, { msgs: Bot[]; phase?: Phase }> = {
         kind: 'notice',
         stage: 1,
         text: {
-          pt: '✅ **Solicitação de garantia no FGC disponível!**\n\nVocê já pode solicitar a garantia dos seus investimentos no banco que foi liquidado, diretamente pelo app do FGC.\n\nToque em **“Saber mais”** ou conte com a ajuda da nossa assessoria.',
-          en: '✅ **You can now claim your FGC guarantee!**\n\nClaims are open for your investments in the bank that was closed, directly in the FGC app.\n\nTap **“Learn more”** or count on our advisors for help.',
+          pt: '✅ **Solicitação de garantia no FGC disponível!**\n\nVocê já pode solicitar a garantia do FGC dos seus ativos emitidos pelo Banco Fictício X, diretamente pelo app do FGC.\n\nClique em **“Saber mais”** ou conte com a ajuda da nossa assessoria.',
+          en: '✅ **You can now claim your FGC guarantee!**\n\nYou can now claim the FGC guarantee for your assets issued by Fictional Bank X, directly in the FGC app.\n\nTap **“Learn more”** or count on our advisors for help.',
         },
         acts: [act('Saber mais', 'Learn more', 'ready'), act('Falar com assessor', 'Talk to an advisor', 'advisor')],
       },
@@ -209,8 +213,8 @@ export const flow: Record<Node, { msgs: Bot[]; phase?: Phase }> = {
         kind: 'notice',
         stage: 2,
         text: {
-          pt: 'Olá! **Os valores pagos pelo FGC já estão disponíveis na sua conta!**\n\nPara o seu dinheiro voltar a render, separamos opções de renda fixa que também têm a cobertura do FGC.\n\nSe preferir, fale com seu assessor.',
-          en: 'Hello! **The amount paid by the FGC is now available in your account!**\n\nTo get your money earning again, we picked fixed-income options that are also covered by the FGC.\n\nIf you prefer, talk to your advisor.',
+          pt: 'Olá! **Seus valores depositados pelo FGC já estão disponíveis em sua conta!**\n\nPara potencializar seus investimentos e continuar investindo, separamos as opções ideais para o seu perfil.\n\nSe preferir, fale com seu assessor para saber mais sobre as oportunidades disponíveis!',
+          en: 'Hello! **The amount deposited by the FGC is now available in your account!**\n\nTo boost your investments and keep investing, we picked the ideal options for your profile.\n\nIf you prefer, talk to your advisor to learn more about the opportunities available!',
         },
         acts: [act('Ver produtos', 'See products', 'shelf'), act('Falar com assessor', 'Talk to an advisor', 'advisor')],
       },

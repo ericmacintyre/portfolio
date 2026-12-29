@@ -152,10 +152,19 @@ export function FgcDemo() {
                   return (
                     <div key={i} className="chat__msg">
                       <div className="fgc__video" role="img" aria-label={ui.video[lang]}>
-                        <Shield />
                         <span className="fgc__play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
                         <small>1:28</small>
                       </div>
+                      <p className="chat__pre">
+                        <Rich>{m.text[lang]}</Rich>
+                      </p>
+                      <Time />
+                    </div>
+                  )
+                case 'claim':
+                  return (
+                    <div key={i} className="chat__msg">
+                      <ClaimArt />
                       <p className="chat__pre">
                         <Rich>{m.text[lang]}</Rich>
                       </p>
@@ -271,46 +280,104 @@ function Stages({ at, onPick }: { at: Stage; onPick: (s: Stage) => void }) {
   )
 }
 
-const banner: L[] = [
-  { pt: 'Passo a passo do FGC', en: 'FGC step by step' },
-  { pt: 'Sua garantia já pode ser solicitada', en: 'You can now claim your guarantee' },
-  { pt: 'Seu dinheiro está de volta', en: 'Your money is back' },
+/**
+ * As imagens das notificações, recriadas com a estrutura e o texto das originais. A paleta é a do
+ * case; o logo da empresa virou o símbolo neutro da corretora, e o banco, a data e a tela do app
+ * são fictícios. A da etapa 1 segue o mesmo modelo, porque a original não foi localizada.
+ */
+const art: { title: L; lines: Record<'pt' | 'en', string[]> }[] = [
+  {
+    title: { pt: 'Passo a Passo', en: 'Step by Step' },
+    lines: { pt: ['Entenda como abrir', 'a sua solicitação', 'no FGC.'], en: ['Learn how to open', 'your claim with', 'the FGC.'] },
+  },
+  {
+    title: { pt: 'Solicitação Disponível', en: 'Claims Now Open' },
+    lines: { pt: ['Você já pode solicitar a garantia', 'dos seus investimentos no', 'Banco Fictício X.'], en: ['You can now claim the guarantee', 'for your investments in', 'Fictional Bank X.'] },
+  },
+  {
+    title: { pt: 'Saldo em Conta', en: 'Balance Available' },
+    lines: { pt: ['Seus valores depositados', 'pelo FGC já estão', 'disponíveis para reinvestir.'], en: ['The amount deposited by', 'the FGC is now available', 'to reinvest.'] },
+  },
 ]
+const tag: L = { pt: 'PROTEÇÃO DO FGC', en: 'FGC PROTECTION' }
 
-function Banner({ stage }: { stage: Stage }) {
-  const lang = useLang()
+function Mark({ x, y, s }: { x: number; y: number; s: number }) {
   return (
-    <div className="fgc__banner">
-      <p>{banner[stage][lang]}</p>
-      {stage === 0 && <Shield />}
-      {stage === 1 && <Shield check />}
-      {stage === 2 && <Coins />}
-    </div>
+    <g transform={`translate(${x} ${y}) scale(${s / 24})`}>
+      <rect width="24" height="24" rx="4" fill="#fff" />
+      <path d="M5 16l4.5-4.5 3.5 2.6L19 8M14.5 8H19v4.5" fill="none" stroke="#17100e" strokeWidth="2.2" />
+    </g>
   )
 }
 
-/* Ilustrações próprias: nada de logotipo do FGC nem peças da empresa. */
-function Shield({ check }: { check?: boolean }) {
+function Banner({ stage }: { stage: Stage }) {
+  const lang = useLang()
+  const { title, lines } = art[stage]
   return (
-    <svg className="fgc__pic" viewBox="0 0 120 120" aria-hidden="true">
-      <path d="M60 12l38 14v30c0 26-16 42-38 52-22-10-38-26-38-52V26z" fill="#ff8a6b" fillOpacity=".16" stroke="#ff8a6b" strokeWidth="5" strokeLinejoin="round" />
-      {check ? (
-        <path d="M42 60l13 13 24-26" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-      ) : (
-        <path d="M42 46h36M42 60h36M42 74h22" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
-      )}
+    <svg className="fgc__art" viewBox="0 0 1080 540" role="img" aria-label={`${tag[lang]}. ${title[lang]}. ${lines[lang].join(' ')}`}>
+      <rect width="1080" height="540" fill="#120a08" />
+      <circle cx="888" cy="270" r="310" fill="#1d1310" />
+      <circle cx="888" cy="270" r="236" fill="#241814" stroke="#3a2720" strokeWidth="1.5" />
+      <circle cx="888" cy="270" r="162" fill="#30211c" stroke="#cbb9b2" strokeWidth="1.5" />
+      <g fill="none" stroke="#efe6e2" strokeWidth="8">
+        <circle cx="888" cy="270" r="82" />
+        {stage === 0 ? (
+          <path d="M868 236l52 34-52 34z" strokeLinejoin="round" />
+        ) : (
+          <path d="M888 217v106M912 252c0-13-10-20-24-20s-24 7-24 19c0 26 49 12 49 39 0 13-11 20-25 20s-25-7-25-20" />
+        )}
+      </g>
+      <path d="M0 48h528a39 39 0 0 1 0 78H0z" fill="#ff8a6b" />
+      <text x="80" y="102" fontSize="41" fontWeight="800" fill="#17100e">{tag[lang]}</text>
+      <text x="80" y="232" fontSize="52" fontWeight="800" fontStyle="italic" fill="#ff8a6b">{title[lang]}</text>
+      <text fontSize="36" fill="#fff">
+        {lines[lang].map((l, i) => (
+          <tspan key={l} x="80" y={290 + i * 46}>{l}</tspan>
+        ))}
+      </text>
+      <Mark x={80} y={434} s={60} />
     </svg>
   )
 }
 
-function Coins() {
+const claim = {
+  title: { pt: ['Peça já sua', 'Garantia'], en: ['Claim your', 'Guarantee'] },
+  text: { pt: ['Acesse a', 'home do', 'App FGC'], en: ['Go to the', 'FGC app', 'home'] },
+  open: { pt: 'Pedido disponível', en: 'Claim available' },
+  bank: { pt: 'Banco Fictício X', en: 'Fictional Bank X' },
+  date: { pt: 'Liquidou no dia 02/03/26', en: 'Closed on 2 Mar 2026' },
+  cta: { pt: 'Pedir garantia', en: 'Claim guarantee' },
+}
+
+function ClaimArt() {
+  const lang = useLang()
   return (
-    <svg className="fgc__pic" viewBox="0 0 120 120" aria-hidden="true">
-      {[92, 76, 60].map((y) => (
-        <path key={y} d={`M14 ${y}v10c0 6 14 10 30 10s30-4 30-10V${y}`} fill="#5c2417" stroke="#ff8a6b" strokeWidth="4" />
+    <svg className="fgc__art" viewBox="0 0 1080 674" role="img" aria-label={`${claim.title[lang].join(' ')}. ${claim.text[lang].join(' ')}. ${claim.bank[lang]}: ${claim.open[lang]}`}>
+      <rect width="1080" height="674" fill="#120a08" />
+      <text fontSize="56" fontWeight="800" fontStyle="italic" fill="#ff8a6b">
+        {claim.title[lang].map((l, i) => (
+          <tspan key={l} x="80" y={128 + i * 62}>{l}</tspan>
+        ))}
+      </text>
+      <text fontSize="44" fill="#fff">
+        {claim.text[lang].map((l, i) => (
+          <tspan key={l} x="80" y={292 + i * 50}>{l}</tspan>
+        ))}
+      </text>
+      <Mark x={80} y={510} s={74} />
+      <path d="M372 674V226a60 60 0 0 1 60-60h568a60 60 0 0 1 60 60v448z" fill="#fff" />
+      <rect x="690" y="194" width="52" height="8" rx="4" fill="#c4c4c4" />
+      <rect x="434" y="254" width="564" height="340" rx="14" fill="#fff" stroke="#c9c9c9" strokeWidth="3" />
+      <rect x="459" y="280" width="290" height="56" rx="8" fill="#dff5e1" />
+      <text x="478" y="318" fontSize="29" fontWeight="700" fill="#2f7a3f">{claim.open[lang]}</text>
+      <text x="459" y="388" fontSize="33" fontWeight="700" fill="#4d4d4d">{claim.bank[lang]}</text>
+      <text x="459" y="462" fontSize="30" fill="#666">{claim.date[lang]}</text>
+      <rect x="459" y="498" width="512" height="70" rx="6" fill="#a63f2a" />
+      <text x="715" y="544" fontSize="31" fontWeight="500" fill="#fff" textAnchor="middle">{claim.cta[lang]}</text>
+      <rect x="664" y="646" width="32" height="13" rx="6.5" fill="#a63f2a" />
+      {[713, 737, 761].map((x) => (
+        <circle key={x} cx={x} cy="652.5" r="6.5" fill="#d9d9d9" />
       ))}
-      <ellipse cx="44" cy="60" rx="30" ry="10" fill="#ff8a6b" />
-      <path d="M92 74V24M74 42l18-18 18 18" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
