@@ -46,7 +46,7 @@ const ui = {
 } satisfies Record<string, L>
 
 const notes: L[] = [
-  { pt: 'Escolher o bem é uma lista pronta; só o valor é digitado.', en: 'Choosing what to buy is a ready-made list; only the amount is typed.' },
+  { pt: 'O bem é escolhido em uma lista pronta; só o valor é digitado.', en: 'Customers choose what to buy from a ready-made list; only the amount is typed.' },
   { pt: 'O valor pode vir como as pessoas escrevem: “300k”, “300 mil” ou “300.000”.', en: 'The amount can be written the way people write it: “300k”, “300 thousand” or “300,000”.' },
   { pt: 'As propostas mostram crédito, prazo e parcela no mesmo lugar, para comparar rápido.', en: 'Offers show credit, term and installment in the same place, for quick comparison.' },
   { pt: 'Não gostou? Dá para simular outro valor sem recomeçar.', en: 'Not quite right? Customers can try another amount without starting over.' },
@@ -62,7 +62,7 @@ const plans = {
     ask: { pt: 'Agora, me informe qual o valor aproximado do imóvel que você deseja adquirir.', en: 'Now, tell me the approximate price of the property you want to buy.' },
     gotAgain: { pt: 'Você deseja simular um consórcio imobiliário.', en: 'You want to simulate a property purchase plan.' },
     askAgain: {
-      pt: 'Me informe, por favor, qual o novo valor aproximado do imóvel que você quer considerar para a simulação.',
+      pt: 'Por favor, informe o novo valor aproximado do imóvel que você quer considerar na simulação.',
       en: 'Please tell me the new approximate property price you want to use in the simulation.',
     },
     wait: { pt: 'Consórcio** de Imóvel', en: 'property purchase plan**' },
@@ -81,7 +81,7 @@ const plans = {
     ask: { pt: 'Agora, me informe qual o valor aproximado do veículo que você deseja adquirir.', en: 'Now, tell me the approximate price of the vehicle you want to buy.' },
     gotAgain: { pt: 'Você deseja simular um consórcio de veículo.', en: 'You want to simulate a vehicle purchase plan.' },
     askAgain: {
-      pt: 'Me informe, por favor, qual o novo valor aproximado do veículo que você quer considerar para a simulação.',
+      pt: 'Por favor, informe o novo valor aproximado do veículo que você quer considerar na simulação.',
       en: 'Please tell me the new approximate vehicle price you want to use in the simulation.',
     },
     wait: { pt: 'Consórcio** de Veículo', en: 'vehicle purchase plan**' },
@@ -220,7 +220,7 @@ export function ConsorcioDemo() {
       if (/^["“]?(sair|exit)["”]?[.!]?$/i.test(text)) return say(mine, [[{ kind: 'end' }]], 'done')
       return say(
         mine,
-        [[says('Nesta simulação o especialista não responde. Envie “sair” para finalizar.', 'The specialist doesn’t reply in this simulation. Send “exit” to finish.')]],
+        [[says('Nesta simulação, o especialista não responde. Envie “sair” para finalizar.', 'The specialist doesn’t reply in this simulation. Send “exit” to finish.')]],
         'human',
         suggestion.human[lang],
       )

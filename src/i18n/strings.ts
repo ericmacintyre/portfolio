@@ -45,10 +45,10 @@ export const strings = {
   'cc.auto': { pt: 'Auto', en: 'Auto' },
   'cc.language': { pt: 'Idioma', en: 'Language' },
   'cc.wallpaper': { pt: 'Papel de parede', en: 'Wallpaper' },
-  'cc.follow': { pt: 'Cor do projeto em foco', en: 'Colour of the focused project' },
+  'cc.follow': { pt: 'Cor do projeto em foco', en: 'Color of the focused project' },
   'cc.followHint': {
     pt: 'As linhas do fundo assumem a cor da marca que você está vendo.',
-    en: 'The background lines take on the colour of the brand you’re looking at.',
+    en: 'The background lines take on the color of the brand you’re looking at.',
   },
 
   // spotlight
@@ -66,7 +66,7 @@ export const strings = {
   // desktop
   'desk.label': { pt: 'Mesa do Eric', en: 'Eric’s desktop' },
   'desk.openHint': { pt: 'Clique duas vezes para abrir', en: 'Double-click to open' },
-  'desk.changeWallpaper': { pt: 'Mudar cor do papel de parede', en: 'Change wallpaper colour' },
+  'desk.changeWallpaper': { pt: 'Mudar cor do papel de parede', en: 'Change wallpaper color' },
   'desk.useFollow': { pt: 'Seguir projeto em foco', en: 'Follow focused project' },
 
   // widget
@@ -85,7 +85,7 @@ export const strings = {
 
   // finder
   'finder.all': { pt: 'Todos os projetos', en: 'All projects' },
-  'finder.favourites': { pt: 'Favoritos', en: 'Favourites' },
+  'finder.favourites': { pt: 'Favoritos', en: 'Favorites' },
   'finder.fields': { pt: 'Campos', en: 'Fields' },
   'finder.tools': { pt: 'Ferramentas', en: 'Tools' },
   'finder.items': { pt: '{n} itens', en: '{n} items' },
@@ -117,7 +117,7 @@ export const strings = {
   'case.after': { pt: 'Depois', en: 'After' },
   'case.compare': { pt: 'Arraste para comparar antes e depois', en: 'Drag to compare before and after' },
   'case.compareLabel': { pt: 'Comparar antes e depois', en: 'Compare before and after' },
-  'case.colours': { pt: 'Cores.', en: 'Colours.' },
+  'case.colours': { pt: 'Cores.', en: 'Colors.' },
   'case.applications': { pt: 'Aplicações.', en: 'Applications.' },
   'case.copyHex': { pt: 'Copiar {hex}', en: 'Copy {hex}' },
   'case.copied': { pt: '{hex} copiado', en: '{hex} copied' },
@@ -151,7 +151,7 @@ export const strings = {
     en: 'I also create visual identities and packaging. For your project, that means one person looking after both brand and product, with the same standard for each.',
   },
   'about.p3': {
-    pt: 'Tem um projeto em mente? Me conte o que precisa resolver.',
+    pt: 'Tem um projeto em mente? Conte o que você precisa resolver.',
     en: 'Have a project in mind? Tell me what you need to solve.',
   },
   'about.stat1': { pt: '+3 milhões', en: '3 million+' },
@@ -190,8 +190,8 @@ export const strings = {
   'contact.tabSchedule': { pt: 'Agendar conversa', en: 'Schedule a call' },
   'contact.tabWrite': { pt: 'Escrever e-mail', en: 'Write an email' },
   'book.lead': {
-    pt: 'Escolha um horário livre na minha agenda. São 30 minutos, por vídeo no Google Meet.',
-    en: 'Pick a free time on my calendar. It’s 30 minutes, over video on Google Meet.',
+    pt: 'Escolha um horário livre na minha agenda. A conversa dura 30 minutos, por vídeo, no Google Meet.',
+    en: 'Pick an open time on my calendar. It’s a 30-minute video call on Google Meet.',
   },
   'book.leadManual': {
     pt: 'Sugira um horário para uma conversa de 30 minutos. Eu confirmo com você em seguida.',
@@ -224,7 +224,7 @@ export const strings = {
   'book.errEmail': { pt: 'Confira o e-mail. O convite vai para ele.', en: 'Check the email. That’s where the invite goes.' },
   'book.errMessage': { pt: 'Conte em uma frase o que você precisa.', en: 'Tell me in a sentence what you need.' },
   'book.errTaken': { pt: 'Esse horário acabou de ser ocupado. Escolha outro, seus dados continuam aqui.', en: 'That time was just taken. Pick another one, your details are still here.' },
-  'book.errLimit': { pt: 'Não foi possível marcar mais conversas agora. Me chame pelo WhatsApp ou e-mail.', en: 'No more calls can be booked right now. Reach me on WhatsApp or email.' },
+  'book.errLimit': { pt: 'Não foi possível marcar mais conversas agora. Fale comigo pelo WhatsApp ou por e-mail.', en: 'No more calls can be booked right now. Reach me on WhatsApp or by email.' },
   'book.errSend': { pt: 'Não consegui confirmar se a conversa foi marcada. Veja se o convite chegou no seu e-mail antes de tentar de novo.', en: 'I couldn’t confirm whether the call was booked. Check your email for an invite before trying again.' },
   'book.done': { pt: 'Conversa marcada.', en: 'You’re booked.' },
   'book.doneLead': { pt: 'O convite foi para {email}.', en: 'The invite is on its way to {email}.' },

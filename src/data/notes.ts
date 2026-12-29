@@ -24,29 +24,29 @@ export const notes: Note[] = [
       {
         title: { pt: 'Diagnóstico.', en: 'Diagnosis.' },
         body: {
-          pt: 'Antes de desenhar, entendo o que a identidade atual não consegue dizer. Na Kozok era um símbolo literal demais; no Raízes, cores e tipografia que não marcavam posição no mercado.',
-          en: 'Before drawing anything, I figure out what the current identity can’t say. At Kozok it was an overly literal symbol; at Raízes, colours and type that didn’t claim a place in the market.',
+          pt: 'Antes de desenhar, entendo o que a identidade atual não consegue dizer. Na Kozok, era um símbolo literal demais; no Raízes, eram cores e tipografia que não marcavam posição no mercado.',
+          en: 'Before drawing anything, I figure out what the current identity can’t say. For Kozok, it was an overly literal symbol; for Raízes, colors and type that didn’t claim a place in the market.',
         },
       },
       {
         title: { pt: 'Atributos.', en: 'Attributes.' },
         body: {
-          pt: 'Escolho poucas palavras que a marca precisa carregar e toda decisão responde a elas. Na Tecinsoles foram confiança, modernidade e tecnologia.',
-          en: 'I pick a few words the brand has to carry, and every decision answers to them. For Tecinsoles they were trust, modernity and technology.',
+          pt: 'Escolho poucas palavras que a marca precisa carregar e toda decisão responde a elas. Na Tecinsoles, foram confiança, modernidade e tecnologia.',
+          en: 'I pick a few words the brand has to carry, and every decision answers to them. For Tecinsoles, they were trust, modernity and technology.',
         },
       },
       {
         title: { pt: 'Conceito.', en: 'Concept.' },
         body: {
           pt: 'Troco a representação literal por uma ideia que dura: rota e fluxo na Kozok, o pé que vira traço na Tecinsoles.',
-          en: 'I swap the literal depiction for an idea that lasts: route and flow at Kozok, the foot that becomes a line at Tecinsoles.',
+          en: 'I swap the literal depiction for an idea that lasts: route and flow for Kozok, the foot that becomes a line for Tecinsoles.',
         },
       },
       {
         title: { pt: 'Sistema.', en: 'System.' },
         body: {
           pt: 'Cor, tipografia e grafismos que funcionam do digital ao físico: caixa, fita, embalagem, app.',
-          en: 'Colour, type and graphics that work from digital to physical: box, tape, packaging, app.',
+          en: 'Color, type and graphics that work from digital to physical: box, tape, packaging, app.',
         },
       },
       {
@@ -60,16 +60,16 @@ export const notes: Note[] = [
   },
   {
     id: 'este-mac',
-    title: { pt: 'Sobre este mac.', en: 'About this mac.' },
+    title: { pt: 'Sobre este Mac.', en: 'About this Mac.' },
     date: '2026-09-22',
     paragraphs: [
       {
         pt: 'Este Mac é o portfólio do Eric. O papel de parede é um gradiente em roxo e grafite, as cores dele.',
-        en: 'This Mac is Eric’s portfolio. The wallpaper is a gradient in purple and graphite, his colours.',
+        en: 'This Mac is Eric’s portfolio. The wallpaper is a gradient in purple and graphite, his colors.',
       },
       {
         pt: 'Cada marca tem a sua cor. Quando um projeto está em foco, o fundo inteiro assume a cor dele: roxo Healthy Creatives, azul Kozok, verde Tecinsoles, verde-petróleo Raízes.',
-        en: 'Every brand has its colour. When a project is in focus, the whole background takes it on: Healthy Creatives purple, Kozok blue, Tecinsoles green, Raízes teal.',
+        en: 'Every brand has its color. When a project is in focus, the whole background takes it on: Healthy Creatives purple, Kozok blue, Tecinsoles green, Raízes teal.',
       },
       {
         pt: 'Atalhos: Ctrl K (ou ⌘K) abre a busca. Espaço pré-visualiza um projeto na janela Projetos. Setas passam as imagens ampliadas. Clicar no ícone do Dock de um app que já está na frente recolhe a janela.',
