@@ -14,7 +14,7 @@ export type ProjectImage = { key: string; alt: L; pair?: true }
 export type Section = { heading: L; body: L[] }
 
 export type Project = {
-  slug: 'fluxo-de-reinvestimento' | 'criacao-de-consorcio' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
+  slug: 'fluxo-de-reinvestimento' | 'garantia-do-fgc' | 'criacao-de-consorcio' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
   name: L
   /** nome curto, para os espaços apertados do celular */
   short?: L
@@ -44,7 +44,7 @@ export type Project = {
   compare?: { before: ProjectImage; after: ProjectImage; afterSection: number }
   sections: Section[]
   /** simulação interativa: aparece logo depois do cabeçalho, antes do texto */
-  demo?: 'reinvestimento' | 'consorcio'
+  demo?: 'reinvestimento' | 'consorcio' | 'fgc'
   gallery: ProjectImage[]
   palette?: { name: L; hex: string }[]
   draft?: boolean
@@ -159,6 +159,103 @@ export const projects: Project[] = [
         alt: {
           pt: 'Três telas da conversa: o aviso de vencimento, o carrossel de produtos e os detalhes de um produto fictício.',
           en: 'Three chat screens: the maturity notice, the product carousel and the details of a fictional product.',
+        },
+      },
+    ],
+  },
+
+  // Case de produto, com as mesmas regras: sem o nome da empresa nem do banco que quebrou, e com
+  // bancos, produtos, taxas e prazos inventados.
+  {
+    slug: 'garantia-do-fgc',
+    name: { pt: 'Garantia do FGC', en: 'FGC guarantee flow' },
+    short: { pt: 'FGC', en: 'FGC' },
+    tagline: { pt: 'Do pedido da garantia ao reinvestimento, no WhatsApp', en: 'From claiming a bank guarantee to reinvesting, on WhatsApp' },
+    sector: { pt: 'Investimentos', en: 'Investments' },
+    published: '2026-12-28',
+    accent: '#A63F2A',
+    glow: '#FF8A6B',
+    onAccent: '#FFFFFF',
+    tools: ['Figma', 'Blip'],
+    fields: [
+      { pt: 'Product design', en: 'Product design' },
+      { pt: 'Design conversacional', en: 'Conversational design' },
+      { pt: 'UX writing', en: 'UX writing' },
+    ],
+    cover: {
+      key: 'fgc-capa',
+      alt: {
+        pt: 'Capa: três celulares com as etapas do fluxo no WhatsApp: cadastro, solicitação da garantia e reinvestimento, sobre um degradê terracota.',
+        en: 'Cover: three phones showing the stages of the WhatsApp flow: sign-up, guarantee claim and reinvestment, over a terracotta gradient.',
+      },
+    },
+    hero: 'fgc-larga',
+    coverBg: '#4a1a10',
+    demo: 'fgc',
+    sections: [
+      {
+        heading: { pt: 'Contexto.', en: 'Context.' },
+        body: [
+          {
+            pt: 'Quando um banco quebra, o Fundo Garantidor de Créditos (FGC) devolve o dinheiro de quem investiu nele, até um limite. Só que o cliente precisa pedir, por um app que quase ninguém conhece. Este fluxo acompanha esse caminho pelo WhatsApp, do cadastro até a volta aos investimentos.',
+            en: 'When a bank fails, Brazil’s Credit Guarantee Fund (FGC) pays its investors back, up to a limit. But customers have to claim it, through an app few people know. This flow guides them on WhatsApp, from signing up to investing again.',
+          },
+          {
+            pt: 'O projeto é real e chegou a clientes de verdade; os dados são fictícios. Por confidencialidade, ocultei o nome da empresa e do banco.',
+            en: 'The project is real and reached real customers; the data is fictional. For confidentiality, I hid the names of the company and the bank.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'Por que três etapas.', en: 'Why three stages.' },
+        body: [
+          {
+            pt: 'O processo é longo, e o cliente depende de prazos que não controla. Uma mensagem única chegaria cedo demais para uma parte e tarde demais para outra. Por isso, cada mensagem tem o seu momento:',
+            en: 'The process is long, and customers depend on dates they don’t control. A single message would come too early for one part and too late for another. So each message has its own moment:',
+          },
+          {
+            pt: '1. Antes de o pedido abrir: como se preparar e se cadastrar.',
+            en: '1. Before claims open: how to get ready and sign up.',
+          },
+          {
+            pt: '2. Quando o pedido abre: a garantia já pode ser solicitada.',
+            en: '2. When claims open: the guarantee can now be requested.',
+          },
+          {
+            pt: '3. Quando o dinheiro cai: o valor está disponível, com produtos para voltar a investir.',
+            en: '3. When the money arrives: the amount is available, with products to invest again.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'Decisões.', en: 'Decisions.' },
+        body: [
+          {
+            pt: 'Cada notificação só fala do que o cliente pode fazer naquele dia, e a etapa 2 confere se ele já se preparou. Quem perdeu a primeira mensagem recebe o passo a passo ali mesmo.',
+            en: 'Each notification only covers what customers can do that day, and stage 2 checks whether they are ready. Those who missed the first message get the steps right there.',
+          },
+          {
+            pt: 'Quem recebe estas mensagens pode estar com medo de ter perdido dinheiro. Por isso, o tom é calmo, perguntas como “É seguro?” têm resposta na própria conversa, e a oferta de produtos só aparece depois que o dinheiro voltou.',
+            en: 'People getting these messages may be afraid they have lost money. So the tone is calm, questions like “Is it safe?” are answered in the chat, and products are only offered once the money is back.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'Meu papel.', en: 'My role.' },
+        body: [
+          {
+            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens, testei as conversas e passei o fluxo para o time de desenvolvimento.',
+            en: 'I structured the journey, designed the screens, wrote the messages, tested the conversations and handed the flow over to the development team.',
+          },
+        ],
+      },
+    ],
+    gallery: [
+      {
+        key: 'fgc-telas',
+        alt: {
+          pt: 'Três telas da conversa: o passo a passo do cadastro, uma dúvida respondida e o carrossel de produtos fictícios.',
+          en: 'Three chat screens: the sign-up steps, a question answered and the carousel of fictional products.',
         },
       },
     ],

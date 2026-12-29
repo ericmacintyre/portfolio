@@ -20,17 +20,36 @@ const ui = {
   typing: { pt: 'Digitando…', en: 'Typing…' },
 } satisfies Record<string, L>
 
-/** Texto ao lado, aparelho, botão de recomeçar e o aviso de simulação. */
-export function DemoStage({ lead, notes, notice, glossary, onRestart, children }: { lead: L; notes: L[]; notice: L; glossary?: [string | L, L][]; onRestart: () => void; children: ReactNode }) {
+/**
+ * Texto ao lado, aparelho, botão de recomeçar e o aviso de simulação. Fluxos com etapas passam o
+ * seletor em `top` e a explicação da etapa aberta em `about`.
+ */
+export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart, children }: { lead: L; notes: L[]; notice: L; glossary?: [string | L, L][]; top?: ReactNode; about?: { title: L; text: L }; onRestart: () => void; children: ReactNode }) {
   const lang = useLang()
   const { mobile } = useShell()
+  const intro = (
+    <>
+      <h2 id="demo-title" className="eyebrow case__h">
+        <Dotted>{ui.title[lang]}</Dotted>
+      </h2>
+      <p className="demo__lead">{lead[lang]}</p>
+    </>
+  )
   return (
-    <section className="demo" aria-labelledby="demo-title">
+    <section className={`demo${top ? ' demo--stages' : ''}`} aria-labelledby="demo-title">
+      {top && (
+        <div className="demo__top">
+          {intro}
+          {top}
+          {about && (
+            <p id="demo-panel" role="tabpanel" aria-label={about.title[lang]} className="demo__lead">
+              {about.text[lang]}
+            </p>
+          )}
+        </div>
+      )}
       <div className="demo__side">
-        <h2 id="demo-title" className="eyebrow case__h">
-          <Dotted>{ui.title[lang]}</Dotted>
-        </h2>
-        <p className="demo__lead">{lead[lang]}</p>
+        {!top && intro}
         <h3>{ui.notesTitle[lang]}</h3>
         <ol>
           {notes.map((n) => (
@@ -87,12 +106,12 @@ export function ChatBar({ typing, inert }: { typing: boolean; inert?: boolean })
 }
 
 /** Botão de resposta rápida, dentro das mensagens. */
-export function Reply({ text, about, disabled, onClick, list }: { text: L; about?: string; disabled: boolean; onClick: () => void; list?: boolean }) {
+export function Reply({ text, about, disabled, onClick, list, link }: { text: L; about?: string; disabled: boolean; onClick: () => void; list?: boolean; link?: boolean }) {
   const lang = useLang()
   return (
     <button type="button" className="chat__reply" disabled={disabled} onClick={onClick} aria-haspopup={list ? 'dialog' : undefined}>
       <svg viewBox="0 0 20 16" aria-hidden="true">
-        <path d={list ? 'M2 3h.01M2 8h.01M2 13h.01M6.5 3H18M6.5 8H18M6.5 13H18' : 'M8 2.5L2.5 7.5 8 12.5M3 7.5h9c3.5 0 5.5 1.5 5.5 6'} strokeLinecap={list ? 'round' : undefined} />
+        <path d={link ? 'M11 2h6v6M17 2L9 10M8 3H4v11h11v-4' : list ? 'M2 3h.01M2 8h.01M2 13h.01M6.5 3H18M6.5 8H18M6.5 13H18' : 'M8 2.5L2.5 7.5 8 12.5M3 7.5h9c3.5 0 5.5 1.5 5.5 6'} strokeLinecap={list ? 'round' : undefined} />
       </svg>
       {text[lang]}
       {about && <span className="sr-only"> {about}</span>}

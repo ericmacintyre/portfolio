@@ -8,6 +8,24 @@
   padding: 2rem 2rem 0;
 }
 
+.demo__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  grid-column: 1 / -1;
+}
+
+.demo__top > .demo__lead {
+  max-width: 64ch;
+}
+
+/* em tela estreita, o aparelho vem logo depois do seletor de etapas; as observações, depois */
+@container (max-width: 47.49rem) {
+  .demo--stages .demo__side {
+    order: 1;
+  }
+}
+
 .demo__side {
   display: grid;
   align-content: start;

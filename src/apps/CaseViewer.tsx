@@ -12,9 +12,10 @@ import { picture } from '../lib/images'
 import { Dotted } from '../lib/Dotted'
 import { ChatDemo } from './ChatDemo'
 import { ConsorcioDemo } from './ConsorcioDemo'
+import { FgcDemo } from './FgcDemo'
 import './CaseViewer.css'
 
-const demos = { reinvestimento: ChatDemo, consorcio: ConsorcioDemo }
+const demos = { reinvestimento: ChatDemo, consorcio: ConsorcioDemo, fgc: FgcDemo }
 
 export function CaseViewer({ slug }: { slug: Project['slug'] }) {
   const t = useT()

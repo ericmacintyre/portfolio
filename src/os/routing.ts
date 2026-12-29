@@ -20,6 +20,7 @@ const schedulePath: L = { pt: 'agendar', en: 'schedule' }
 const slugEn: Partial<Record<Project['slug'], string>> = {
   'fluxo-de-reinvestimento': 'reinvestment-flow',
   'criacao-de-consorcio': 'consorcio-flow',
+  'garantia-do-fgc': 'fgc-guarantee-flow',
 }
 
 const pathToApp = Object.fromEntries(

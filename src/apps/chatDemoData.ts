@@ -2,7 +2,8 @@ import type { L } from '../i18n'
 
 // Simulação do fluxo de reinvestimento. As mensagens seguem o fluxo original; o nome da
 // empresa foi retirado e os produtos, taxas, datas e valores são fictícios.
-// Não trocar por dados reais.
+// Não trocar por dados reais. Os emissores se chamam “Fictício” de propósito: nomes inventados
+// podem coincidir com bancos e empresas que existem.
 
 export const ui = {
   lead: { pt: 'Este protótipo é interativo: toque nos botões da conversa, como o cliente faria.', en: 'This prototype is interactive: tap the buttons in the chat, as a customer would.' },
@@ -112,7 +113,7 @@ export type Offer = {
 export const balance = 800_000
 export const offers: Offer[] = [
   {
-    name: { pt: 'CDB BANCO MARÉ S.A. - MAR/2029', en: 'CDB TIDE BANK - MAR/2029' },
+    name: { pt: 'CDB BANCO FICTÍCIO A - MAR/2029', en: 'CDB FICTIONAL BANK A - MAR/2029' },
     rate: { pt: '108% CDI', en: '108% CDI' },
     index: { pt: 'Pós-fixado', en: 'Floating' },
     due: { pt: '12/03/2029', en: '12 Mar 2029' },
@@ -128,7 +129,7 @@ export const offers: Offer[] = [
     cents: { min: 50_000, unit: 10_000 },
   },
   {
-    name: { pt: 'LCI BANCO SERRA ALTA - JUN/2028', en: 'LCI HIGHLAND BANK - JUN/2028' },
+    name: { pt: 'LCI BANCO FICTÍCIO B - JUN/2028', en: 'LCI FICTIONAL BANK B - JUN/2028' },
     rate: { pt: '10%', en: '10%' },
     index: { pt: 'Pré-fixado', en: 'Fixed' },
     due: { pt: '20/06/2028', en: '20 Jun 2028' },
@@ -144,7 +145,7 @@ export const offers: Offer[] = [
     cents: { min: 100_000, unit: 10_000 },
   },
   {
-    name: { pt: 'CRA VALE DO IPÊ - SET/2031', en: 'CRA GREEN VALLEY - SEP/2031' },
+    name: { pt: 'CRA EMPRESA FICTÍCIA C - SET/2031', en: 'CRA FICTIONAL COMPANY C - SEP/2031' },
     rate: { pt: 'IPCA + 6%', en: 'IPCA + 6%' },
     index: { pt: 'Inflação', en: 'Inflation' },
     due: { pt: '15/09/2031', en: '15 Sep 2031' },

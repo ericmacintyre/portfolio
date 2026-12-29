@@ -89,7 +89,7 @@ export function ChatDemo() {
           <div className="chat">
           <ChatBar typing={typing} inert={platform !== null} />
 
-          {platform !== null && <Platform first={platform} onBack={() => setPlatform(null)} onRestart={restart} />}
+          {platform !== null && <Platform offers={offers} first={platform} onBack={() => setPlatform(null)} onRestart={restart} />}
 
           <div className="chat__log" inert={platform !== null} ref={log} role="log" tabIndex={0} aria-label={ui.log[lang]}>
             <p className="chat__day">{ui.today[lang]}</p>
@@ -235,7 +235,7 @@ function Notice() {
   )
 }
 
-function OfferArt({ o }: { o: Offer }) {
+export function OfferArt({ o }: { o: Offer }) {
   const lang = useLang()
   const cells: [L, L][] = [
     [ui.rate, o.rate],
@@ -261,7 +261,7 @@ function OfferArt({ o }: { o: Offer }) {
   )
 }
 
-function Details({ o }: { o: Offer }) {
+export function Details({ o }: { o: Offer }) {
   const lang = useLang()
   const rows: [string, L, L][] = [
     ['🖊️', ui.dName, o.name],

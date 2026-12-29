@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cap, useLang, type Lang, type L } from '../i18n'
-import { balance, offers, ui, type Offer } from './chatDemoData'
+import { balance, ui, type Offer } from './chatDemoData'
 
-// A plataforma, no fim do fluxo de reinvestimento: prateleira → detalhes → valor.
+// A plataforma, no fim dos fluxos de reinvestimento e do FGC: prateleira → detalhes → valor.
 // Recriada sem o nome da empresa. Produtos, taxas, limites, notas e saldo são inventados.
 // Não trocar por dados reais.
 
@@ -24,7 +24,7 @@ function Icon({ d }: { d: string }) {
   )
 }
 
-export function Platform({ first, onBack, onRestart }: { first: number; onBack: () => void; onRestart: () => void }) {
+export function Platform({ offers, first, onBack, onRestart }: { offers: Offer[]; first: number; onBack: () => void; onRestart: () => void }) {
   const [step, setStep] = useState<Step>({ kind: 'shelf' })
   // a prateleira volta na mesma altura em que a pessoa a deixou
   const shelfTop = useRef(0)
@@ -38,6 +38,7 @@ export function Platform({ first, onBack, onRestart }: { first: number; onBack: 
   return (
     <Shelf
       key="shelf"
+      offers={offers}
       first={first}
       top={shelfTop.current}
       onBack={onBack}
@@ -82,7 +83,7 @@ function Screen({ label, title, backLabel, onBack, top = 0, footer, children }: 
   )
 }
 
-function Shelf({ first, top, onBack, onOpen }: { first: number; top: number; onBack: () => void; onOpen: (offer: number, top: number) => void }) {
+function Shelf({ offers, first, top, onBack, onOpen }: { offers: Offer[]; first: number; top: number; onBack: () => void; onOpen: (offer: number, top: number) => void }) {
   const lang = useLang()
   const list = [first, ...offers.map((_, i) => i).filter((i) => i !== first)]
   return (
