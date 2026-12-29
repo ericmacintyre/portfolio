@@ -71,12 +71,24 @@ export function workArea() {
   return { x: 0, y: top, w: vw, h: vh - top - dockReserve() + rem(0.5) }
 }
 
-/** O Sobre com que o site abre: horizontal e baixo, encostado nas pastas. */
+/**
+ * O Sobre com que o site abre: horizontal, quase encostado nos widgets e fora do alinhamento deles,
+ * como uma janela que alguém largou ali. O lugar muda um pouco a cada visita, sem cobrir nada.
+ */
 export function startAbout(): Rect {
   const area = workArea()
+  const left = widgetsEnd()
   const right = area.w - rem(11.25)
-  const w = Math.max(rem(25), Math.min(rem(42), right - widgetsEnd() - rem(1)))
-  return { x: right - w, y: area.y + rem(1.5), w, h: Math.min(rem(28), area.h - rem(3)) }
+  const w = Math.max(rem(25), Math.min(rem(42), right - left))
+  const h = Math.min(rem(28), area.h - rem(3))
+  const slackX = Math.max(0, Math.min(rem(3), right - left - w))
+  const slackY = Math.max(0, area.h - h - rem(1.5))
+  return {
+    x: left + Math.random() * slackX,
+    y: area.y + rem(1.5) + Math.min(slackY, rem(4) + Math.random() * rem(3.5)),
+    w,
+    h,
+  }
 }
 
 /** onde termina a coluna de widgets (as larguras são as do Desktop.css) */
@@ -118,6 +130,16 @@ function clampRect(r: Rect, app: AppId): Rect {
   return { x, y, w, h }
 }
 
+/**
+ * Janela que o site abre ou reposiciona: inteira acima do Dock, para nada clicável ficar atrás dele.
+ * (Arrastar com o mouse continua livre; quem decide ali é a pessoa.)
+ */
+function aboveDock(r: Rect, app: AppId): Rect {
+  const area = workArea()
+  const c = clampRect(r, app)
+  return { ...c, y: Math.max(area.y, Math.min(c.y, area.y + area.h - c.h)) }
+}
+
 export const useWindows = create<State>()((set, get) => ({
   wins: {},
   zTop: 10,
@@ -128,7 +150,7 @@ export const useWindows = create<State>()((set, get) => ({
     const existing = wins[id]
     if (existing) {
       set({
-        wins: { ...wins, [id]: { ...existing, minimized: false, z: zTop + 1 } },
+        wins: { ...wins, [id]: { ...existing, ...(existing.maximized ? {} : aboveDock(existing, app)), minimized: false, z: zTop + 1 } },
         zTop: zTop + 1,
       })
       return id
@@ -155,7 +177,7 @@ export const useWindows = create<State>()((set, get) => ({
       y: Math.round(area.y + Math.max(rem(0.75), (area.h - size.h) / 2 - rem(1.25))) + step,
       ...at,
     }
-    const rect = clampRect(base, app)
+    const rect = aboveDock(base, app)
     set({
       wins: {
         ...wins,
@@ -195,7 +217,7 @@ export const useWindows = create<State>()((set, get) => ({
     const w = wins[id]
     if (!w) return
     if (w.maximized && w.restore) {
-      set({ wins: { ...wins, [id]: { ...w, ...w.restore, maximized: false, restore: undefined } } })
+      set({ wins: { ...wins, [id]: { ...w, ...aboveDock(w.restore, w.app), maximized: false, restore: undefined } } })
       return
     }
     const area = workArea()
@@ -239,7 +261,7 @@ export const useWindows = create<State>()((set, get) => ({
     for (const w of Object.values(wins)) {
       const r = w.maximized
         ? maximizedRect(area)
-        : clampRect(w, w.app)
+        : aboveDock(w, w.app)
       next[w.id] = { ...w, ...r }
     }
     set({ wins: next })
