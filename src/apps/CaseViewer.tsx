@@ -34,7 +34,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
   const galleryStart = viewable.length - p.gallery.length
   // capa quadrada numa janela larga: aparece inteira, com ela mesma desfocada nas laterais
   const fit = !mobile && !p.hero
-  const linkLabel = t(p.link?.kind === 'linkedin' ? 'case.linkedin' : 'case.behance')
+  const linkLabel = t('case.behance')
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: 0 })

@@ -20,7 +20,7 @@ a nostalgia do XP pelo macOS atual.
   "Aplicações."), como nos cases do Behance. Todo case
   segue a ordem dele: ponto de partida → antes → conceito → sistema → aplicações.
   Os redesigns têm **antes/depois**, num comparador arrastável; o Healthy Creatives,
-  marca criada do zero (TCC dele), não tem.
+  marca criada do zero, não tem.
 - Na mesa: widget com nome e disponibilidade, widget do projeto mais recente, as quatro
   pastas de projeto tingidas com a cor de cada marca e a capa aparecendo por dentro.
 
@@ -66,7 +66,7 @@ conteudo/behance/        fonte da verdade do conteúdo (Kozok, Tecinsoles, Raíz
   perfil.json            dados do perfil no Behance
   imagens/               originais (resolução de upload) + avatar + banner
   derivados/             recortes antes/depois de Kozok e Tecinsoles
-conteudo/linkedin/       Healthy Creatives (TCC), do post dele no LinkedIn
+conteudo/linkedin/       Healthy Creatives, do post dele no LinkedIn
   projeto.md             texto integral do post, data, orientação, lista de imagens
   imagens/               as 12 fotos do post
 src/

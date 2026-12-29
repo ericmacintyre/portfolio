@@ -122,7 +122,6 @@ export const strings = {
   'case.copyHex': { pt: 'Copiar {hex}', en: 'Copy {hex}' },
   'case.copied': { pt: '{hex} copiado', en: '{hex} copied' },
   'case.behance': { pt: 'Ver no Behance', en: 'View on Behance' },
-  'case.linkedin': { pt: 'Ver no LinkedIn', en: 'View on LinkedIn' },
   'case.next': { pt: 'Próximo projeto', en: 'Next project' },
   'case.prev': { pt: 'Projeto anterior', en: 'Previous project' },
   'case.prevImage': { pt: 'Imagem anterior', en: 'Previous image' },

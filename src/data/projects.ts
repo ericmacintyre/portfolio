@@ -2,7 +2,7 @@
 // vêm do Behance (conteudo/behance): textos de Kozok e Raízes são os originais
 // do Eric, com revisão de português, e as versões em inglês são tradução. O Tecinsoles não tem texto no
 // Behance, então o texto foi escrito a partir das peças (`draft`).
-// O Healthy Creatives, TCC do Eric, vem de um post dele no LinkedIn
+// O Healthy Creatives, marca autoral do Eric, vem de um post dele no LinkedIn
 // (conteudo/linkedin): o post é em inglês, então aqui o EN segue o post e o PT
 // é tradução. A seção "o sistema." e a paleta saíram das fotos (`draft`).
 
@@ -32,7 +32,7 @@ export type Project = {
   tools: string[]
   fields: L[]
   /** onde o projeto está publicado */
-  link?: { kind: 'behance' | 'linkedin'; url: string }
+  link?: { kind: 'behance'; url: string }
   cover: ProjectImage
   /** versão bem larga da capa, para o topo do case */
   hero?: string
@@ -385,7 +385,7 @@ export const projects: Project[] = [
   {
     slug: 'healthy-creatives',
     name: { pt: 'Healthy Creatives', en: 'Healthy Creatives' },
-    tagline: { pt: 'TCC de design gráfico', en: 'Graphic design thesis' },
+    tagline: { pt: 'Marca e embalagens de suplementos', en: 'Supplement branding and packaging' },
     sector: { pt: 'Suplementos para criativos', en: 'Supplements for creatives' },
     published: '2026-02-12',
     year: 2025,
@@ -398,15 +398,11 @@ export const projects: Project[] = [
       { pt: 'Design de embalagem', en: 'Packaging design' },
       { pt: 'Design gráfico', en: 'Graphic design' },
     ],
-    link: {
-      kind: 'linkedin',
-      url: 'https://www.linkedin.com/posts/eric-macintyre-61863b259_i-have-a-major-milestone-to-share-in-december-ugcPost-7427816587925282816-xKut/',
-    },
     cover: {
-      key: 'healthy-7',
+      key: 'healthy-1',
       alt: {
-        pt: 'Capa: caixa de papelão roxa com "Healthy Creatives" em branco e a ilustração de uma cabeça aberta de onde saem lápis, pincéis e uma lâmpada.',
-        en: 'Cover: a purple mailer box with "Healthy Creatives" in white and a drawing of an open head spilling pencils, brushes and a light bulb.',
+        pt: 'Capa: mão tirando o pote de Bacopa Monnieri de dentro da caixa.',
+        en: 'Cover: a hand lifting the Bacopa Monnieri jar out of its box.',
       },
     },
     teaser: 'healthy-10',
@@ -416,8 +412,8 @@ export const projects: Project[] = [
         heading: { pt: 'O ponto de partida.', en: 'The starting point.' },
         body: [
           {
-            pt: 'Healthy Creatives é o meu trabalho de conclusão de curso em Design Gráfico no Centro Universitário Belas Artes de São Paulo, concluído em dezembro de 2025. O projeto nasceu de uma preocupação real: profissionais criativos lidam todos os dias com estresse, rotina sedentária e falta de foco.',
-            en: 'Healthy Creatives is my Graphic Design thesis project at Centro Universitário Belas Artes de São Paulo, completed in December 2025. The project was born from a real concern: creative professionals deal daily with stress, sedentary routines and lack of focus.',
+            pt: 'Healthy Creatives é uma marca de suplementos feita para quem vive de criar. Ela nasceu de uma preocupação real: profissionais criativos lidam todos os dias com estresse, rotina sedentária e falta de foco.',
+            en: 'Healthy Creatives is a supplement brand made for people who create for a living. It was born from a real concern: creative professionals deal daily with stress, sedentary routines and lack of focus.',
           },
         ],
       },
@@ -479,10 +475,10 @@ export const projects: Project[] = [
         },
       },
       {
-        key: 'healthy-1',
+        key: 'healthy-7',
         alt: {
-          pt: 'Mão tirando o pote de Bacopa Monnieri de dentro da caixa.',
-          en: 'A hand lifting the Bacopa Monnieri jar out of its box.',
+          pt: 'Caixa de papelão roxa com "Healthy Creatives" em branco e a ilustração de uma cabeça aberta de onde saem lápis, pincéis e uma lâmpada.',
+          en: 'A purple mailer box with "Healthy Creatives" in white and a drawing of an open head spilling pencils, brushes and a light bulb.',
         },
       },
       {
@@ -518,15 +514,15 @@ export const projects: Project[] = [
       {
         key: 'healthy-11',
         alt: {
-          pt: 'Estande roxo da apresentação com cartazes, potes, caixas, o kit e a ecobag.',
-          en: 'The purple presentation stand with posters, jars, boxes, the kit and the bag.',
+          pt: 'Estande roxo da marca com cartazes, potes, caixas, o kit e a ecobag.',
+          en: 'The purple brand stand with posters, jars, boxes, the kit and the bag.',
         },
       },
       {
         key: 'healthy-12',
         alt: {
-          pt: 'Eric no estande da apresentação, atrás de um balcão com o kit e um notebook.',
-          en: 'Eric at the presentation stand, behind a counter with the kit and a laptop.',
+          pt: 'Eric no estande da marca, atrás de um balcão com o kit e um notebook.',
+          en: 'Eric at the brand stand, behind a counter with the kit and a laptop.',
         },
       },
     ],
