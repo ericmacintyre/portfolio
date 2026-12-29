@@ -16,9 +16,9 @@ export type Section = { heading: L; body: L[] }
 /** Só dois campos: são as pastas da tela inicial, o filtro de Projetos e a ficha do case */
 export type Area = 'product' | 'identity'
 
-export const areas: Record<Area, { name: L; color: string }> = {
-  product: { name: { pt: 'Product Design', en: 'Product Design' }, color: '#7a3cff' },
-  identity: { name: { pt: 'Identidade visual', en: 'Visual Identity' }, color: '#f5f8e1' },
+export const areas: Record<Area, { name: L; color: string; /** widget do celular */ widget: { cover: string; accent: string; bg: string } }> = {
+  product: { name: { pt: 'Product Design', en: 'Product Design' }, color: '#7a3cff', widget: { cover: 'fgc-capa', accent: '#b99dff', bg: '#7a3cff' } },
+  identity: { name: { pt: 'Identidade visual', en: 'Visual Identity' }, color: '#f5f8e1', widget: { cover: 'healthy-1', accent: '#b99dff', bg: '#7a3cff' } },
 }
 
 export type Project = {

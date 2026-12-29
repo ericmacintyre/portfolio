@@ -8,11 +8,12 @@ import { Wallpaper } from '../os/Wallpaper'
 import { useWindows, topWindow, type AppId } from '../os/windows'
 import { ShellProvider } from '../os/Window'
 import { useReducedMotion } from '../os/settings'
-import { openApp, openContact, openProject, whatsappHref } from '../os/actions'
+import { openApp, openArea, openContact, openProject, whatsappHref } from '../os/actions'
 import { Toasts } from '../os/Desktop'
 import { AppContent, windowTitle, appMeta } from '../apps/registry'
-import { AppIcon, FolderIcon, type IconName } from '../brand/icons'
-import { projects } from '../data/projects'
+import { AppIcon, type IconName } from '../brand/icons'
+import { areaList, projects } from '../data/projects'
+import { Pic } from '../lib/Pic'
 import { profile } from '../data/profile'
 import { useT, useLang } from '../i18n'
 import './Phone.css'
@@ -25,20 +26,18 @@ function rememberTap(e: React.MouseEvent) {
 
 type Tile =
   | { kind: 'app'; app: AppId; icon: IconName }
-  | { kind: 'project'; slug: (typeof projects)[number]['slug'] }
   | { kind: 'link'; href: string; icon: IconName; label: string }
 
-// A grade fecha fileiras inteiras: o widget "mais recente" (2×2) ao lado dos
-// quatro projetos, e embaixo os apps com as redes juntas numa pasta, como no iOS.
-const grid: Tile[] = [
-  ...projects.map((p) => ({ kind: 'project' as const, slug: p.slug })),
-  { kind: 'link', href: profile.contact.linkedin, icon: 'linkedin', label: 'LinkedIn' },
-  { kind: 'app', app: 'messages', icon: 'messages' },
+// Grade de iPhone: 4 colunas, widgets pequenos de 2×2 e 4 apps no Dock. Os widgets dos dois
+// campos ocupam as duas primeiras fileiras; nas outras duas, o dos protótipos e quatro apps.
+const apps: Tile[] = [
+  { kind: 'app', app: 'about', icon: 'about' },
   { kind: 'app', app: 'notes', icon: 'notes' },
   { kind: 'app', app: 'trash', icon: 'trash' },
 ]
 
 const social: Extract<Tile, { kind: 'link' }>[] = [
+  { kind: 'link', href: profile.contact.linkedin, icon: 'linkedin', label: 'LinkedIn' },
   { kind: 'link', href: profile.contact.behance, icon: 'behance', label: 'Behance' },
   { kind: 'link', href: profile.contact.instagram, icon: 'instagram', label: 'Instagram' },
 ]
@@ -163,6 +162,11 @@ function HomeScreen() {
         </section>
 
         <ul className="home__grid">
+          {areaList.map((a) => (
+            <li key={a.key} className="home__feature">
+              <AreaWidget area={a} />
+            </li>
+          ))}
           <li className="home__feature">
             <WidgetStack
               className="pwidget pwidget--latest"
@@ -174,14 +178,14 @@ function HomeScreen() {
               }}
             />
           </li>
-          {grid.map((tile, i) => (
+          <li>
+            <SocialFolder />
+          </li>
+          {apps.map((tile, i) => (
             <li key={i}>
               <TileButton tile={tile} />
             </li>
           ))}
-          <li>
-            <SocialFolder />
-          </li>
         </ul>
       </div>
 
@@ -193,8 +197,7 @@ function HomeScreen() {
           <AppIcon name="whatsapp" size={64} />
         </a>
         <TileButton tile={{ kind: 'app', app: 'contact', icon: 'contact' }} bare />
-        <TileButton tile={{ kind: 'app', app: 'projects', icon: 'projects' }} bare />
-        <TileButton tile={{ kind: 'app', app: 'about', icon: 'about' }} bare />
+        <TileButton tile={{ kind: 'app', app: 'projects', icon: 'files' }} bare />
       </nav>
     </>
   )
@@ -211,26 +214,6 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
         {!bare && <span className="tile__label">{tile.label}</span>}
       </a>
     )
-
-  if (tile.kind === 'project') {
-    const p = projects.find((x) => x.slug === tile.slug)!
-    return (
-      <button
-        ref={ref}
-        type="button"
-        className="tile"
-        onClick={(e) => {
-          rememberTap(e)
-          openProject(p.slug)
-        }}
-      >
-        <span className="tile__folder">
-          <FolderIcon accent={p.accent} cover={p.cover.key} size={64} />
-        </span>
-        <span className="tile__label">{t(p.short ?? p.name)}</span>
-      </button>
-    )
-  }
 
   const label = t(appMeta[tile.app].title)
   return (
@@ -250,7 +233,36 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
   )
 }
 
-/** Pasta "Redes": toca e abre por cima da tela inicial, como uma pasta do iOS. */
+/** Widget pequeno (2×2) de um campo: a capa de um projeto e o nome; abre Projetos já filtrado. */
+function AreaWidget({ area }: { area: (typeof areaList)[number] }) {
+  const t = useT()
+  return (
+    <div className="pwidget pwidget--latest pwidget--area">
+      <button
+        type="button"
+        className="stack__item"
+        style={{ ['--w-accent' as string]: area.widget.accent, ['--w-bg' as string]: area.widget.bg }}
+        onClick={(e) => {
+          rememberTap(e)
+          openArea(area.key)
+        }}
+      >
+        <span className="stack__pic">
+          <Pic k={area.widget.cover} alt="" sizes="(min-width: 37.5em) 375px, 240px" />
+        </span>
+        <span className="stack__label">
+          <small>{t('desk.count', { n: area.count })}</small>
+          <strong>
+            {t(area.name)}
+            <span>.</span>
+          </strong>
+        </span>
+      </button>
+    </div>
+  )
+}
+
+/** Pasta "Redes sociais": toca e abre por cima da tela inicial, como uma pasta do iOS. */
 function SocialFolder() {
   const t = useT()
   const reduced = useReducedMotion()

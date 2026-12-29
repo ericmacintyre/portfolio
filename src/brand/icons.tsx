@@ -5,6 +5,7 @@ import { localKey, picture } from '../lib/images'
 
 export type IconName =
   | 'projects'
+  | 'files'
   | 'about'
   | 'contact'
   | 'messages'
@@ -107,6 +108,14 @@ function Squircle({ from, to, children, border = 'rgba(0,0,0,.18)' }: { from: st
 function Art({ name }: { name: IconName }) {
   const src = pngIcon[name]
   if (src) return <ImageSquircle src={src} />
+  // no celular, Projetos é uma pasta azul em fundo branco, como o app de arquivos do iPhone
+  if (name === 'files')
+    return (
+      <Squircle from="#ffffff" to="#f1f3f7">
+        <path d="M17 33a6 6 0 0 1 6-6h17c1.8 0 3.400.7 4.700 1.900l3.300 3.100h29a6 6 0 0 1 6 6v30H17Z" fill="#1c86e8" />
+        <path d="M17 43a5 5 0 0 1 5-5h56a5 5 0 0 1 5 5v25a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6Z" fill="#4db4ff" />
+      </Squircle>
+    )
   return (
     <Squircle from="#72f07f" to="#12b134">
       <path d="M37.5 24c2 0 3.6 1.3 4.2 3.2l3 9.6c.5 1.7 0 3.5-1.3 4.7l-4.6 4.2c2.8 6 7.6 10.8 13.6 13.6l4.2-4.6c1.2-1.3 3-1.8 4.7-1.3l9.6 3c1.9.6 3.2 2.3 3.2 4.3V70c0 3.4-2.9 6.2-6.3 6-24.8-1.5-44.6-21.3-46.1-46.1-.2-3.4 2.6-6.3 6-6.3Z" fill="#fff" />

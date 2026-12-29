@@ -85,6 +85,7 @@ export const strings = {
 
   // finder
   'finder.all': { pt: 'Todos os projetos', en: 'All projects' },
+  'finder.allShort': { pt: 'Todos', en: 'All' },
   'finder.favourites': { pt: 'Favoritos', en: 'Favorites' },
   'finder.fields': { pt: 'Campos', en: 'Fields' },
   'finder.tools': { pt: 'Ferramentas', en: 'Tools' },
@@ -269,7 +270,7 @@ export const strings = {
   // mobile
   'mobile.home': { pt: 'Início', en: 'Home' },
   'mobile.back': { pt: 'Voltar', en: 'Back' },
-  'mobile.social': { pt: 'Redes', en: 'Social' },
+  'mobile.social': { pt: 'Redes sociais', en: 'Social' },
   'mobile.closeFolder': { pt: 'Fechar pasta', en: 'Close folder' },
 
   // boot

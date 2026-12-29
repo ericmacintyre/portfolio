@@ -107,6 +107,13 @@
   overflow: hidden;
   padding: 0;
   text-align: left;
+  /* widget pequeno do iPhone: quadrado */
+  aspect-ratio: 1;
+}
+
+.pwidget--area .stack__item {
+  position: absolute;
+  inset: 0;
 }
 
 .pwidget--latest .stack__label {
@@ -131,7 +138,6 @@
 
 /* ícones medem uma fração da célula, com um teto para o tablet */
 .tile .app-icon,
-.tile__folder,
 .tile__stack {
   width: min(76%, 4.25rem);
 }
@@ -143,29 +149,17 @@
 }
 
 .tile:active .app-icon,
-.tile:active .tile__folder,
 .tile:active .tile__stack {
   transform: scale(0.9);
   filter: brightness(0.8);
 }
 
-.tile__folder,
 .tile__stack {
   aspect-ratio: 1;
   border-radius: 23%;
   background: var(--glass-strong);
   box-shadow: 0 0 0 0.5px var(--hairline), 0 4px 10px rgba(0, 0, 0, 0.2);
   transition: transform 0.2s var(--ease-out);
-}
-
-.tile__folder {
-  display: grid;
-  place-items: center;
-}
-
-.tile__folder .folder-icon {
-  width: 78%;
-  height: auto;
 }
 
 /* pasta: miniaturas dos ícones numa grade 2×2, como no iOS */
@@ -202,7 +196,7 @@
 .home__dock {
   flex: none;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.375rem;
   width: calc(100% - 1.25rem);
   max-width: 32.5rem;
@@ -302,6 +296,10 @@
     row-gap: 0.75rem;
   }
 
+  .pwidget--latest .stack__label strong {
+    font-size: var(--fs-15);
+  }
+
   .home__dock {
     max-width: 24rem;
     padding: 0.5rem 0.75rem;
@@ -322,7 +320,6 @@
   }
 
   .tile .app-icon,
-  .tile__folder,
   .tile__stack {
     width: min(64%, 5.5rem);
   }
@@ -341,6 +338,10 @@
 
   .pwidget--latest .stack__label strong {
     font-size: var(--fs-20);
+  }
+
+  .pwidget--latest {
+    aspect-ratio: 6 / 5;
   }
 
   .home__dock {
@@ -542,7 +543,6 @@
 
   /* 1.25rem = o respiro e a linha do nome */
   .home__grid .tile .app-icon,
-  .home__grid .tile__folder,
   .home__grid .tile__stack {
     width: min(76cqw, 4.25rem, 100cqh - 1.25rem);
   }
@@ -559,6 +559,11 @@
 
   .home__feature {
     min-height: 0;
+  }
+
+  /* aqui a altura vem das fileiras da grade */
+  .pwidget--latest {
+    aspect-ratio: auto;
   }
 }
 

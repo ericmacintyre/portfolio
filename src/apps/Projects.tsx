@@ -80,7 +80,7 @@ export function Projects() {
   const sidebar = (
     <nav className={mobile ? 'finder-chips' : 'sidebar'} aria-label={t('app.projects')} data-drag={mobile ? undefined : true}>
       {!mobile && <p className="sidebar__label">{t('finder.favourites')}</p>}
-      <FilterItem mobile={mobile} current={isSel({ kind: 'all' })} onClick={() => setFilter({ kind: 'all' })} label={t('finder.all')} count={projects.length} icon="folder" />
+      <FilterItem mobile={mobile} current={isSel({ kind: 'all' })} onClick={() => setFilter({ kind: 'all' })} label={t(mobile ? 'finder.allShort' : 'finder.all')} count={projects.length} icon="folder" />
       {!mobile && <p className="sidebar__label">{t('finder.fields')}</p>}
       {areaList.map(({ key, name, count }) => (
         <FilterItem
