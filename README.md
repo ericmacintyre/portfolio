@@ -68,7 +68,7 @@ conteudo/behance/        fonte da verdade do conteúdo (Kozok, Tecinsoles, Raíz
   derivados/             recortes antes/depois de Kozok e Tecinsoles
 conteudo/linkedin/       Healthy Creatives, do post dele no LinkedIn
   projeto.md             texto integral do post, data, orientação, lista de imagens
-  imagens/               as 12 fotos do post
+  imagens/               11 das 12 fotos do post
 src/
   data/                  profile.ts · projects.ts · notes.ts — todo o conteúdo do site
   i18n/                  strings de interface PT/EN

@@ -60,4 +60,3 @@ versão de 1280 px no visualizador do post.
 | healthy-9.jpg | 1023×1536 | ecobag segurada pelas alças |
 | healthy-10.jpg * | 800×533 | detalhe da estampa da ecobag |
 | healthy-11.jpg | 1080×810 | estande roxo da apresentação |
-| healthy-12.jpg | 1152×1536 | Eric no estande |

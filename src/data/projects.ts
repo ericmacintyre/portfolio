@@ -405,6 +405,7 @@ export const projects: Project[] = [
         en: 'Cover: a hand lifting the Bacopa Monnieri jar out of its box.',
       },
     },
+    hero: 'healthy-larga', // a capa com a parede estendida para a direita
     teaser: 'healthy-10',
     draft: true, // TODO(Eric): seção "o sistema." e paleta escritas a partir das fotos; revisar.
     sections: [
@@ -516,13 +517,6 @@ export const projects: Project[] = [
         alt: {
           pt: 'Estande roxo da marca com cartazes, potes, caixas, o kit e a ecobag.',
           en: 'The purple brand stand with posters, jars, boxes, the kit and the bag.',
-        },
-      },
-      {
-        key: 'healthy-12',
-        alt: {
-          pt: 'Eric no estande da marca, atrás de um balcão com o kit e um notebook.',
-          en: 'Eric at the brand stand, behind a counter with the kit and a laptop.',
         },
       },
     ],
