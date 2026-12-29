@@ -127,12 +127,16 @@ export const projects: Project[] = [
         heading: { pt: 'Meu papel.', en: 'My role.' },
         body: [
           {
-            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
-            en: 'I structured the journey, designed the screens, wrote the messages and handed the flow over to the development team.',
+            pt: 'No WhatsApp, estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
+            en: 'On WhatsApp, I structured the journey, designed the screens, wrote the messages and handed the flow over to the development team.',
           },
           {
             pt: 'Também criei o sistema de imagens e planejei a API que gera os cartões: um só layout, com os dados de cada renda fixa como variáveis.',
             en: 'I also created the image system and planned the API that generates the cards: a single layout, with each fixed-income product’s data as variables.',
+          },
+          {
+            pt: 'No aplicativo, o trabalho foi em equipe: participei da experiência de investimento com o meu time, e não fui o único responsável. Mostro essa etapa, recriada com dados fictícios, porque ela completa a jornada do cliente.',
+            en: 'The app was a team effort: I worked on the investment experience together with my team and was not the only one responsible. I show that step, recreated with fictional data, because it completes the customer’s journey.',
           },
         ],
       },
