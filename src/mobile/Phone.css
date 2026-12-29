@@ -112,7 +112,7 @@
 
 /* sete projetos: as bolinhas ficam mais juntas, para caber na altura */
 .pwidget--latest .stack__dots button {
-  height: 1.125rem;
+  height: 0.8125rem;
 }
 
 .pwidget--latest .stack__label {
@@ -136,8 +136,7 @@
 }
 
 /* ícones medem uma fração da célula, com um teto para o tablet */
-.tile .app-icon,
-.tile__stack {
+.tile .app-icon {
   width: min(76%, 4.25rem);
 }
 
@@ -147,32 +146,9 @@
   transition: transform 0.2s var(--ease-out), filter 0.2s;
 }
 
-.tile:active .app-icon,
-.tile:active .tile__stack {
+.tile:active .app-icon {
   transform: scale(0.9);
   filter: brightness(0.8);
-}
-
-.tile__stack {
-  aspect-ratio: 1;
-  border-radius: 23%;
-  background: var(--glass-strong);
-  box-shadow: 0 0 0 0.5px var(--hairline), 0 4px 10px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s var(--ease-out);
-}
-
-/* pasta: miniaturas dos ícones numa grade 2×2, como no iOS */
-.tile__stack {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-content: start;
-  gap: 9%;
-  padding: 16%;
-}
-
-.tile__stack .app-icon {
-  width: 100%;
-  filter: none;
 }
 
 .tile__label {
@@ -209,51 +185,6 @@
 
 .home__dock .app-icon {
   width: min(88%, 4rem);
-}
-
-/* ---------- pasta aberta ---------- */
-.folder {
-  position: fixed;
-  inset: 0;
-  z-index: 2500;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem;
-  background: color-mix(in srgb, var(--desk) 45%, transparent);
-  backdrop-filter: blur(24px) saturate(1.4);
-}
-
-.folder__panel {
-  width: min(82vw, 22rem);
-  padding: 1.25rem 1rem 1.5rem;
-  border-radius: 2rem;
-  background: var(--glass);
-  box-shadow: var(--glass-shine), 0 0 0 0.5px var(--hairline), var(--shadow-float);
-}
-
-.folder__title {
-  margin-bottom: 1.25rem;
-  font-family: var(--font-display);
-  font-size: var(--fs-28);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  text-align: center;
-}
-
-.folder__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.folder__close {
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
-  border-radius: 100vmax;
-  font-size: var(--fs-15);
-  color: var(--text-2);
 }
 
 /* ---------- celular deitado: widget à esquerda, ícones à direita ---------- */
@@ -327,8 +258,7 @@
     padding-inline: 2.5rem;
   }
 
-  .tile .app-icon,
-  .tile__stack {
+  .tile .app-icon {
     width: min(64%, 5.5rem);
   }
 
@@ -511,8 +441,8 @@
 }
 
 /* ---------- celular em pé: a tela inicial cabe inteira, sem rolar ----------
-   A apresentação fica com a altura dela e a grade divide o que sobra em três
-   fileiras iguais. Cada ícone mede o menor valor entre a largura da célula, a
+   A apresentação fica com a altura dela e a grade divide o que sobra em quatro
+   fileiras (as dos ícones um pouco mais altas). Cada ícone mede o menor valor entre a largura da célula, a
    altura da fileira e o teto. Só rola se a tela for baixa demais para o toque. */
 @media (max-width: 37.49em) and (orientation: portrait) {
   .home__scroll {
@@ -528,7 +458,7 @@
 
   .home__scroll > .home__grid {
     flex: 1 0 auto;
-    grid-template-rows: repeat(3, minmax(3.75rem, 1fr));
+    grid-template-rows: repeat(2, minmax(3.5rem, 1fr)) repeat(2, minmax(4rem, 1.2fr));
     row-gap: clamp(0.5rem, 1.6dvh, 1.5rem);
     max-height: 34rem;
     margin-block: auto;
@@ -549,13 +479,8 @@
   }
 
   /* 1.25rem = o respiro e a linha do nome */
-  .home__grid .tile .app-icon,
-  .home__grid .tile__stack {
+  .home__grid .tile .app-icon {
     width: min(76cqw, 4.25rem, 100cqh - 1.75rem);
-  }
-
-  .home__grid .tile__stack .app-icon {
-    width: 100%;
   }
 
   .home__grid .tile__label {

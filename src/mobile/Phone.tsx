@@ -1,7 +1,6 @@
 import { WidgetStack } from '../os/WidgetStack'
 import { Lockup } from '../brand/Wordmark'
 import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { LangSwitch } from '../os/LangSwitch'
 import { Wallpaper } from '../os/Wallpaper'
@@ -29,10 +28,13 @@ type Tile =
 
 // Grade de iPhone: 4 colunas, um widget médio (4×2) que passa por todos os projetos e,
 // embaixo, os apps; 4 apps ficam fixos no Dock.
-const social: Extract<Tile, { kind: 'link' }>[] = [
+const tiles: Tile[] = [
+  { kind: 'app', app: 'projects', icon: 'files' },
+  { kind: 'app', app: 'about', icon: 'about' },
   { kind: 'link', href: profile.contact.linkedin, icon: 'linkedin', label: 'LinkedIn' },
-  { kind: 'link', href: profile.contact.behance, icon: 'behance', label: 'Behance' },
   { kind: 'link', href: profile.contact.instagram, icon: 'instagram', label: 'Instagram' },
+  { kind: 'link', href: profile.contact.behance, icon: 'behance', label: 'Behance' },
+  { kind: 'app', app: 'trash', icon: 'trash' },
 ]
 
 export function Phone() {
@@ -166,18 +168,11 @@ function HomeScreen() {
               }}
             />
           </li>
-          <li>
-            <TileButton tile={{ kind: 'app', app: 'projects', icon: 'files' }} />
-          </li>
-          <li>
-            <TileButton tile={{ kind: 'app', app: 'about', icon: 'about' }} />
-          </li>
-          <li>
-            <SocialFolder />
-          </li>
-          <li>
-            <TileButton tile={{ kind: 'app', app: 'trash', icon: 'trash' }} />
-          </li>
+          {tiles.map((tile, i) => (
+            <li key={i}>
+              <TileButton tile={tile} />
+            </li>
+          ))}
         </ul>
       </div>
 
@@ -223,79 +218,5 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
       <AppIcon name={tile.icon} size={64} />
       {!bare && <span className="tile__label">{label}</span>}
     </button>
-  )
-}
-
-/** Pasta "Redes sociais": toca e abre por cima da tela inicial, como uma pasta do iOS. */
-function SocialFolder() {
-  const t = useT()
-  const reduced = useReducedMotion()
-  const [open, setOpen] = useState(false)
-  const opener = useRef<HTMLButtonElement>(null)
-  const label = t('mobile.social')
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      e.stopPropagation()
-      setOpen(false)
-    }
-    window.addEventListener('keydown', onKey, true)
-    return () => {
-      window.removeEventListener('keydown', onKey, true)
-      opener.current?.focus()
-    }
-  }, [open])
-
-  return (
-    <>
-      <button ref={opener} type="button" className="tile" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
-        <span className="tile__stack" aria-hidden="true">
-          {social.map((l) => (
-            <AppIcon key={l.icon} name={l.icon} size={20} />
-          ))}
-        </span>
-        <span className="tile__label">{label}</span>
-      </button>
-      {createPortal(
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              className="folder"
-              role="dialog"
-              aria-modal="true"
-              aria-label={label}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
-            >
-              <motion.div
-                className="folder__panel"
-                initial={reduced ? false : { scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={reduced ? { opacity: 0 } : { scale: 0.8, opacity: 0 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <p className="folder__title">{label}</p>
-                <ul className="folder__grid">
-                  {social.map((l) => (
-                    <li key={l.icon}>
-                      <TileButton tile={l} />
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-              <button type="button" className="folder__close" autoFocus onClick={() => setOpen(false)}>
-                {t('mobile.closeFolder')}
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>,
-        document.body,
-      )}
-    </>
   )
 }

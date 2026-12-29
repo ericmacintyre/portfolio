@@ -271,8 +271,6 @@ export const strings = {
   'mobile.home': { pt: 'Início', en: 'Home' },
   'mobile.back': { pt: 'Voltar', en: 'Back' },
   'mobile.trash': { pt: 'Lixeira de projetos', en: 'Project trash' },
-  'mobile.social': { pt: 'Redes sociais', en: 'Social' },
-  'mobile.closeFolder': { pt: 'Fechar pasta', en: 'Close folder' },
 
   // boot
   'boot.label': { pt: 'Iniciando o Mac do Eric', en: 'Starting Eric’s Mac' },
