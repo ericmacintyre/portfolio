@@ -4,13 +4,13 @@ import { useReducedMotion } from '../os/settings'
 import { Carousel } from './Carousel'
 import { IPhone } from './IPhone'
 import { Platform } from './Platform'
-import { offers, ui, type Offer } from './chatDemoData'
+import { glossary, offers, ui, type Offer } from './chatDemoData'
 import { broker, ChatBar, DemoStage, Reply, Time, Typing, useFollow } from './chat'
 
 const notes: L[] = [
   { pt: 'O aviso explica o que aconteceu antes de oferecer qualquer coisa.', en: 'The notice explains what happened before offering anything.' },
   { pt: 'Os cartões mostram os mesmos dados no mesmo lugar, para comparar rápido.', en: 'Cards show the same data in the same place, for quick comparison.' },
-  { pt: 'Em cada etapa dá para avançar ou recusar, sempre com um toque.', en: 'At every step customers can move on or decline, always with one tap.' },
+  { pt: 'Na conversa, dá para avançar ou recusar com um toque. Só o valor, no fim, é digitado.', en: 'In the chat, customers move on or decline with one tap. Only the amount, at the end, is typed.' },
   { pt: '“Investir agora” leva à plataforma: as condições do produto aparecem antes do valor.', en: '“Invest now” leads to the platform: the product’s conditions come before the amount.' },
 ]
 
@@ -84,7 +84,7 @@ export function ChatDemo() {
   )
 
   return (
-    <DemoStage lead={ui.lead} notes={notes} notice={ui.notice} onRestart={restart}>
+    <DemoStage lead={ui.lead} notes={notes} notice={ui.notice} glossary={glossary} onRestart={restart}>
         <IPhone>
           <div className="chat">
           <ChatBar typing={typing} inert={platform !== null} />

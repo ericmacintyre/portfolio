@@ -629,3 +629,30 @@
   padding-top: 5rem;
   background: var(--case-cover);
 }
+
+/* capa quadrada em janela larga: inteira no centro, desfocada atrás */
+.case__cover--fit {
+  position: relative;
+  height: 62cqh;
+  max-height: none;
+}
+
+.case__cover--fit .pic {
+  position: absolute;
+  inset: 0;
+}
+
+.case__cover--fit img {
+  object-fit: contain;
+}
+
+.case__cover--fit .case__cover-bg img {
+  object-fit: cover;
+  scale: 1.2;
+  filter: blur(2.5rem) brightness(0.55);
+}
+
+/* no celular a capa começa abaixo da barra de vidro, para não perder o topo */
+.case--mobile:not(.case--demo) .case__cover {
+  padding-top: 5.75rem;
+}

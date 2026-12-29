@@ -1258,3 +1258,52 @@
     animation: none;
   }
 }
+
+/* ---------- termos do mercado, ao lado do aparelho ---------- */
+.demo__terms {
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.demo__terms summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  font-size: var(--fs-13);
+  font-weight: 600;
+  list-style: none;
+}
+
+.demo__terms summary::-webkit-details-marker {
+  display: none;
+}
+
+.demo__terms summary::after {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  margin-right: 0.25rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+
+.demo__terms[open] summary::after {
+  rotate: 225deg;
+}
+
+.demo__terms dl {
+  display: grid;
+  gap: 0.625rem;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+}
+
+.demo__terms dt {
+  font-weight: 600;
+}
+
+.demo__terms dd {
+  color: var(--text-2);
+}

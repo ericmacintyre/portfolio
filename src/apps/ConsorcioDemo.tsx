@@ -19,8 +19,8 @@ const ui = {
     en: 'This prototype is interactive: choose what to buy, type any amount and tap the offers, as a customer would.',
   },
   notice: {
-    pt: 'Isto é uma simulação: nada aqui é real. O projeto existe, mas nomes, valores, prazos e parcelas foram ocultados ou inventados. Não é oferta de consórcio.',
-    en: 'This is a simulation: nothing here is real. The project exists, but names, amounts, terms and installments were hidden or made up. Not a purchase plan offer.',
+    pt: 'O projeto é real; os dados são fictícios. Os nomes foram ocultados, e valores, prazos e parcelas foram inventados. Não é oferta de consórcio.',
+    en: 'The project is real; the data is fictional. Names are hidden, and amounts, terms and installments are made up. Not a purchase plan offer.',
   },
   today: { pt: 'Hoje', en: 'Today' },
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
@@ -44,6 +44,22 @@ const ui = {
   again: { pt: 'Simular outro valor', en: 'Try another amount' },
   end: { pt: 'A simulação termina aqui', en: 'The simulation ends here' },
 } satisfies Record<string, L>
+
+/** Termos do consórcio que aparecem no protótipo. */
+const glossary: [L, L][] = [
+  [
+    { pt: 'Consórcio', en: 'Consórcio' },
+    { pt: 'Grupo de pessoas que paga parcelas mensais. Todo mês, alguém recebe o crédito, por sorteio ou lance.', en: 'A group of people paying monthly installments. Each month someone receives the credit, by draw or by bid.' },
+  ],
+  [
+    { pt: 'Carta de crédito', en: 'Credit' },
+    { pt: 'O valor que a pessoa recebe para comprar o bem.', en: 'The amount a person receives to buy the property or vehicle.' },
+  ],
+  [
+    { pt: 'Parcela reduzida', en: 'Reduced installment' },
+    { pt: 'Parcela menor até receber o crédito. Depois, a diferença entra nas seguintes.', en: 'A smaller payment until the credit is received. The difference is added to later payments.' },
+  ],
+]
 
 const notes: L[] = [
   { pt: 'O bem é escolhido em uma lista pronta; só o valor é digitado.', en: 'Customers choose what to buy from a ready-made list; only the amount is typed.' },
@@ -291,7 +307,7 @@ export function ConsorcioDemo() {
   const writing = !typing && (phase === 'value' || phase === 'human')
 
   return (
-    <DemoStage lead={ui.lead} notes={notes} notice={ui.notice} onRestart={restart}>
+    <DemoStage lead={ui.lead} notes={notes} notice={ui.notice} glossary={glossary} onRestart={restart}>
       <IPhone>
         <div className="chat">
           <ChatBar typing={typing} inert={sheet} />

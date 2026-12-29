@@ -196,9 +196,12 @@
   font-size: var(--fs-12);
   font-weight: 500;
   text-align: center;
+  /* nomes longos quebram em duas linhas em vez de sumir em reticências */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
@@ -406,7 +409,7 @@
 
 .screen__title {
   margin-bottom: 1rem;
-  max-width: 45%;
+  max-width: 52%;
   font-size: var(--fs-17);
   font-weight: 650;
   white-space: nowrap;
@@ -493,5 +496,18 @@
   .pwidget__cta {
     padding-inline: 0.75rem;
     font-size: var(--fs-13);
+  }
+}
+
+@media (max-width: 24em) {
+  .tile__label {
+    font-size: var(--fs-11);
+    max-width: none;
+    margin-inline: -0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .screen__title {
+    font-size: 1rem;
   }
 }

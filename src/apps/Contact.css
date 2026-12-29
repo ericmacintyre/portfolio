@@ -229,3 +229,29 @@
   min-height: 3rem;
   font-size: var(--fs-15);
 }
+
+/* no celular o endereço inteiro importa mais que o nome */
+.mail--mobile .mail__pill {
+  display: none;
+}
+
+.mail--mobile .mail__addr {
+  color: var(--text);
+}
+
+@media (max-width: 22em) {
+  .mail--mobile .mail__addr {
+    flex: none;
+    font-size: var(--fs-13);
+    overflow: visible;
+  }
+
+  .mail--mobile .mail__field:has(.mail__addr) .mail__label {
+    width: auto;
+    min-width: 0;
+  }
+
+  .mail--mobile .mail__to {
+    overflow: visible;
+  }
+}

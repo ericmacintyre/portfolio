@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { projects, type Project } from '../data/projects'
-import { useT, useLang, formatDate, type L } from '../i18n'
+import { projects, type Project, yearOf } from '../data/projects'
+import { useT, useLang, type L } from '../i18n'
 import { useShell } from '../os/Window'
 import { openProject } from '../os/actions'
 import { Pic } from '../lib/Pic'
@@ -158,7 +158,7 @@ export function Projects() {
                   </span>
                   <span className="finder__name">{p.name[lang]}</span>
                   <span className="finder__meta">
-                    {p.tagline[lang]} · {formatDate(p.published, lang, { year: 'numeric' })}
+                    {p.tagline[lang]} · {yearOf(p)}
                   </span>
                 </button>
               </li>
@@ -184,7 +184,7 @@ export function Projects() {
                       </button>
                     </td>
                     <td>{p.tagline[lang]}</td>
-                    <td>{formatDate(p.published, lang, { day: 'numeric', month: 'short', year: 'numeric' })}</td>
+                    <td>{yearOf(p)}</td>
                   </tr>
                 ))}
               </tbody>

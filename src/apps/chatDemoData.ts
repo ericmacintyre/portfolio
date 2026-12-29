@@ -11,8 +11,8 @@ export const ui = {
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
   offersLabel: { pt: 'Opções de investimento', en: 'Investment options' },
   notice: {
-    pt: 'Isto é uma simulação: nada aqui é real. O projeto existe, mas nomes, produtos, taxas, datas e valores foram ocultados ou inventados. Não é oferta de investimento.',
-    en: 'This is a simulation: nothing here is real. The project exists, but names, products, rates, dates and amounts were hidden or made up. Not an investment offer.',
+    pt: 'O projeto é real; os dados são fictícios. O nome da empresa foi ocultado, e produtos, taxas, datas e valores foram inventados. Não é oferta de investimento.',
+    en: 'The project is real; the data is fictional. The company’s name is hidden, and products, rates, dates and amounts are made up. Not an investment offer.',
   },
   matured: { pt: 'SUA RENDA FIXA VENCEU!', en: 'YOUR FIXED INCOME HAS MATURED!' },
   yes: { pt: 'Sim, por favor', en: 'Yes, please' },
@@ -179,4 +179,14 @@ export const offers: Offer[] = [
     fgc: false,
     cents: { min: 200_000, unit: 100_000 },
   },
+]
+
+/** Termos do mercado brasileiro que aparecem no protótipo. */
+export const glossary: [string, L][] = [
+  ['CDB', { pt: 'Título emitido por um banco: você empresta dinheiro a ele e recebe juros.', en: 'A certificate of deposit: you lend money to a bank and earn interest.' }],
+  ['LCI', { pt: 'Título de banco ligado ao crédito imobiliário, isento de imposto de renda para pessoas físicas.', en: 'A bank note backed by real-estate loans, income-tax free for individuals.' }],
+  ['CRA', { pt: 'Título ligado a dívidas do agronegócio, também isento de imposto de renda para pessoas físicas. Não tem proteção do FGC.', en: 'A security backed by agribusiness debt, also income-tax free for individuals. Not covered by the FGC.' }],
+  ['CDI', { pt: 'Taxa de referência da renda fixa. “108% CDI” rende 1,08 vez essa taxa.', en: 'Brazil’s benchmark rate for fixed income. “108% CDI” pays 1.08 times that rate.' }],
+  ['IPCA', { pt: 'Índice oficial de inflação do Brasil. “IPCA + 6%” rende a inflação mais 6% ao ano.', en: 'Brazil’s official inflation index. “IPCA + 6%” pays inflation plus 6% a year.' }],
+  ['FGC', { pt: 'Fundo que devolve o dinheiro, até um limite, se o banco quebrar.', en: 'The fund that pays savers back, up to a limit, if a bank fails.' }],
 ]

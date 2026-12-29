@@ -19,7 +19,7 @@ const appPaths: Partial<Record<AppId, L>> = {
 const schedulePath: L = { pt: 'agendar', en: 'schedule' }
 const slugEn: Partial<Record<Project['slug'], string>> = {
   'fluxo-de-reinvestimento': 'reinvestment-flow',
-  'criacao-de-consorcio': 'purchase-plan-creation',
+  'criacao-de-consorcio': 'consorcio-flow',
 }
 
 const pathToApp = Object.fromEntries(
@@ -32,6 +32,7 @@ const pathToApp = Object.fromEntries(
 const oldPaths: Record<string, Project['slug']> = {
   'fluxo-de-criacao-de-consorcio': 'criacao-de-consorcio',
   'purchase-plan-flow': 'criacao-de-consorcio',
+  'purchase-plan-creation': 'criacao-de-consorcio',
 }
 const pathToSlug = {
   ...oldPaths,

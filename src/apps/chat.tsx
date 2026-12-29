@@ -2,6 +2,7 @@ import { Fragment, useEffect, type ReactNode, type RefObject } from 'react'
 import { useLang, type L } from '../i18n'
 import { useReducedMotion } from '../os/settings'
 import { Dotted } from '../lib/Dotted'
+import { useShell } from '../os/Window'
 import './ChatDemo.css'
 
 // Peças comuns dos protótipos de conversa no WhatsApp. Todo protótipo novo parte daqui, para
@@ -11,6 +12,7 @@ export const broker: L = { pt: 'Corretora de investimentos', en: 'Investment bro
 
 const ui = {
   title: { pt: 'Teste o fluxo.', en: 'Try the flow.' },
+  glossary: { pt: 'Entenda os termos', en: 'Terms explained' },
   notesTitle: { pt: 'O que observar', en: 'What to look for' },
   sub: { pt: 'Conta comercial', en: 'Business account' },
   verified: { pt: 'Conta verificada', en: 'Verified account' },
@@ -19,8 +21,9 @@ const ui = {
 } satisfies Record<string, L>
 
 /** Texto ao lado, aparelho, botão de recomeçar e o aviso de simulação. */
-export function DemoStage({ lead, notes, notice, onRestart, children }: { lead: L; notes: L[]; notice: L; onRestart: () => void; children: ReactNode }) {
+export function DemoStage({ lead, notes, notice, glossary, onRestart, children }: { lead: L; notes: L[]; notice: L; glossary?: [string | L, L][]; onRestart: () => void; children: ReactNode }) {
   const lang = useLang()
+  const { mobile } = useShell()
   return (
     <section className="demo" aria-labelledby="demo-title">
       <div className="demo__side">
@@ -34,6 +37,19 @@ export function DemoStage({ lead, notes, notice, onRestart, children }: { lead: 
             <li key={n.en}>{n[lang]}</li>
           ))}
         </ol>
+        {glossary && (
+          <details className="demo__terms" open={!mobile}>
+            <summary>{ui.glossary[lang]}</summary>
+            <dl>
+              {glossary.map(([term, text]) => (
+                <div key={text.en}>
+                  <dt>{typeof term === 'string' ? term : term[lang]}</dt>
+                  <dd>{text[lang]}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        )}
       </div>
 
       <figure className="demo__stage">
