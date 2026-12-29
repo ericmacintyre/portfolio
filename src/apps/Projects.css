@@ -36,14 +36,14 @@
   display: flex;
   gap: 0.125rem;
   padding: 0.125rem;
-  border-radius: 0.5625rem;
+  border-radius: var(--r-pill);
   background: var(--surface-2);
 }
 
 .segmented .tool-btn {
   height: 1.5rem;
   min-width: 1.875rem;
-  border-radius: 0.4375rem;
+  border-radius: var(--r-pill);
 }
 
 .segmented .tool-btn[aria-pressed='true'] {
@@ -159,11 +159,11 @@
 }
 
 .finder__table td:first-child {
-  border-radius: 0.375rem 0 0 0.375rem;
+  border-radius: 100vmax 0 0 100vmax;
 }
 
 .finder__table td:last-child {
-  border-radius: 0 0.375rem 0.375rem 0;
+  border-radius: 0 100vmax 100vmax 0;
 }
 
 .finder__row-btn {
@@ -273,8 +273,8 @@
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
-  padding: 0.1875rem 0.5rem;
-  border-radius: 0.4375rem;
+  padding: 0.1875rem 0.625rem;
+  border-radius: var(--r-pill);
   font-size: var(--fs-11);
   font-weight: 650;
   color: #fff;

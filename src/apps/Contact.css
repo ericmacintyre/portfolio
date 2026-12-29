@@ -110,8 +110,8 @@
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.375rem 0.5rem;
-  border-radius: 0.625rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--r-pill);
   text-decoration: none;
   transition: background-color 0.15s;
 }
@@ -189,9 +189,9 @@
 
 .mail__topic {
   min-height: 2rem;
-  padding: 0.25rem 0.75rem;
+  padding: 0.25rem 0.875rem;
   border: 1px solid color-mix(in srgb, var(--violet-ui) 45%, transparent);
-  border-radius: 0.625rem;
+  border-radius: var(--r-pill);
   font-size: var(--fs-13);
   font-weight: 500;
 }

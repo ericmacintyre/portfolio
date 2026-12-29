@@ -549,9 +549,9 @@
   gap: 0.25rem 0.875rem;
   min-height: 2.75rem;
   margin-top: 0.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.25rem;
   border: 1px solid color-mix(in srgb, var(--case-accent) 80%, var(--text));
-  border-radius: 0.75rem;
+  border-radius: var(--r-pill);
   font-size: var(--fs-13);
   text-align: left;
   background: color-mix(in srgb, var(--case-accent) 22%, transparent);
@@ -596,8 +596,8 @@
 
 .case__more {
   min-height: 2.75rem;
-  padding: 0.5rem 0.875rem;
-  border-radius: 0.75rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: var(--r-pill);
   font-size: var(--fs-13);
   font-weight: 600;
   color: var(--text-2);

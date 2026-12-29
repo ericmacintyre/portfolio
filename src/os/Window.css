@@ -218,7 +218,7 @@
   height: 1.75rem;
   min-width: 1.75rem;
   padding: 0 0.5rem;
-  border-radius: 0.5rem;
+  border-radius: var(--r-pill);
   color: var(--text-2);
   font-size: var(--fs-12);
   font-weight: 500;
@@ -279,8 +279,8 @@
   gap: 0.5rem;
   width: 100%;
   min-height: 1.75rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.4375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--r-pill);
   font-size: var(--fs-13);
   text-align: left;
   color: var(--text);

@@ -39,8 +39,10 @@
   /* forma */
   --r-window: 1rem;
   --r-panel: 0.875rem;
-  --r-menu: 0.6875rem;
-  --r-control: 0.5rem;
+  --r-menu: 1.0625rem;
+  /* pílula: as pontas em semicírculo, como as barras do símbolo do Eric. Vale para tudo que se
+     clica ou mostra seleção; cartões, janelas e imagens seguem com os raios acima. */
+  --r-pill: 100vmax;
   --r-dock: 1.625rem;
 
   /* movimento */

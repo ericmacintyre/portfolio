@@ -176,8 +176,8 @@
 }
 
 .about__rows li {
-  padding: 0.1875rem 0.625rem;
-  border-radius: 0.5rem;
+  padding: 0.1875rem 0.75rem;
+  border-radius: var(--r-pill);
   font-weight: 500;
   color: var(--text);
   background: color-mix(in srgb, var(--violet-ui) 14%, transparent);
