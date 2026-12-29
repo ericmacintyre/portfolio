@@ -157,22 +157,6 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        key: 'reinvestimento-mockup',
-        pair: true,
-        alt: {
-          pt: 'Mão segurando um iPhone com a mensagem “Sua renda fixa venceu!” e os botões “Sim, por favor” e “Agora não”.',
-          en: 'A hand holding an iPhone with the message “Your fixed income has matured!” and the buttons “Yes, please” and “Not now”.',
-        },
-      },
-      {
-        key: 'reinvestimento-plataforma',
-        pair: true,
-        alt: {
-          pt: 'Tela de renda fixa da plataforma, recriada sem o nome da empresa e com produtos fictícios.',
-          en: 'The platform’s fixed-income screen, recreated without the company’s name and with fictional products.',
-        },
-      },
-      {
         key: 'reinvestimento-telas',
         alt: {
           pt: 'Três telas da conversa: o aviso de vencimento, o carrossel de produtos e os detalhes de um produto fictício.',

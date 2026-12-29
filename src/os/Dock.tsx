@@ -19,7 +19,6 @@ const entries: DockEntry[] = [
   { kind: 'app', app: 'projects', icon: 'projects', label: 'app.projects' },
   { kind: 'app', app: 'about', icon: 'about', label: 'app.about' },
   { kind: 'app', app: 'contact', icon: 'contact', label: 'app.contact' },
-  { kind: 'app', app: 'messages', icon: 'messages', label: 'app.messages' },
   { kind: 'app', app: 'notes', icon: 'notes', label: 'app.notes' },
   { kind: 'sep' },
   { kind: 'link', href: profile.contact.whatsapp, icon: 'whatsapp', label: 'app.whatsapp' },

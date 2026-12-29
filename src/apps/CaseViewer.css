@@ -666,3 +666,158 @@
 .case--mobile.case--demo .case__scroll {
   scroll-snap-type: y proximity;
 }
+
+:root[data-theme='dark'] .case__dot,
+:root[data-theme='dark'] .case__h .dot {
+  color: var(--case-glow);
+}
+
+.case__stat {
+  justify-self: start;
+  display: grid;
+  gap: 0.125rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--case-glow) 45%, transparent);
+  border-radius: 0.75rem;
+  font-size: var(--fs-13);
+  line-height: 1.4;
+  color: var(--text-2);
+  background: color-mix(in srgb, var(--case-accent) 18%, transparent);
+}
+
+.case__stat strong {
+  font-size: var(--fs-20);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.case__steps {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding-left: 1.375rem;
+  list-style: decimal;
+}
+
+.case__steps li::marker {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--case-glow) 70%, var(--text));
+}
+
+.case__factswrap {
+  padding: 0.5rem 1.25rem 0;
+}
+
+.case__comment {
+  display: grid;
+  gap: 0.5rem;
+  margin: 2rem 2rem 0.5rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--case-glow) 10%, var(--surface));
+}
+
+.case--mobile .case__comment {
+  margin-inline: 1.25rem;
+}
+
+.case__comment blockquote {
+  margin: 0;
+  font-size: var(--fs-20);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.case__comment figcaption {
+  font-size: var(--fs-13);
+  color: var(--text-2);
+}
+
+/* computador: o protótipo é a capa. Texto à esquerda, aparelho funcionando à direita. */
+.case__lead {
+  background: radial-gradient(70% 34rem at 78% 18rem, color-mix(in srgb, var(--case-accent) 75%, transparent), transparent), var(--surface);
+}
+
+.case__lead .case__live {
+  display: none;
+}
+
+@container (min-width: 47.5rem) {
+  .case__lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 2.5rem;
+    padding: 0 3rem 1rem;
+  }
+
+  .case__lead .case__head {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.5rem 0 0;
+  }
+
+  .case__lead .case__title {
+    font-size: clamp(2rem, 5cqw, 3.25rem);
+    line-height: 1;
+  }
+
+  .case__lead .case__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0.75rem;
+  }
+
+  .case__lead .demo {
+    display: contents;
+  }
+
+  .case__lead .demo__top,
+  .case__lead .demo__side {
+    grid-column: 1;
+    padding-top: 2rem;
+  }
+
+  .case__lead .demo--stages .demo__side {
+    padding-top: 0.75rem;
+  }
+
+  .case__lead .demo__stage {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    padding-top: 12px;
+  }
+
+  .case__lead .stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+    border-radius: 1.75rem;
+  }
+
+  .case__lead + .case__section {
+    border-top: 1px solid var(--hairline);
+  }
+}
+
+/* celular: capa mais baixa, para o protótipo chegar antes */
+.case--mobile.case--demo .case__cover {
+  height: 40cqh;
+}
+
+.case__shot--wide img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.case__lead .case__jumps {
+  display: none;
+}
+@container (min-width: 47.5rem) {
+  .case__comment {
+    margin-inline: 3rem;
+  }
+}

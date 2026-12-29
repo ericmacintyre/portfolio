@@ -553,3 +553,71 @@
     margin-top: 0;
   }
 }
+
+.pwidget__impact {
+  display: block;
+  margin-top: 0.125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.lang--island button {
+  position: relative;
+}
+.lang--island button::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem -0.125rem;
+}
+/* no toque, a pilha passa com o dedo: as bolinhas só mostram onde a pessoa está */
+.stack__dots span {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 0.875rem;
+}
+.stack__dots span::before {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+.stack__dots span[data-on]::before {
+  height: 0.875rem;
+  border-radius: 100vmax;
+  background: #fff;
+}
+
+/* "Ver projetos" na linha toda; embaixo, agendar e WhatsApp sempre lado a lado */
+.pwidget__actions {
+  display: grid;
+  grid-template-columns: auto auto;
+}
+
+.pwidget__cta--main {
+  grid-column: 1 / -1;
+}
+
+.pwidget__cta {
+  white-space: nowrap;
+}
+
+@media (max-width: 22em), (max-height: 33.75em) {
+  .pwidget__cta {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* telas baixas: as bolinhas usam a altura toda do widget, para nenhuma ser cortada */
+@media (max-height: 44em) {
+  .home .stack__dots {
+    top: 50%;
+  }
+}
+
+/* deitado há pouca altura: o número fica no Sobre e nos cases */
+@media (orientation: landscape) and (max-height: 33.75em) {
+  .pwidget__impact {
+    display: none;
+  }
+}

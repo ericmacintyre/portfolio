@@ -293,3 +293,8 @@
   color: #fff;
   background: rgba(0, 0, 0, 0.72);
 }
+
+/* no toque, os filtros têm 44px */
+.finder-chips .chip {
+  min-height: 2.75rem;
+}

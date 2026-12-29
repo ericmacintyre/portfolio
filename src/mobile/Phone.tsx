@@ -132,11 +132,22 @@ function HomeScreen() {
           </h1>
           <p className="pwidget__role">
             {profile.name} · {profile.role[lang]}
+            <span className="pwidget__impact">{t('widget.impact')}</span>
           </p>
           <div className="pwidget__actions">
           <button
             type="button"
-            className="btn btn--primary pwidget__cta"
+            className="btn btn--primary pwidget__cta pwidget__cta--main"
+            onClick={(e) => {
+              rememberTap(e)
+              openApp('projects')
+            }}
+          >
+            {t('widget.seeWork')}
+          </button>
+          <button
+            type="button"
+            className="btn pwidget__cta"
             onClick={(e) => {
               rememberTap(e)
               openContact('schedule')

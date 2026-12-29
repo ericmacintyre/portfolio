@@ -13,6 +13,8 @@ import { Dotted } from '../lib/Dotted'
 import { ChatDemo } from './ChatDemo'
 import { ConsorcioDemo } from './ConsorcioDemo'
 import { FgcDemo } from './FgcDemo'
+import { FlowTree } from './FlowTree'
+import { testimonials } from '../data/profile'
 import './CaseViewer.css'
 
 const demos = { reinvestimento: ChatDemo, consorcio: ConsorcioDemo, fgc: FgcDemo }
@@ -61,10 +63,24 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
     { label: t('case.field'), value: areas[p.area].name[lang] },
   ]
 
+  // com protótipo, a ficha vai para depois do aparelho no celular; no computador, fica ao lado dele
+  const live = !!p.demo && !mobile
+  const factsList = (
+    <dl className="case__facts">
+      {facts.map((f) => (
+        <div key={f.label}>
+          <dt>{f.label}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+  const comment = testimonials.find((m) => m.project === p.slug)
+
   return (
     <article
       className={`case${mobile ? ' case--mobile' : ''}${p.demo ? ' case--demo' : ''}`}
-      style={{ ['--case-accent' as string]: p.accent, ['--case-on' as string]: p.onAccent, ['--case-cover' as string]: p.coverBg }}
+      style={{ ['--case-accent' as string]: p.accent, ['--case-on' as string]: p.onAccent, ['--case-cover' as string]: p.coverBg, ['--case-glow' as string]: p.glow }}
       lang={lang === 'pt' ? 'pt-BR' : 'en'}
     >
       {!mobile && (
@@ -92,10 +108,11 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
       )}
 
       <div key={slug} className={`case__scroll scroll${dir ? ' slide-in' : ''}`} style={{ ['--from' as string]: `${dir * 2}rem` }} ref={scroller}>
-        <button type="button" className={`case__cover${fit ? ' case__cover--fit' : ''}`} onClick={() => setLightbox(0)} aria-label={`${t('case.zoom')}: ${p.cover.alt[lang]}`}>
+        <div className={live ? 'case__lead' : undefined}>
+        {!live && <button type="button" className={`case__cover${fit ? ' case__cover--fit' : ''}`} onClick={() => setLightbox(0)} aria-label={`${t('case.zoom')}: ${p.cover.alt[lang]}`}>
           {fit && <Pic key={`${p.cover.key}-bg`} k={p.cover.key} alt="" thumb className="case__cover-bg" />}
           <Pic key={p.cover.key} k={(!mobile && p.hero) || p.cover.key} alt={p.cover.alt[lang]} sizes={p.hero ? '(max-width: 900px) 180vw, 1600px' : '(max-width: 900px) 100vw, 1080px'} eager />
-        </button>
+        </button>}
 
         <header className={`case__head${p.demo || p.name[lang].length > 18 ? ' case__head--stack' : ''}`}>
           <h1 className="case__title">
@@ -119,31 +136,39 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
               </button>
             </div>
           )}
-          <dl className="case__facts">
-            {facts.map((f) => (
-              <div key={f.label}>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {p.demo && (
+            <p className="case__stat">
+              <strong>{t('about.stat1')}</strong> <span>{t('about.stat1Label')}</span>
+            </p>
+          )}
+          {!(p.demo && mobile) && factsList}
         </header>
 
         {Demo && <Demo key={lang} />}
+        </div>
+        {p.demo && mobile && <div className="case__factswrap">{factsList}</div>}
 
         {p.sections.map((s, i) => (
           <Fragment key={i}>
             <section className="case__section" id={i === 0 ? 'case-details' : undefined}>
               <h2 className="eyebrow case__h"><Dotted>{s.heading[lang]}</Dotted></h2>
               <div className="case__text">
-                {s.body.map((b, j) => (
-                  <p key={j}>{b[lang]}</p>
-                ))}
+                <Body lines={s.body.map((b) => b[lang])} />
               </div>
             </section>
+            {p.slug === 'fluxo-de-reinvestimento' && i === 1 && <FlowTree />}
             {p.compare && i === p.compare.afterSection && <Compare key={p.slug} compare={p.compare} />}
           </Fragment>
         ))}
+
+        {comment && (
+          <figure className="case__comment">
+            <blockquote>{lang === 'pt' ? comment.text : comment.translation}</blockquote>
+            <figcaption>
+              {comment.author} · {t('case.comment')}
+            </figcaption>
+          </figure>
+        )}
 
         {p.palette && (
           <section className="case__section">
@@ -161,7 +186,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
             <button
               key={img.key}
               type="button"
-              className={`case__shot${img.pair ? ' case__shot--pair' : ''}`}
+              className={`case__shot${img.pair ? (p.gallery[i - 1]?.pair || p.gallery[i + 1]?.pair ? ' case__shot--pair' : ' case__shot--wide') : ''}`}
               onClick={() => setLightbox(galleryStart + i)}
               aria-label={`${t('case.zoom')}: ${img.alt[lang]}`}
             >
@@ -177,7 +202,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
               {linkLabel} ↗
             </a>
           )}
-          <button type="button" className="case__next" onClick={() => go(next.slug)} style={{ ['--next-accent' as string]: next.accent }}>
+          <button type="button" className="case__next" onClick={() => go(next.slug)} style={{ ['--next-accent' as string]: next.glow }}>
             <span className="case__next-label">{t('case.next')}</span>
             <span className="case__next-name">
               {next.name[lang]}
@@ -192,6 +217,27 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
 
       <Lightbox images={viewable} index={lightbox} onChange={setLightbox} />
     </article>
+  )
+}
+
+/** Parágrafos; as linhas numeradas viram uma lista de verdade. */
+function Body({ lines }: { lines: string[] }) {
+  const steps = lines.filter((l) => /^\d+\. /.test(l))
+  const first = lines.findIndex((l) => /^\d+\. /.test(l))
+  return (
+    <>
+      {lines.map((l, i) => {
+        if (!/^\d+\. /.test(l)) return <p key={i}>{l}</p>
+        if (i !== first) return null
+        return (
+          <ol key={i} className="case__steps">
+            {steps.map((s) => (
+              <li key={s}>{s.replace(/^\d+\. /, '')}</li>
+            ))}
+          </ol>
+        )
+      })}
+    </>
   )
 }
 

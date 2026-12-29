@@ -37,7 +37,7 @@ export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart
   )
   return (
     <section className={`demo${top ? ' demo--stages' : ''}`} aria-labelledby="demo-title">
-      {top && (
+      {(top || mobile) && (
         <div className="demo__top">
           {intro}
           {top}
@@ -49,7 +49,7 @@ export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart
         </div>
       )}
       <div className="demo__side">
-        {!top && intro}
+        {!top && !mobile && intro}
         <h3>{ui.notesTitle[lang]}</h3>
         <ol key={about?.title.en} className={about ? 'slide-in' : undefined} style={{ ['--from' as string]: `${(about?.from ?? 0) * 1.25}rem` }}>
           {notes.map((n) => (
@@ -57,7 +57,7 @@ export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart
           ))}
         </ol>
         {glossary && (
-          <details className="demo__terms" open={!mobile}>
+          <details className="demo__terms" >
             <summary>{ui.glossary[lang]}</summary>
             <dl>
               {glossary.map(([term, text]) => (

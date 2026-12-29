@@ -10,7 +10,7 @@ export type Note = {
   title: L
   date: string
   draft?: boolean
-  steps?: { title: L; body: L }[]
+  groups?: { title: L; steps: { title: L; body: L }[] }[]
   paragraphs?: L[]
 }
 
@@ -18,9 +18,40 @@ export const notes: Note[] = [
   {
     id: 'metodo',
     title: { pt: 'Como eu trabalho.', en: 'How I work.' },
-    date: '2026-09-22',
-    draft: true, // TODO(Eric): revisar
-    steps: [
+    date: '2026-12-29',
+    groups: [
+      {
+        title: { pt: 'Produto e UX.', en: 'Product and UX.' },
+        steps: [
+          {
+            title: { pt: 'Discovery.', en: 'Discovery.' },
+            body: { pt: 'Começo pelo objetivo de negócio e pelo problema do cliente. Com os stakeholders, defino escopo, restrições e métricas de sucesso, como taxa de conversão e de resolução.', en: 'I start from the business goal and the customer’s problem. With stakeholders, I define scope, constraints and success metrics, such as conversion and resolution rates.' },
+          },
+          {
+            title: { pt: 'Jornada e fluxos.', en: 'Journey and flows.' },
+            body: { pt: 'Mapeio a jornada do usuário e a transformo em user flows e árvores de decisão: caminho principal, dúvidas, recusas e passagem para um atendente.', en: 'I map the user journey and turn it into user flows and decision trees: the main path, questions, refusals and the handoff to a specialist.' },
+          },
+          {
+            title: { pt: 'Design conversacional e UX writing.', en: 'Conversational design and UX writing.' },
+            body: { pt: 'Defino a personalidade e o tom de voz do assistente e escrevo cada mensagem. Uma ação por vez, com botões quando a resposta é previsível.', en: 'I define the assistant’s personality and tone of voice and write every message. One action at a time, with buttons whenever the answer is predictable.' },
+          },
+          {
+            title: { pt: 'Protótipo e teste de usabilidade.', en: 'Prototyping and usability testing.' },
+            body: { pt: 'Construo protótipos interativos de alta fidelidade no Figma e no Figma Make e valido o fluxo em testes de usabilidade antes do desenvolvimento.', en: 'I build high-fidelity interactive prototypes in Figma and Figma Make, and validate the flow through usability testing before development.' },
+          },
+          {
+            title: { pt: 'UI e handoff.', en: 'UI and handoff.' },
+            body: { pt: 'Desenho as interfaces com componentes e design system e faço o handoff para os desenvolvedores, com regras, estados e dados que vêm de API.', en: 'I design interfaces with components and a design system, then hand them off to developers with rules, states and the data that comes from APIs.' },
+          },
+          {
+            title: { pt: 'Métricas e iteração.', en: 'Metrics and iteration.' },
+            body: { pt: 'Depois do lançamento, acompanho conversão e resolução no Databricks e ajusto mensagens e fluxos com base nos dados.', en: 'After launch, I track conversion and resolution in Databricks and refine messages and flows based on the data.' },
+          },
+        ],
+      },
+      {
+        title: { pt: 'Marca e identidade visual.', en: 'Brand and visual identity.' },
+        steps: [
       {
         title: { pt: 'Diagnóstico.', en: 'Diagnosis.' },
         body: {
@@ -55,6 +86,8 @@ export const notes: Note[] = [
           pt: 'Mostro sempre de onde a marca saiu. É o jeito mais honesto de medir um redesign.',
           en: 'I always show where the brand came from. It’s the most honest way to measure a redesign.',
         },
+      },
+        ],
       },
     ],
   },

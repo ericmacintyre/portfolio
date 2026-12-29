@@ -27,8 +27,8 @@
   --font-display: var(--font-ui);
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --fs-11: 0.6875rem;
-  --fs-12: 0.75rem;
+  --fs-11: max(12px, 0.75rem);
+  --fs-12: max(12px, 0.75rem);
   --fs-13: 0.8125rem;
   --fs-15: 0.9375rem;
   --fs-17: 1.0625rem;

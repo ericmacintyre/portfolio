@@ -84,7 +84,7 @@ export function WidgetStack({ className, sizes, items = cases, onOpen }: { class
       </ul>
       {items.length > 1 && (
         <div className="stack__dots">
-          {items.map((p, i) => (
+          {items.map((p, i) => all ? <span key={p.slug} data-on={i === at || undefined} aria-hidden="true" /> : (
             <button
               key={p.slug}
               type="button"

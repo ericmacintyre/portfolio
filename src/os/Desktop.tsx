@@ -83,7 +83,8 @@ function Widgets() {
           <Lockup />
         </h1>
         <p className="widget__role">
-          {profile.name} · {profile.role[lang]}
+          {profile.role[lang]}
+          <strong className="widget__impact">{t('widget.impact')}</strong>
         </p>
         <div className="widget__actions">
           <button type="button" className="btn btn--primary" onClick={() => openApp('projects')}>

@@ -51,19 +51,22 @@ function NoteBody({ note }: { note: Note }) {
   return (
     <article className="note">
       <h1 className="note__title"><Dotted>{note.title[lang]}</Dotted></h1>
-      {note.steps && (
+      {note.groups?.map((g) => (
+        <section key={g.title.en} className="note__group">
+        <h2 className="note__track"><Dotted>{g.title[lang]}</Dotted></h2>
         <ol className="note__steps">
-          {note.steps.map((s, i) => (
+          {g.steps.map((s, i) => (
             <li key={i}>
               <span className="note__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <div>
-                <h2 className="eyebrow"><Dotted>{s.title[lang]}</Dotted></h2>
+                <h3 className="eyebrow"><Dotted>{s.title[lang]}</Dotted></h3>
                 <p>{s.body[lang]}</p>
               </div>
             </li>
           ))}
         </ol>
-      )}
+        </section>
+      ))}
       {note.paragraphs?.map((p, i) => (
         <p key={i} className="note__p">
           {p[lang]}

@@ -173,7 +173,8 @@ export const useWindows = create<State>()((set, get) => ({
     const base: Rect = {
       w: size.w,
       h: size.h,
-      x: x + step - (fits ? 0 : rem(2.5)),
+      // a cascata anda para o lado só até onde não cobre os ícones da mesa
+      x: fits ? Math.min(x + step, freeRight - size.w - rem(0.75)) : x + step - rem(2.5),
       y: Math.round(area.y + Math.max(rem(0.75), (area.h - size.h) / 2 - rem(1.25))) + step,
       ...at,
     }
