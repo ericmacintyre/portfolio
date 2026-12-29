@@ -7,7 +7,7 @@ import type { L } from '../i18n'
 const fixed: [string, L][] = [
   ['01-01', { pt: 'Confraternização Universal', en: 'New Year’s Day' }],
   ['04-21', { pt: 'Tiradentes', en: 'Tiradentes Day' }],
-  ['05-01', { pt: 'Dia do Trabalho', en: 'Labour Day' }],
+  ['05-01', { pt: 'Dia do Trabalho', en: 'Labor Day' }],
   ['09-07', { pt: 'Independência do Brasil', en: 'Brazil’s Independence Day' }],
   ['10-12', { pt: 'Nossa Senhora Aparecida', en: 'Our Lady of Aparecida' }],
   ['11-02', { pt: 'Finados', en: 'All Souls’ Day' }],
