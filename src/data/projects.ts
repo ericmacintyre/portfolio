@@ -102,10 +102,6 @@ export const projects: Project[] = [
             pt: 'Quando uma renda fixa vence, o dinheiro volta para a conta e para de render. Muita coisa pode passar entre esse dia e a próxima aplicação, então o fluxo avisa o cliente na hora, pelo WhatsApp, e já mostra onde investir de novo.',
             en: 'When a fixed-income investment matures, the money goes back to the account and stops earning. A lot can happen between that day and the next investment, so the flow messages customers right away, on WhatsApp, and shows them where to invest again.',
           },
-          {
-            pt: 'É um dos projetos que, somados, já chegaram a mais de 3 milhões de clientes.',
-            en: 'It is one of the projects that, together, have reached more than 3 million customers.',
-          },
         ],
       },
       {
@@ -235,8 +231,8 @@ export const projects: Project[] = [
             en: 'I was still new to the team when I took on this project. It was all very new ground for me, and it is the work that best shows how I’ve grown. I structured the journey, designed the screens, wrote the messages, tested the conversations and handed it all over to development.',
           },
           {
-            pt: 'As telas do aplicativo, no fim da etapa 3, foram feitas em equipe. Somando este e os outros projetos, são mais de 3 milhões de clientes.',
-            en: 'The app screens, at the end of stage 3, were a team effort. Counting this and my other projects, that’s more than 3 million customers.',
+            pt: 'As telas do aplicativo, no fim da etapa 3, foram feitas em equipe.',
+            en: 'The app screens, at the end of stage 3, were a team effort.',
           },
         ],
       },
@@ -312,8 +308,8 @@ export const projects: Project[] = [
             en: 'A consórcio is a long commitment. “I’m interested” hands the chat over to a specialist, in the same WhatsApp conversation.',
           },
           {
-            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o desenvolvimento. É mais um dos projetos que, juntos, passam de 3 milhões de clientes.',
-            en: 'I structured the journey, designed the screens, wrote the messages and handed the flow over to development. It is another of the projects that, together, have reached more than 3 million customers.',
+            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o desenvolvimento.',
+            en: 'I structured the journey, designed the screens, wrote the messages and handed the flow over to development.',
           },
         ],
       },
