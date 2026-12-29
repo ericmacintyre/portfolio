@@ -35,7 +35,7 @@
   border-radius: inherit;
   text-align: left;
   color: #fff;
-  background: color-mix(in srgb, var(--w-bg, #222) 55%, #0b0b0b);
+  background: color-mix(in srgb, var(--w-bg, #222) 32%, #0b0b0b);
 }
 
 .stack__pic {

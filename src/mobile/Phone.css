@@ -183,7 +183,9 @@
 }
 
 .tile__label {
-  max-width: 100%;
+  /* folga lateral para nomes de uma palavra só, como Reinvestimento */
+  max-width: calc(100% + 1rem);
+  margin-inline: -0.5rem;
   font-size: var(--fs-12);
   font-weight: 500;
   text-align: center;
