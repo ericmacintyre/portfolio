@@ -1,5 +1,5 @@
 // Tudo o que é dado pessoal do Eric fica aqui, num lugar só.
-// Fonte: Behance (conteudo/behance/projetos.md), post do TCC no LinkedIn
+// Fonte: Behance (conteudo/behance/projetos.md), post do Healthy Creatives no LinkedIn
 // (conteudo/linkedin/projeto.md) + contatos passados pelo Isaac.
 
 import type { L } from '../i18n'
