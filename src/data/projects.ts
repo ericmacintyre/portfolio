@@ -142,19 +142,6 @@ export const projects: Project[] = [
           },
         ],
       },
-      {
-        heading: { pt: 'O que eu fiz e o que foi em equipe.', en: 'What I did and what was teamwork.' },
-        body: [
-          {
-            pt: 'No WhatsApp, estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o desenvolvimento.',
-            en: 'On WhatsApp, I structured the journey, designed the screens, wrote the messages and handed the flow over to development.',
-          },
-          {
-            pt: 'A parte do aplicativo foi feita em equipe, e eu participei dela. Recriei essa etapa aqui para a jornada não terminar no meio.',
-            en: 'The app part was a team effort, and I was one of the people on it. I recreated that step here so the journey doesn’t stop halfway.',
-          },
-        ],
-      },
     ],
     gallery: [
       {
