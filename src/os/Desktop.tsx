@@ -83,19 +83,18 @@ function Widgets() {
           <Lockup />
         </h1>
         <p className="widget__role">
-          {profile.role[lang]}
-          <strong className="widget__impact">{t('widget.impact')}</strong>
+          {profile.name} · {profile.role[lang]}
         </p>
         <div className="widget__actions">
-          <button type="button" className="btn btn--primary" onClick={() => openApp('projects')}>
-            {t('widget.seeWork')}
-          </button>
-          <button type="button" className="btn" onClick={() => openContact('schedule')}>
+          <button type="button" className="btn btn--primary" onClick={() => openContact('schedule')}>
             {t('widget.talk')}
           </button>
           <a className="btn btn--whats" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer" aria-label={t('widget.whatsapp')}>
             {t('app.whatsapp')}
           </a>
+          <button type="button" className="btn btn--quiet" onClick={() => openApp('projects')}>
+            {t('widget.seeWork')}
+          </button>
         </div>
       </section>
 

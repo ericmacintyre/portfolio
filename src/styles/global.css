@@ -225,3 +225,16 @@ ol {
 :root[data-theme='dark'] .dot {
   color: #9b6bff;
 }
+
+/* convite de apoio: sem contorno, para não disputar com o principal */
+.btn--quiet {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--text-2);
+}
+
+.btn--quiet:hover {
+  color: var(--text);
+  background: var(--hairline);
+}

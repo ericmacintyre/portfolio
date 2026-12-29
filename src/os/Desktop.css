@@ -221,19 +221,3 @@
   }
 }
 
-.widget__impact {
-  display: block;
-  margin-top: 0.125rem;
-  font-size: var(--fs-13);
-  font-weight: 600;
-  color: var(--text);
-}
-
-/* três linhas curtas, centradas na altura do logo */
-.widget--hello {
-  grid-template: 'name status' auto 'name role' auto 'actions actions' auto / auto 1fr;
-  row-gap: 0.125rem;
-}
-.widget--hello .widget__name {
-  align-self: center;
-}

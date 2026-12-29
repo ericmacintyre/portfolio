@@ -130,43 +130,41 @@ function HomeScreen() {
           <h1 className="pwidget__name">
             <Lockup />
           </h1>
-          <p className="pwidget__impact">
-            <strong>{t('about.stat1')}</strong> <span>{t('widget.reached')}</span>
-          </p>
           <p className="pwidget__role">
             {profile.name} · {profile.role[lang]}
           </p>
           <div className="pwidget__actions">
-          <button
-            type="button"
-            className="btn btn--primary pwidget__cta"
-            onClick={(e) => {
-              rememberTap(e)
-              openApp('projects')
-            }}
-          >
-            {t('widget.seeWork')}
-          </button>
-          <button
-            type="button"
-            className="btn pwidget__cta"
-            aria-label={t('widget.talk')}
-            onClick={(e) => {
-              rememberTap(e)
-              openContact('schedule')
-            }}
-          >
-            {t('widget.talkShort')}
-          </button>
-          <a
-            className="btn btn--whats pwidget__cta"
-            href={whatsappHref(t('contact.body'))}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t('widget.whatsapp')}
-          >
-            {t('app.whatsapp')}
-          </a>
+            <button
+              type="button"
+              className="btn btn--primary pwidget__cta"
+              aria-label={t('widget.talk')}
+              onClick={(e) => {
+                rememberTap(e)
+                openContact('schedule')
+              }}
+            >
+              {t('widget.talkShort')}
+            </button>
+            <a
+              className="btn btn--whats pwidget__cta"
+              href={whatsappHref(t('contact.body'))}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('widget.whatsapp')}
+            >
+              {t('app.whatsapp')}
+            </a>
+            <button
+              type="button"
+              className="btn btn--quiet pwidget__cta"
+              aria-label={t('widget.seeWork')}
+              onClick={(e) => {
+                rememberTap(e)
+                openApp('projects')
+              }}
+            >
+              {t('app.projects')}
+            </button>
           </div>
         </section>
 
