@@ -1,3 +1,4 @@
+import { usePill } from '../lib/usePill'
 import { useSettings } from './settings'
 import './LangSwitch.css'
 
@@ -6,8 +7,9 @@ export function LangSwitch({ className = '' }: { className?: string }) {
   const lang = useSettings((s) => s.lang)
   const setLang = useSettings((s) => s.setLang)
   const en = lang === 'en'
+  const pill = usePill<HTMLDivElement>()
   return (
-    <div className={`lang ${className}`} role="group" aria-label={en ? 'Language' : 'Idioma'}>
+    <div ref={pill} className={`lang pill ${className}`} role="group" aria-label={en ? 'Language' : 'Idioma'}>
       <button type="button" aria-pressed={en} aria-label={en ? 'English' : 'Inglês'} onClick={() => setLang('en')}>
         EN
       </button>

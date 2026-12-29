@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { useLang, type L } from '../i18n'
+import { usePill } from '../lib/usePill'
 import { useReducedMotion } from '../os/settings'
 import { Carousel } from './Carousel'
 import { Details, OfferArt } from './ChatDemo'
@@ -18,6 +19,8 @@ export function FgcDemo() {
   const lang = useLang()
   const reduced = useReducedMotion()
   const [stage, setStage] = useState<Stage>(0)
+  // de que lado o conteúdo entra: 1 = da direita, -1 = da esquerda, 0 = sem troca de etapa
+  const [from, setFrom] = useState(0)
   const [msgs, setMsgs] = useState<Msg[]>(flow.start0.msgs)
   const [phase, setPhase] = useState<Phase>('buttons')
   const [draft, setDraft] = useState('')
@@ -35,6 +38,7 @@ export function FgcDemo() {
 
   function open(s: Stage) {
     window.clearTimeout(timer.current)
+    if (s !== stage) setFrom(s > stage ? 1 : -1)
     setStage(s)
     setMsgs(flow[starts[s]].msgs)
     setPhase('buttons')
@@ -108,7 +112,7 @@ export function FgcDemo() {
     <DemoStage
       lead={ui.lead}
       notes={stages[stage].notes}
-      about={{ title: stages[stage].name, text: stages[stage].when }}
+      about={{ title: stages[stage].name, text: stages[stage].when, from }}
       top={<Stages at={stage} onPick={open} />}
       notice={ui.notice}
       glossary={glossary}
@@ -120,7 +124,7 @@ export function FgcDemo() {
 
           {platform !== null && <Platform offers={offers} first={platform} onBack={() => setPlatform(null)} onRestart={() => open(stage)} />}
 
-          <div className="chat__log" inert={platform !== null} ref={log} role="log" tabIndex={0} aria-label={ui.log[lang]}>
+          <div key={stage} className="chat__log" data-from={from || undefined} style={{ ['--from' as string]: `${from * 1.75}rem` }} inert={platform !== null} ref={log} role="log" tabIndex={0} aria-label={ui.log[lang]}>
             <p className="chat__day">{ui.today[lang]}</p>
             {msgs.map((m, i) => {
               switch (m.kind) {
@@ -254,7 +258,7 @@ export function FgcDemo() {
 
 function Stages({ at, onPick }: { at: Stage; onPick: (s: Stage) => void }) {
   const lang = useLang()
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = usePill<HTMLDivElement>()
   function onKey(e: KeyboardEvent) {
     const to = { ArrowRight: (at + 1) % 3, ArrowLeft: (at + 2) % 3, Home: 0, End: 2 }[e.key]
     if (to === undefined) return
@@ -263,7 +267,7 @@ function Stages({ at, onPick }: { at: Stage; onPick: (s: Stage) => void }) {
     ;(ref.current?.children[to] as HTMLElement | undefined)?.focus()
   }
   return (
-    <div className="stages" role="tablist" aria-label={ui.stages[lang]} ref={ref} onKeyDown={onKey}>
+    <div className="stages pill" role="tablist" aria-label={ui.stages[lang]} ref={ref} onKeyDown={onKey}>
       {stages.map((s, i) => (
         <button key={i} type="button" role="tab" id={`fgc-tab-${i}`} aria-selected={i === at} aria-controls="demo-panel" tabIndex={i === at ? 0 : -1} onClick={() => onPick(i as Stage)}>
           <i aria-hidden="true">{i + 1}</i>

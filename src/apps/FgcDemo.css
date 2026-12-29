@@ -2,7 +2,7 @@
 
 /* ---------- seletor de etapas ---------- */
 .stages {
-  position: relative;
+  --pill-bg: var(--case-accent);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.25rem;
@@ -21,7 +21,6 @@
   border-radius: var(--r-pill);
   text-align: left;
   color: var(--text-2);
-  transition: background 0.2s, color 0.2s;
 }
 
 .stages button:hover {
@@ -86,6 +85,17 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0 0.75rem;
+  }
+}
+
+/* ao trocar de etapa, o conteúdo entra pelo lado para onde a pílula foi */
+.chat__log[data-from] > :nth-child(2) {
+  animation: slide-in 0.5s var(--ease-slide) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat__log[data-from] > :nth-child(2) {
+    animation: none;
   }
 }
 

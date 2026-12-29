@@ -28,8 +28,15 @@ export function whatsappHref(text: string) {
   return `${profile.contact.whatsapp}?text=${encodeURIComponent(text)}`
 }
 
+/**
+ * Abre um endereço em outra aba. Preferir sempre um <a target="_blank">: o navegador pode bloquear
+ * o window.open como pop-up, sem avisar. Se isso acontecer aqui, o endereço abre na mesma aba.
+ */
 export function openExternal(url: string) {
-  window.open(url, '_blank', 'noopener,noreferrer')
+  // sem 'noopener' na chamada, porque com ele o retorno é sempre null e não dá para saber do bloqueio
+  const tab = window.open(url, '_blank')
+  if (tab) tab.opener = null
+  else window.location.assign(url)
 }
 
 /** vCard para quem quiser salvar o Eric nos contatos. */

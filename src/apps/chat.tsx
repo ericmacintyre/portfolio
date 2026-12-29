@@ -24,7 +24,7 @@ const ui = {
  * Texto ao lado, aparelho, botão de recomeçar e o aviso de simulação. Fluxos com etapas passam o
  * seletor em `top` e a explicação da etapa aberta em `about`.
  */
-export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart, children }: { lead: L; notes: L[]; notice: L; glossary?: [string | L, L][]; top?: ReactNode; about?: { title: L; text: L }; onRestart: () => void; children: ReactNode }) {
+export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart, children }: { lead: L; notes: L[]; notice: L; glossary?: [string | L, L][]; top?: ReactNode; about?: { title: L; text: L; from: number }; onRestart: () => void; children: ReactNode }) {
   const lang = useLang()
   const { mobile } = useShell()
   const intro = (
@@ -42,7 +42,7 @@ export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart
           {intro}
           {top}
           {about && (
-            <p id="demo-panel" role="tabpanel" aria-label={about.title[lang]} className="demo__lead">
+            <p key={about.title.en} id="demo-panel" role="tabpanel" aria-label={about.title[lang]} className="demo__lead slide-in" style={{ ['--from' as string]: `${about.from * 1.25}rem` }}>
               {about.text[lang]}
             </p>
           )}
@@ -51,7 +51,7 @@ export function DemoStage({ lead, notes, notice, glossary, top, about, onRestart
       <div className="demo__side">
         {!top && intro}
         <h3>{ui.notesTitle[lang]}</h3>
-        <ol>
+        <ol key={about?.title.en} className={about ? 'slide-in' : undefined} style={{ ['--from' as string]: `${(about?.from ?? 0) * 1.25}rem` }}>
           {notes.map((n) => (
             <li key={n.en}>{n[lang]}</li>
           ))}

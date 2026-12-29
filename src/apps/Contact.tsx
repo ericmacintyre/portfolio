@@ -1,3 +1,4 @@
+import { usePill } from '../lib/usePill'
 import { useRef, useState } from 'react'
 import { profile } from '../data/profile'
 import { useT, useLang } from '../i18n'
@@ -16,6 +17,7 @@ const tabs: ContactTab[] = ['schedule', 'write']
 
 /** Duas abas: agendar uma conversa ou escrever. A mensagem nova sai já endereçada ao Eric. "Escrever e-mail" leva o texto para o app de e-mail de quem visita. */
 export function Contact() {
+  const pill = usePill<HTMLDivElement>()
   const t = useT()
   const lang = useLang()
   const { mobile } = useShell()
@@ -42,6 +44,12 @@ export function Contact() {
     { icon: 'instagram', label: 'Instagram', detail: c.instagramHandle, href: c.instagram, external: true },
   ]
 
+  /** No computador, muita gente não tem como ligar: o número também vai para a área de transferência. */
+  async function call() {
+    if (window.matchMedia('(pointer: coarse)').matches) return
+    if (await copyText(c.phoneDisplay)) toast(t('contact.phoneCopied'), c.phoneDisplay)
+  }
+
   async function copy() {
     if (await copyText(c.email)) toast(t('contact.copied'), c.email)
   }
@@ -60,7 +68,7 @@ export function Contact() {
           <Dotted>{t('contact.title')}</Dotted>
         </h1>
         <p>{t(tab === 'write' ? 'contact.lead' : manual ? 'book.leadManual' : 'book.lead')}</p>
-        <div className="mail__tabs" role="tablist" aria-label={t('contact.tabs')}>
+        <div ref={pill} className="mail__tabs pill" role="tablist" aria-label={t('contact.tabs')}>
           {tabs.map((id) => (
             <button
               key={id}
@@ -96,11 +104,11 @@ export function Contact() {
         </div>
       </header>
 
-      <div role="tabpanel" id="contact-panel-schedule" aria-labelledby="contact-tab-schedule" hidden={tab !== 'schedule'}>
+      <div className="slide-in" style={{ ['--from' as string]: '-1.25rem' }} role="tabpanel" id="contact-panel-schedule" aria-labelledby="contact-tab-schedule" hidden={tab !== 'schedule'}>
         <Schedule manual={manual} onManual={() => setManual(true)} />
       </div>
 
-      <div role="tabpanel" id="contact-panel-write" aria-labelledby="contact-tab-write" hidden={tab !== 'write'}>
+      <div className="slide-in" style={{ ['--from' as string]: '1.25rem' }} role="tabpanel" id="contact-panel-write" aria-labelledby="contact-tab-write" hidden={tab !== 'write'}>
         <div className="mail__topics" role="group" aria-label={t('contact.topics')}>
           {topics.map((tp) => (
             <button key={tp} type="button" className="mail__topic" aria-pressed={subj === tp} onClick={() => setSubject(tp)}>
@@ -150,7 +158,7 @@ export function Contact() {
         <ul>
           {channels.map((ch) => (
             <li key={ch.label}>
-              <a href={ch.href} target={ch.external ? '_blank' : undefined} rel={ch.external ? 'noopener noreferrer' : undefined}>
+              <a href={ch.href} onClick={ch.icon === 'phone' ? call : undefined} target={ch.external ? '_blank' : undefined} rel={ch.external ? 'noopener noreferrer' : undefined}>
                 <AppIcon name={ch.icon} size={32} />
                 <span>
                   <strong>{ch.label}</strong>

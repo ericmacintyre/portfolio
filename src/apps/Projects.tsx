@@ -1,3 +1,4 @@
+import { usePill } from '../lib/usePill'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { projects, type Project, yearOf } from '../data/projects'
@@ -33,6 +34,7 @@ function matches(p: Project, f: Filter) {
 }
 
 export function Projects() {
+  const pill = usePill<HTMLDivElement>()
   const t = useT()
   const lang = useLang()
   const { mobile, active } = useShell()
@@ -126,7 +128,7 @@ export function Projects() {
               <p className="toolbar__sub">{count}</p>
             </div>
             <span className="toolbar__spacer" />
-            <div className="segmented" role="group" aria-label={`${t('finder.grid')} / ${t('finder.list')}`}>
+            <div ref={pill} className="segmented pill" role="group" aria-label={`${t('finder.grid')} / ${t('finder.list')}`}>
               <button type="button" className="tool-btn" aria-pressed={view === 'grid'} onClick={() => setView('grid')} aria-label={t('finder.grid')}>
                 <svg viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1" /><rect x="9" y="2" width="5" height="5" rx="1" /><rect x="2" y="9" width="5" height="5" rx="1" /><rect x="9" y="9" width="5" height="5" rx="1" /></svg>
               </button>
@@ -138,7 +140,7 @@ export function Projects() {
         )}
 
         {view === 'grid' || mobile ? (
-          <ul className="finder__grid scroll" onKeyDown={onGridKey} aria-label={t('app.projects')}>
+          <ul className="finder__grid scroll slide-in" onKeyDown={onGridKey} aria-label={t('app.projects')}>
             {list.map((p, i) => (
               <li key={p.slug}>
                 <button
@@ -165,7 +167,7 @@ export function Projects() {
             ))}
           </ul>
         ) : (
-          <div className="finder__table scroll">
+          <div className="finder__table scroll slide-in">
             <table>
               <thead>
                 <tr>

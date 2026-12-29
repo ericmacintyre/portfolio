@@ -41,7 +41,12 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
     setLightbox(null)
   }, [slug])
 
-  const go = (s: Project['slug']) => useWindows.getState().retarget(id, s)
+  // de que lado o próximo case entra; 0 na primeira abertura
+  const [dir, setDir] = useState(0)
+  const go = (s: Project['slug'], d: 1 | -1 = 1) => {
+    setDir(d)
+    useWindows.getState().retarget(id, s)
+  }
 
   const jump = (target: string) =>
     document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
@@ -62,7 +67,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
       {!mobile && (
         <header className="toolbar case__toolbar" data-drag>
           <div className="case__nav">
-            <button type="button" className="tool-btn" onClick={() => go(prev.slug)} aria-label={`${t('case.prev')}: ${prev.name[lang]}`}>
+            <button type="button" className="tool-btn" onClick={() => go(prev.slug, -1)} aria-label={`${t('case.prev')}: ${prev.name[lang]}`}>
               <svg viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5" /></svg>
             </button>
             <button type="button" className="tool-btn" onClick={() => go(next.slug)} aria-label={`${t('case.next')}: ${next.name[lang]}`}>
@@ -83,7 +88,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
         </header>
       )}
 
-      <div className="case__scroll scroll" ref={scroller}>
+      <div key={slug} className={`case__scroll scroll${dir ? ' slide-in' : ''}`} style={{ ['--from' as string]: `${dir * 2}rem` }} ref={scroller}>
         <button type="button" className={`case__cover${fit ? ' case__cover--fit' : ''}`} onClick={() => setLightbox(0)} aria-label={`${t('case.zoom')}: ${p.cover.alt[lang]}`}>
           {fit && <Pic key={`${p.cover.key}-bg`} k={p.cover.key} alt="" thumb className="case__cover-bg" />}
           <Pic key={p.cover.key} k={(!mobile && p.hero) || p.cover.key} alt={p.cover.alt[lang]} sizes={p.hero ? '(max-width: 900px) 180vw, 1600px' : '(max-width: 900px) 100vw, 1080px'} eager />

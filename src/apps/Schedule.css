@@ -20,7 +20,6 @@
   font-size: var(--fs-13);
   font-weight: 600;
   color: var(--text-2);
-  transition: background-color 0.15s, color 0.15s;
 }
 
 .mail__tab svg {

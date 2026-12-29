@@ -179,6 +179,7 @@ export const strings = {
   },
   'contact.send': { pt: 'Abrir no app de e-mail', en: 'Open in email app' },
   'contact.copy': { pt: 'Copiar e-mail', en: 'Copy email' },
+  'contact.phoneCopied': { pt: 'Número copiado', en: 'Number copied' },
   'contact.copied': { pt: 'E-mail copiado', en: 'Email copied' },
   'contact.whatsapp': { pt: 'WhatsApp', en: 'WhatsApp' },
   'contact.call': { pt: 'Ligar', en: 'Call' },

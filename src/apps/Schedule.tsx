@@ -1,6 +1,7 @@
+import { usePill } from '../lib/usePill'
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { profile } from '../data/profile'
-import { whatsappHref } from '../os/actions'
+import { openExternal, whatsappHref } from '../os/actions'
 import { cap, useLang, useT } from '../i18n'
 import type { StringKey } from '../i18n/strings'
 import { Dotted } from '../lib/Dotted'
@@ -48,6 +49,8 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
   const [now, setNow] = useState(() => Date.now())
   const [taken, setTaken] = useState<Set<number> | null>(hasCalendar ? null : NONE)
   const [picked, setPicked] = useState<DayKey | null>(null)
+  const dayPill = usePill<HTMLDivElement>()
+  const slotPill = usePill<HTMLDivElement>()
   const [month, setMonth] = useState<string | null>(null)
   const [slot, setSlot] = useState<number | null>(null)
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', site: '', message: '', trap: '' })
@@ -168,7 +171,7 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
   function suggest(via: 'whatsapp' | 'mail') {
     if (!validate()) return
     const text = `${t('book.draft', { name: form.name.trim(), when: inline(slot!) })}\n\n${details()}`
-    if (via === 'whatsapp') window.open(whatsappHref(text), '_blank', 'noopener,noreferrer')
+    if (via === 'whatsapp') openExternal(whatsappHref(text))
     else window.location.href = `mailto:${c.email}?subject=${encodeURIComponent(t('contact.tabSchedule'))}&body=${encodeURIComponent(text)}`
   }
 
@@ -279,7 +282,7 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
             </button>
           </div>
-          <div className="sched__grid">
+          <div className="sched__grid pill" ref={dayPill}>
             {weekdays.map((w) => (
               <span key={w} className="sched__wd" aria-hidden="true">{w}</span>
             ))}
@@ -313,7 +316,7 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
           )}
         </div>
 
-        <div className="sched__slots" role="group" aria-label={t('book.times')}>
+        <div ref={slotPill} className="sched__slots pill" role="group" aria-label={t('book.times')}>
           {(day ? slotsOf(day) : slotsOf(dayKey(now))).map((s) => {
             const open = taken !== null && day !== null && isOpen(s, busy, now)
             return (

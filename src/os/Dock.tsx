@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform, useAnimationControls, 
 import { useWindows, topWindow, rem, type AppId } from './windows'
 import { registerDockSlot } from './ui'
 import { useReducedMotion } from './settings'
-import { openApp, openExternal, links, whatsappHref } from './actions'
+import { openApp, links, whatsappHref } from './actions'
 import { AppIcon, type IconName } from '../brand/icons'
 import { useT } from '../i18n'
 import { profile } from '../data/profile'
@@ -104,10 +104,7 @@ function DockItem({
   const size = useTransform(spring, (v) => `${v}rem`)
 
   function activate() {
-    if (entry.kind === 'link') {
-      openExternal(entry.icon === 'whatsapp' ? whatsappHref(t('contact.body')) : entry.href)
-      return
-    }
+    if (entry.kind === 'link') return
     const store = useWindows.getState()
     const mine = Object.values(store.wins).filter((w) => w.app === entry.app)
     if (!mine.length) {
@@ -138,16 +135,23 @@ function DockItem({
       }}
       className="dock__item"
     >
-      <motion.button
-        type="button"
-        className="dock__btn"
-        style={{ width: size, height: size }}
-        animate={bounce}
-        onClick={activate}
-        aria-label={entry.kind === 'link' ? `${label} ↗` : label}
-      >
-        <AppIcon name={entry.icon} size={100} />
-      </motion.button>
+      {entry.kind === 'link' ? (
+        <motion.a
+          className="dock__btn"
+          style={{ width: size, height: size }}
+          href={entry.icon === 'whatsapp' ? whatsappHref(t('contact.body')) : entry.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          draggable={false}
+          aria-label={`${label} ↗`}
+        >
+          <AppIcon name={entry.icon} size={100} />
+        </motion.a>
+      ) : (
+        <motion.button type="button" className="dock__btn" style={{ width: size, height: size }} animate={bounce} onClick={activate} aria-label={label}>
+          <AppIcon name={entry.icon} size={100} />
+        </motion.button>
+      )}
       <span className="dock__tip" aria-hidden="true">
         {label}
         {entry.kind === 'link' && ' ↗'}

@@ -1,0 +1,60 @@
+:where(.pill) {
+  position: relative;
+}
+
+.pill {
+  isolation: isolate;
+}
+
+.pill[data-pill]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--pill-w);
+  height: var(--pill-h);
+  translate: var(--pill-x) var(--pill-y);
+  border-radius: var(--r-pill);
+  background: var(--pill-bg, var(--select-strong));
+  box-shadow: var(--pill-shadow, none);
+}
+
+.pill[data-slide]::before {
+  transition: translate 0.5s var(--ease-slide), width 0.5s var(--ease-slide), height 0.5s var(--ease-slide);
+}
+
+/* o fundo passa a ser da pílula que desliza; o texto troca de cor no mesmo ritmo */
+.pill[data-pill] > :is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']) {
+  background: none;
+  box-shadow: none;
+}
+
+.pill > button {
+  transition: color 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill[data-slide]::before,
+  .pill > button {
+    transition: none;
+  }
+}
+
+/* conteúdo que troca junto com um seletor: entra de leve, pelo lado certo */
+.slide-in {
+  animation: slide-in 0.45s var(--ease-slide) backwards;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-in {
+    animation: none;
+  }
+}

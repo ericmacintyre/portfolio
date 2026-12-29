@@ -1,3 +1,4 @@
+import { usePill } from '../lib/usePill'
 import { useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { useSettings, type ThemePref } from './settings'
@@ -29,6 +30,9 @@ export function ControlCenter({ onClose }: { onClose: () => void }) {
     { v: 'auto', label: t('cc.auto') },
   ]
 
+  const themePill = usePill<HTMLDivElement>()
+  const langPill = usePill<HTMLDivElement>()
+
   return (
     <motion.div
       ref={ref}
@@ -41,7 +45,7 @@ export function ControlCenter({ onClose }: { onClose: () => void }) {
     >
       <section className="cc__tile">
         <h2 className="cc__label">{t('cc.appearance')}</h2>
-        <div className="cc__seg" role="radiogroup" aria-label={t('cc.appearance')}>
+        <div ref={themePill} className="cc__seg pill" role="radiogroup" aria-label={t('cc.appearance')}>
           {themes.map((o) => (
             <button key={o.v} type="button" role="radio" aria-checked={theme === o.v} onClick={() => setTheme(o.v)}>
               {o.label}
@@ -51,7 +55,7 @@ export function ControlCenter({ onClose }: { onClose: () => void }) {
       </section>
       <section className="cc__tile">
         <h2 className="cc__label">{t('cc.language')}</h2>
-        <div className="cc__seg" role="radiogroup" aria-label={t('cc.language')}>
+        <div ref={langPill} className="cc__seg pill" role="radiogroup" aria-label={t('cc.language')}>
           <button type="button" role="radio" aria-checked={lang === 'pt'} onClick={() => setLang('pt')} lang="pt-BR">
             Português
           </button>
