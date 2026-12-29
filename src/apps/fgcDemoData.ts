@@ -90,6 +90,7 @@ export const offers: Offer[] = [
     risk: { pt: 'baixo', en: 'low' },
     rating: { pt: 'AA (fictícia)', en: 'AA (fictional)' },
     tag: { pt: 'Isento de IR', en: 'Income-tax free' },
+    taxFree: true,
     fgc: true,
     cents: { min: 50_000, unit: 10_000 },
   },
