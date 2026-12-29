@@ -156,6 +156,8 @@ export const strings = {
   },
   'case.tree': { pt: 'Árvore de decisão.', en: 'Decision tree.' },
   'case.comment': { pt: 'Comentário no Behance', en: 'Comment on Behance' },
+  'widget.reached': { pt: 'Clientes impactados', en: 'Customers reached' },
+  'widget.talkShort': { pt: 'Agendar', en: 'Book a call' },
   'widget.impact': { pt: '+3 milhões de clientes impactados', en: '3 million+ customers reached' },
   'about.stat1': { pt: '+3 milhões', en: '3 million+' },
   'about.stat1Label': { pt: 'Clientes impactados pelos meus projetos', en: 'Customers reached by my projects' },

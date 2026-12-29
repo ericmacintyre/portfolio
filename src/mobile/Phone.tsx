@@ -130,14 +130,16 @@ function HomeScreen() {
           <h1 className="pwidget__name">
             <Lockup />
           </h1>
+          <p className="pwidget__impact">
+            <strong>{t('about.stat1')}</strong> <span>{t('widget.reached')}</span>
+          </p>
           <p className="pwidget__role">
             {profile.name} · {profile.role[lang]}
-            <span className="pwidget__impact">{t('widget.impact')}</span>
           </p>
           <div className="pwidget__actions">
           <button
             type="button"
-            className="btn btn--primary pwidget__cta pwidget__cta--main"
+            className="btn btn--primary pwidget__cta"
             onClick={(e) => {
               rememberTap(e)
               openApp('projects')
@@ -148,12 +150,13 @@ function HomeScreen() {
           <button
             type="button"
             className="btn pwidget__cta"
+            aria-label={t('widget.talk')}
             onClick={(e) => {
               rememberTap(e)
               openContact('schedule')
             }}
           >
-            {t('widget.talk')}
+            {t('widget.talkShort')}
           </button>
           <a
             className="btn btn--whats pwidget__cta"

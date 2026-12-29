@@ -554,12 +554,6 @@
   }
 }
 
-.pwidget__impact {
-  display: block;
-  margin-top: 0.125rem;
-  font-weight: 600;
-  color: var(--text);
-}
 .lang--island button {
   position: relative;
 }
@@ -588,36 +582,74 @@
   background: #fff;
 }
 
-/* "Ver projetos" na linha toda; embaixo, agendar e WhatsApp sempre lado a lado */
-.pwidget__actions {
-  display: grid;
-  grid-template-columns: auto auto;
+/* o número ocupa o vazio ao lado do logo e os três convites ficam numa linha só:
+   assim o widget mantém a altura dele e a grade não encolhe */
+.pwidget--hello {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1rem;
 }
 
-.pwidget__cta--main {
+.pwidget--hello > * {
   grid-column: 1 / -1;
 }
 
-.pwidget__cta {
+.pwidget--hello > .pwidget__name {
+  grid-column: 1;
+  width: min(12.5rem, 50vw);
+}
+
+.pwidget--hello > .pwidget__impact {
+  grid-column: 2;
+  align-self: center;
+  margin-top: 0.375rem;
+  font-size: var(--fs-12);
+  line-height: 1.25;
+  color: var(--text-2);
+}
+
+.pwidget__impact strong {
+  display: block;
+  font-size: var(--fs-15);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+  color: var(--text);
+}
+
+.pwidget__actions {
+  flex-wrap: nowrap;
+  gap: 0.375rem;
+}
+
+.pwidget__cta {
+  flex: 1 1 auto;
+  padding-inline: 0.625rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 24em), (max-height: 33.75em) {
+  .pwidget__cta {
+    font-size: var(--fs-13);
+  }
 }
 
 @media (max-width: 22em), (max-height: 33.75em) {
   .pwidget__cta {
-    padding-inline: 0.5rem;
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
   }
 }
 
-/* telas baixas: as bolinhas usam a altura toda do widget, para nenhuma ser cortada */
+@media (max-height: 33.75em) {
+  .pwidget--hello > .pwidget__impact {
+    display: none;
+  }
+}
+
+/* telas baixas: as bolinhas ficam no meio do widget, sem cortar a primeira */
 @media (max-height: 44em) {
   .home .stack__dots {
     top: 50%;
-  }
-}
-
-/* deitado há pouca altura: o número fica no Sobre e nos cases */
-@media (orientation: landscape) and (max-height: 33.75em) {
-  .pwidget__impact {
-    display: none;
   }
 }
