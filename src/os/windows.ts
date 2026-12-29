@@ -71,11 +71,12 @@ export function workArea() {
   return { x: 0, y: top, w: vw, h: vh - top - dockReserve() + rem(0.5) }
 }
 
-/** O Sobre com que o site abre: pequeno, encostado nas pastas, para não disputar com os projetos. */
+/** O Sobre com que o site abre: horizontal e baixo, encostado nas pastas. */
 export function startAbout(): Rect {
   const area = workArea()
-  const w = rem(25)
-  return { x: area.w - rem(11.25) - w, y: area.y + rem(1.5), w, h: Math.min(rem(31), area.h - rem(3)) }
+  const right = area.w - rem(11.25)
+  const w = Math.max(rem(25), Math.min(rem(42), right - widgetsEnd() - rem(1)))
+  return { x: right - w, y: area.y + rem(1.5), w, h: Math.min(rem(28), area.h - rem(3)) }
 }
 
 /** onde termina a coluna de widgets (as larguras são as do Desktop.css) */

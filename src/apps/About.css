@@ -231,3 +231,17 @@
     gap: 1.5rem;
   }
 }
+
+/* janela larga: logo e retrato lado a lado, e o texto usa a largura toda */
+@container (min-width: 27.5rem) {
+  .about:not(.about--mobile) .about__page {
+    max-width: 38rem;
+    gap: 1.75rem;
+  }
+
+  .about:not(.about--mobile) .about__head {
+    grid-template-columns: min(12.5rem, 38%) auto;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
