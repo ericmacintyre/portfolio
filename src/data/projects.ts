@@ -16,9 +16,9 @@ export type Section = { heading: L; body: L[] }
 /** Só dois campos: são as pastas da tela inicial, o filtro de Projetos e a ficha do case */
 export type Area = 'product' | 'identity'
 
-export const areas: Record<Area, { name: L; color: string; /** widget do celular */ widget: { cover: string; accent: string; bg: string } }> = {
-  product: { name: { pt: 'Product Design', en: 'Product Design' }, color: '#7a3cff', widget: { cover: 'fgc-capa', accent: '#b99dff', bg: '#7a3cff' } },
-  identity: { name: { pt: 'Identidade visual', en: 'Visual Identity' }, color: '#f5f8e1', widget: { cover: 'healthy-1', accent: '#b99dff', bg: '#7a3cff' } },
+export const areas: Record<Area, { name: L; color: string }> = {
+  product: { name: { pt: 'Product Design', en: 'Product Design' }, color: '#7a3cff' },
+  identity: { name: { pt: 'Identidade visual', en: 'Visual Identity' }, color: '#f5f8e1' },
 }
 
 export type Project = {
@@ -51,6 +51,8 @@ export type Project = {
   coverBg?: string
   /** imagem do widget da mesa, quando a capa larga não cabe bem nele */
   teaser?: string
+  /** altura do recorte da capa no widget comprido do celular (object-position) */
+  focusY?: string
   /** só redesigns têm antes/depois; `afterSection` é a seção depois da qual o comparador entra */
   compare?: { before: ProjectImage; after: ProjectImage; afterSection: number }
   sections: Section[]
@@ -764,6 +766,7 @@ export const projects: Project[] = [
 
   {
     slug: 'raizes',
+    focusY: '12%',
     name: { pt: 'Raízes', en: 'Raízes' },
     tagline: { pt: 'Sabor sem glúten', en: 'Gluten-free flavor' },
     sector: { pt: 'Alimentação sem glúten', en: 'Gluten-free food' },
@@ -780,7 +783,7 @@ export const projects: Project[] = [
     ],
     link: { kind: 'behance', url: 'https://www.behance.net/gallery/208384195/Raizes-sabor-sem-gluten' },
     cover: {
-      key: 'raizes-1',
+      key: 'raizes-1', // no widget comprido, o recorte sobe para mostrar o logotipo inteiro
       alt: {
         pt: 'Capa: logotipo Raízes sobre verde, com um pote de alho e a frase "sabor sem glúten".',
         en: 'Cover: the Raízes logotype on green, with a jar of garlic and the line "gluten-free flavor".',

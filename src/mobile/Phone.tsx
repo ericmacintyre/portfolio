@@ -8,12 +8,11 @@ import { Wallpaper } from '../os/Wallpaper'
 import { useWindows, topWindow, type AppId } from '../os/windows'
 import { ShellProvider } from '../os/Window'
 import { useReducedMotion } from '../os/settings'
-import { openApp, openArea, openContact, openProject, whatsappHref } from '../os/actions'
+import { openApp, openContact, openProject, whatsappHref } from '../os/actions'
 import { Toasts } from '../os/Desktop'
 import { AppContent, windowTitle, appMeta } from '../apps/registry'
 import { AppIcon, type IconName } from '../brand/icons'
-import { areaList, projects } from '../data/projects'
-import { Pic } from '../lib/Pic'
+import { projects } from '../data/projects'
 import { profile } from '../data/profile'
 import { useT, useLang } from '../i18n'
 import './Phone.css'
@@ -28,11 +27,10 @@ type Tile =
   | { kind: 'app'; app: AppId; icon: IconName }
   | { kind: 'link'; href: string; icon: IconName; label: string }
 
-// Grade de iPhone: 4 colunas, widgets pequenos de 2×2 e 4 apps no Dock. Os widgets dos dois
-// campos ocupam as duas primeiras fileiras; nas outras duas, o dos protótipos e quatro apps.
+// Grade de iPhone: 4 colunas, um widget médio (4×2) que passa por todos os projetos e,
+// embaixo, os apps; 4 apps ficam fixos no Dock.
 const apps: Tile[] = [
   { kind: 'app', app: 'about', icon: 'about' },
-  { kind: 'app', app: 'notes', icon: 'notes' },
   { kind: 'app', app: 'trash', icon: 'trash' },
 ]
 
@@ -162,21 +160,19 @@ function HomeScreen() {
         </section>
 
         <ul className="home__grid">
-          {areaList.map((a) => (
-            <li key={a.key} className="home__feature">
-              <AreaWidget area={a} />
-            </li>
-          ))}
           <li className="home__feature">
             <WidgetStack
               className="pwidget pwidget--latest"
-              compact
+              items={projects}
               sizes="(min-width: 37.5em) 750px, 480px"
               onOpen={(slug, e) => {
                 rememberTap(e)
                 openProject(slug)
               }}
             />
+          </li>
+          <li>
+            <TileButton tile={{ kind: 'app', app: 'projects', icon: 'files' }} />
           </li>
           <li>
             <SocialFolder />
@@ -197,7 +193,7 @@ function HomeScreen() {
           <AppIcon name="whatsapp" size={64} />
         </a>
         <TileButton tile={{ kind: 'app', app: 'contact', icon: 'contact' }} bare />
-        <TileButton tile={{ kind: 'app', app: 'projects', icon: 'files' }} bare />
+        <TileButton tile={{ kind: 'app', app: 'notes', icon: 'notes' }} bare />
       </nav>
     </>
   )
@@ -230,35 +226,6 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
       <AppIcon name={tile.icon} size={64} />
       {!bare && <span className="tile__label">{label}</span>}
     </button>
-  )
-}
-
-/** Widget pequeno (2×2) de um campo: a capa de um projeto e o nome; abre Projetos já filtrado. */
-function AreaWidget({ area }: { area: (typeof areaList)[number] }) {
-  const t = useT()
-  return (
-    <div className="pwidget pwidget--latest pwidget--area">
-      <button
-        type="button"
-        className="stack__item"
-        style={{ ['--w-accent' as string]: area.widget.accent, ['--w-bg' as string]: area.widget.bg }}
-        onClick={(e) => {
-          rememberTap(e)
-          openArea(area.key)
-        }}
-      >
-        <span className="stack__pic">
-          <Pic k={area.widget.cover} alt="" sizes="(min-width: 37.5em) 375px, 240px" />
-        </span>
-        <span className="stack__label">
-          <small>{t('desk.count', { n: area.count })}</small>
-          <strong>
-            {t(area.name)}
-            <span>.</span>
-          </strong>
-        </span>
-      </button>
-    </div>
   )
 }
 

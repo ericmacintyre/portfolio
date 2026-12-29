@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { projects, type Project } from '../data/projects'
+import { areas, projects, type Project } from '../data/projects'
 import { useLang, useT } from '../i18n'
 import { Pic } from '../lib/Pic'
 import { useReducedMotion } from './settings'
@@ -15,8 +15,9 @@ const HOLD = 20000
  * Pilha de widgets, como a do macOS e do iPhone: gira sozinha, e dá para rolar, arrastar ou
  * usar as bolinhas. Para com o mouse ou o foco em cima e não gira com movimento reduzido.
  */
-export function WidgetStack({ className, sizes, compact, onOpen }: { className: string; sizes: string; compact?: boolean; onOpen: (slug: Project['slug'], e: MouseEvent) => void }) {
+export function WidgetStack({ className, sizes, items = cases, onOpen }: { className: string; sizes: string; /** os projetos que passam; sem isto, só os interativos */ items?: Project[]; onOpen: (slug: Project['slug'], e: MouseEvent) => void }) {
   const t = useT()
+  const all = items !== cases
   const lang = useLang()
   const reduced = useReducedMotion()
   const list = useRef<HTMLUListElement>(null)
@@ -30,12 +31,12 @@ export function WidgetStack({ className, sizes, compact, onOpen }: { className: 
   }
 
   useEffect(() => {
-    if (reduced || cases.length < 2) return
+    if (reduced || items.length < 2) return
     const id = window.setInterval(() => {
       const el = list.current
       if (!el || document.hidden || over.current || Date.now() < until.current) return
       const i = Math.round(el.scrollTop / el.clientHeight)
-      go((i + 1) % cases.length)
+      go((i + 1) % items.length)
     }, EVERY)
     return () => window.clearInterval(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -47,7 +48,7 @@ export function WidgetStack({ className, sizes, compact, onOpen }: { className: 
     <div
       className={`stack ${className}`}
       role="group"
-      aria-label={t('widget.stack')}
+      aria-label={t(all ? 'app.projects' : 'widget.stack')}
       onPointerEnter={(e) => e.pointerType === 'mouse' && (over.current = true)}
       onPointerLeave={() => (over.current = false)}
       onFocus={(e) => e.target.matches(':focus-visible') && (over.current = true)}
@@ -63,17 +64,17 @@ export function WidgetStack({ className, sizes, compact, onOpen }: { className: 
           setAt(Math.round(el.scrollTop / el.clientHeight))
         }}
       >
-        {cases.map((p) => (
+        {items.map((p) => (
           <li key={p.slug}>
-            <button type="button" className="stack__item" onClick={(e) => onOpen(p.slug, e)} style={{ ['--w-accent' as string]: p.glow, ['--w-bg' as string]: p.coverBg }} aria-label={`${p.name[lang]}, ${p.tagline[lang]}`}>
+            <button type="button" className="stack__item" onClick={(e) => onOpen(p.slug, e)} style={{ ['--w-accent' as string]: p.glow, ['--w-bg' as string]: p.coverBg ?? p.accent, ['--w-y' as string]: all ? p.focusY : undefined }} aria-label={`${p.name[lang]}, ${p.tagline[lang]}`}>
               <span className="stack__pic">
                 {/* a versão larga enche a altura sem cortar o celular em cima nem embaixo */}
-                <Pic k={p.teaser ?? p.hero ?? p.cover.key} alt="" sizes={sizes} />
+                <Pic k={(all ? undefined : p.teaser) ?? p.hero ?? p.cover.key} alt="" sizes={sizes} />
               </span>
               <span className="stack__label">
-                <small>{t(compact ? 'case.interactiveTag' : 'case.interactive')}</small>
+                <small>{all ? [areas[p.area].name[lang], p.demo && t('case.interactiveTag')].filter(Boolean).join(' · ') : t('case.interactive')}</small>
                 <strong>
-                  {((compact && p.short) || p.name)[lang]}
+                  {p.name[lang]}
                   <span>.</span>
                 </strong>
               </span>
@@ -81,9 +82,9 @@ export function WidgetStack({ className, sizes, compact, onOpen }: { className: 
           </li>
         ))}
       </ul>
-      {cases.length > 1 && (
+      {items.length > 1 && (
         <div className="stack__dots">
-          {cases.map((p, i) => (
+          {items.map((p, i) => (
             <button
               key={p.slug}
               type="button"
