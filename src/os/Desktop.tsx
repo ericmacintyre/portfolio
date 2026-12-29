@@ -1,3 +1,4 @@
+import { WidgetStack } from './WidgetStack'
 import { Lockup } from '../brand/Wordmark'
 import { useEffect, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -14,7 +15,6 @@ import { AppContent, windowTitle } from '../apps/registry'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
 import { FolderIcon, Mark } from '../brand/icons'
-import { Pic } from '../lib/Pic'
 import { useT, useLang } from '../i18n'
 import './Desktop.css'
 
@@ -72,7 +72,6 @@ export function Desktop() {
 function Widgets() {
   const t = useT()
   const lang = useLang()
-  const latest = projects[0]
   return (
     <aside className="widgets" aria-label="Widgets">
       <section className="widget widget--hello">
@@ -99,22 +98,7 @@ function Widgets() {
         </div>
       </section>
 
-      <button
-        type="button"
-        className="widget widget--latest"
-        onClick={() => openProject(latest.slug)}
-        style={{ ['--w-accent' as string]: latest.accent }}
-        aria-label={`${t('widget.latest')}: ${latest.name[lang]}, ${latest.tagline[lang]}`}
-      >
-        <Pic k={latest.teaser ?? latest.cover.key} alt="" sizes="(max-width: 1180px) 300px, 340px" />
-        <span className="widget__latest-label">
-          <small>{t('widget.latest')}</small>
-          <strong>
-            {latest.name[lang]}
-            <span>.</span>
-          </strong>
-        </span>
-      </button>
+      <WidgetStack className="widget widget--latest" sizes="(max-width: 1180px) 300px, 340px" onOpen={(slug) => openProject(slug)} />
     </aside>
   )
 }

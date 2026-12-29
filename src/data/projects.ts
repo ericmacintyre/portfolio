@@ -14,7 +14,7 @@ export type ProjectImage = { key: string; alt: L; pair?: true }
 export type Section = { heading: L; body: L[] }
 
 export type Project = {
-  slug: 'fluxo-de-reinvestimento' | 'fluxo-de-criacao-de-consorcio' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
+  slug: 'fluxo-de-reinvestimento' | 'criacao-de-consorcio' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
   name: L
   /** nome curto, para os espaços apertados do celular */
   short?: L
@@ -167,8 +167,8 @@ export const projects: Project[] = [
   // Case de produto, com as mesmas regras do reinvestimento: sem o nome da empresa e com
   // valores, prazos e parcelas inventados.
   {
-    slug: 'fluxo-de-criacao-de-consorcio',
-    name: { pt: 'Fluxo de criação de consórcio', en: 'Consórcio flow' },
+    slug: 'criacao-de-consorcio',
+    name: { pt: 'Criação de consórcio', en: 'Consórcio flow' },
     short: { pt: 'Consórcio', en: 'Consórcio' },
     tagline: { pt: 'Compra em grupo, da simulação ao especialista, no WhatsApp', en: 'Brazil’s group purchase plan, from simulation to specialist, on WhatsApp' },
     sector: { pt: 'Investimentos', en: 'Investments' },

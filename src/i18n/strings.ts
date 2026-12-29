@@ -74,7 +74,8 @@ export const strings = {
   'widget.seeWork': { pt: 'Ver projetos', en: 'See work' },
   'widget.talk': { pt: 'Agendar conversa', en: 'Book a time to talk' },
   'widget.whatsapp': { pt: 'Enviar mensagem no WhatsApp', en: 'Send a WhatsApp message' },
-  'widget.latest': { pt: 'Mais recente', en: 'Latest' },
+  'widget.stack': { pt: 'Projetos interativos', en: 'Interactive projects' },
+  'widget.show': { pt: 'Mostrar', en: 'Show' },
 
   // janela
   'win.close': { pt: 'Fechar', en: 'Close' },

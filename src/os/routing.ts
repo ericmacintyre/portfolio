@@ -19,7 +19,7 @@ const appPaths: Partial<Record<AppId, L>> = {
 const schedulePath: L = { pt: 'agendar', en: 'schedule' }
 const slugEn: Partial<Record<Project['slug'], string>> = {
   'fluxo-de-reinvestimento': 'reinvestment-flow',
-  'fluxo-de-criacao-de-consorcio': 'consorcio-flow',
+  'criacao-de-consorcio': 'consorcio-flow',
 }
 
 const pathToApp = Object.fromEntries(
@@ -28,14 +28,21 @@ const pathToApp = Object.fromEntries(
     [v.en, k],
   ]),
 ) as Record<string, AppId>
-const pathToSlug = Object.fromEntries(
+// endereços antigos que já foram publicados
+const oldPaths: Record<string, Project['slug']> = {
+  'fluxo-de-criacao-de-consorcio': 'criacao-de-consorcio',
+  'purchase-plan-flow': 'criacao-de-consorcio',
+  'purchase-plan-creation': 'criacao-de-consorcio',
+}
+const pathToSlug = {
+  ...oldPaths,
+  ...Object.fromEntries(
   projects.flatMap((p) => [
     [p.slug, p.slug],
     [slugEn[p.slug] ?? p.slug, p.slug],
   ]),
-) as Record<string, Project['slug']>
-// endereço antigo, que já pode ter sido compartilhado
-pathToSlug['purchase-plan-flow'] = 'fluxo-de-criacao-de-consorcio'
+),
+} as Record<string, Project['slug']>
 
 export function parseHash(hash: string): { app: AppId; slug?: Project['slug']; tab?: ContactTab } | null {
   const path = decodeURIComponent(hash.replace(/^#\/?/, '')).toLowerCase()
