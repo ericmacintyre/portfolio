@@ -72,13 +72,13 @@ export const projects: Project[] = [
     cover: {
       key: 'reinvestimento-capa',
       alt: {
-        pt: 'Capa: uma mão segura um celular dobrável com a mensagem “Sua renda fixa venceu!” no WhatsApp, sobre um degradê verde e azul.',
-        en: 'Cover: a hand holds a foldable phone showing the WhatsApp message “Your fixed income has matured!”, over a green and blue gradient.',
+        pt: 'Capa: uma mão segura um iPhone com a mensagem “Sua renda fixa venceu!” no WhatsApp, sobre um degradê verde e azul.',
+        en: 'Cover: a hand holds an iPhone showing the WhatsApp message “Your fixed income has matured!”, over a green and blue gradient.',
       },
     },
     hero: 'reinvestimento-larga',
     demo: 'reinvestimento',
-    coverBg: '#118467',
+    coverBg: '#0c5744',
     sections: [
       {
         heading: { pt: 'Contexto.', en: 'Context.' },
@@ -146,8 +146,8 @@ export const projects: Project[] = [
         key: 'reinvestimento-mockup',
         pair: true,
         alt: {
-          pt: 'Mão segurando um celular dobrável com a mensagem “Sua renda fixa venceu!” e os botões “Sim, por favor” e “Agora não”.',
-          en: 'A hand holding a foldable phone with the message “Your fixed income has matured!” and the buttons “Yes, please” and “Not now”.',
+          pt: 'Mão segurando um iPhone com a mensagem “Sua renda fixa venceu!” e os botões “Sim, por favor” e “Agora não”.',
+          en: 'A hand holding an iPhone with the message “Your fixed income has matured!” and the buttons “Yes, please” and “Not now”.',
         },
       },
       {
@@ -290,12 +290,12 @@ export const projects: Project[] = [
     cover: {
       key: 'consorcio-capa',
       alt: {
-        pt: 'Capa: uma mão segura um celular dobrável com uma proposta fictícia de consórcio no WhatsApp, sobre um degradê dourado.',
-        en: 'Cover: a hand holds a foldable phone showing a fictional purchase plan offer on WhatsApp, over a golden gradient.',
+        pt: 'Capa: uma mão segura um iPhone com uma proposta fictícia de consórcio no WhatsApp, sobre um degradê dourado.',
+        en: 'Cover: a hand holds an iPhone showing a fictional purchase plan offer on WhatsApp, over a golden gradient.',
       },
     },
     hero: 'consorcio-larga',
-    coverBg: '#aa6018',
+    coverBg: '#6b3608',
     demo: 'consorcio',
     sections: [
       {
@@ -360,8 +360,8 @@ export const projects: Project[] = [
         key: 'consorcio-mockup',
         pair: true,
         alt: {
-          pt: 'Mão segurando um celular dobrável com o carrossel de propostas fictícias para um imóvel, com crédito, prazo e parcela.',
-          en: 'A hand holding a foldable phone with a carousel of fictional property offers, with credit, term and installment.',
+          pt: 'Mão segurando um iPhone com o carrossel de propostas fictícias para um imóvel, com crédito, prazo e parcela.',
+          en: 'A hand holding an iPhone with a carousel of fictional property offers, with credit, term and installment.',
         },
       },
       {
