@@ -125,7 +125,7 @@ export type Offer = {
   rating: L
   tag: L
   /** isento de imposto de renda para pessoas físicas */
-  taxFree?: true
+  taxFree?: boolean
   fgc: boolean
   /** mínimo e preço unitário em centavos, para as contas da tela de valor */
   cents: { min: number; unit: number }
