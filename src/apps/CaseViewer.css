@@ -81,11 +81,9 @@
 }
 
 .case__facts dt {
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
   font-weight: 600;
   color: var(--text-3);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .case__facts dd {
@@ -333,6 +331,15 @@
   object-fit: cover;
 }
 
+.case__cap {
+  max-width: 80ch;
+  margin-bottom: 1.5rem;
+  font-size: var(--fs-13);
+  line-height: 1.5;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
 .case__shot {
   display: block;
   width: 100%;
@@ -395,8 +402,6 @@
 .case__next-label {
   font-size: var(--fs-11);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--text-3);
 }
 
@@ -670,27 +675,6 @@
 :root[data-theme='dark'] .case__dot,
 :root[data-theme='dark'] .case__h .dot {
   color: var(--case-glow);
-}
-
-.case__stat {
-  justify-self: start;
-  display: grid;
-  gap: 0.125rem;
-  margin-top: 0.75rem;
-  padding: 0.5rem 0.875rem;
-  border: 1px solid color-mix(in srgb, var(--case-glow) 45%, transparent);
-  border-radius: 0.75rem;
-  font-size: var(--fs-13);
-  line-height: 1.4;
-  color: var(--text-2);
-  background: color-mix(in srgb, var(--case-accent) 18%, transparent);
-}
-
-.case__stat strong {
-  font-size: var(--fs-20);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--text);
 }
 
 .case__steps {

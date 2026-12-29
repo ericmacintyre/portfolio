@@ -66,19 +66,6 @@
   gap: 1.25rem;
 }
 
-.note__steps li {
-  display: grid;
-  grid-template-columns: 2.125rem 1fr;
-  gap: 0.75rem;
-}
-
-.note__num {
-  padding-top: 0.1875rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-12);
-  color: var(--link);
-}
-
 .note__group + .note__group {
   margin-top: 2rem;
   padding-top: 1.75rem;

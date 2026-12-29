@@ -74,6 +74,8 @@ export const strings = {
   'widget.seeWork': { pt: 'Ver projetos', en: 'See work' },
   'widget.talk': { pt: 'Agendar conversa', en: 'Book a time to talk' },
   'widget.whatsapp': { pt: 'Enviar mensagem no WhatsApp', en: 'Send a WhatsApp message' },
+  // vem antes de “WhatsApp” no widget do computador; some em tela estreita
+  'widget.whatsappCta': { pt: 'Me envie um', en: 'Send me a' },
   'widget.stack': { pt: 'Projetos interativos', en: 'Interactive projects' },
   'widget.show': { pt: 'Mostrar', en: 'Show' },
 
@@ -139,22 +141,21 @@ export const strings = {
   'about.does': { pt: 'Especialidades', en: 'Skills' },
   'about.since': { pt: 'No Behance desde', en: 'On Behance since' },
   'about.lead': {
-    pt: 'Desenho produtos digitais e marcas que funcionam na vida de clientes reais.',
-    en: 'I design digital products and brands that work for real customers.',
+    pt: 'Vim do design gráfico e aprendi UX trabalhando. Hoje cuido sozinho do design dos fluxos de WhatsApp da XP Investimentos.',
+    en: 'I came from graphic design and learned UX on the job. Today I’m the sole designer of XP Investimentos’ WhatsApp flows.',
   },
   'about.p1': {
-    pt: 'Sou Product Designer e já fiz diversos projetos para a XP Investimentos: jornadas, interfaces e fluxos conversacionais no WhatsApp, do problema à entrega para o time de desenvolvimento.',
-    en: 'I’m a Product Designer and have worked on a wide range of projects for XP Investimentos: journeys, interfaces and conversational flows on WhatsApp, from the problem to developer handoff.',
+    pt: 'Entrei na XP em 2025 para fazer e-mail marketing e o site da Expert, o evento anual da empresa. Três meses depois, passei para o WhatsApp: estruturo as jornadas, desenho as telas, escrevo as mensagens e fecho tudo com stakeholders e desenvolvedores.',
+    en: 'I joined XP in 2025 to work on email marketing and the website for Expert, the company’s annual event. Three months later I moved to WhatsApp: I structure the journeys, design the screens, write the messages and work it all out with stakeholders and developers.',
   },
   'about.p2': {
-    pt: 'Também crio identidades visuais e embalagens. Para o seu projeto, isso significa uma pessoa só cuidando da marca e do produto, com o mesmo critério nos dois.',
-    en: 'I also create visual identities and packaging. For your project, that means one person looking after both brand and product, with the same standard for each.',
+    pt: 'O design gráfico continua por aqui, em identidades visuais e embalagens como as da Kozok, da Tecinsoles e da Healthy Creatives.',
+    en: 'Graphic design is still here, in visual identities and packaging such as Kozok, Tecinsoles and Healthy Creatives.',
   },
   'about.p3': {
     pt: 'Tem um projeto em mente? Conte o que você precisa resolver.',
     en: 'Have a project in mind? Tell me what you need to solve.',
   },
-  'case.tree': { pt: 'Árvore de decisão.', en: 'Decision tree.' },
   'case.comment': { pt: 'Comentário no Behance', en: 'Comment on Behance' },
   'widget.talkShort': { pt: 'Agendar conversa', en: 'Book a call' },
   'about.stat1': { pt: '+3 milhões', en: '3 million+' },

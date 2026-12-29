@@ -13,7 +13,6 @@ import { Dotted } from '../lib/Dotted'
 import { ChatDemo } from './ChatDemo'
 import { ConsorcioDemo } from './ConsorcioDemo'
 import { FgcDemo } from './FgcDemo'
-import { FlowTree } from './FlowTree'
 import { testimonials } from '../data/profile'
 import './CaseViewer.css'
 
@@ -136,11 +135,6 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
               </button>
             </div>
           )}
-          {p.demo && (
-            <p className="case__stat">
-              <strong>{t('about.stat1')}</strong> <span>{t('about.stat1Label')}</span>
-            </p>
-          )}
           {!(p.demo && mobile) && factsList}
         </header>
 
@@ -156,7 +150,6 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
                 <Body lines={s.body.map((b) => b[lang])} />
               </div>
             </section>
-            {p.slug === 'fluxo-de-reinvestimento' && i === 1 && <FlowTree />}
             {p.compare && i === p.compare.afterSection && <Compare key={p.slug} compare={p.compare} />}
           </Fragment>
         ))}
@@ -183,8 +176,8 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
             <Dotted>{t('case.applications')}</Dotted>
           </h2>
           {p.gallery.map((img, i) => (
+            <Fragment key={img.key}>
             <button
-              key={img.key}
               type="button"
               className={`case__shot${img.pair ? (p.gallery[i - 1]?.pair || p.gallery[i + 1]?.pair ? ' case__shot--pair' : ' case__shot--wide') : ''}`}
               onClick={() => setLightbox(galleryStart + i)}
@@ -192,6 +185,8 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
             >
               <Pic k={img.key} alt={img.alt[lang]} sizes={img.pair ? '(max-width: 900px) 50vw, 500px' : '(max-width: 900px) 100vw, 1000px'} />
             </button>
+            {img.caption && <p className="case__cap">{img.caption[lang]}</p>}
+            </Fragment>
           ))}
         </section>
         )}

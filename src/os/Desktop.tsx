@@ -87,10 +87,10 @@ function Widgets() {
         </p>
         <div className="widget__actions">
           <button type="button" className="btn btn--primary" onClick={() => openContact('schedule')}>
-            {t('widget.talk')}
+            {t('widget.talkShort')}
           </button>
-          <a className="btn btn--whats" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer" aria-label={t('widget.whatsapp')}>
-            {t('app.whatsapp')}
+          <a className="btn btn--whats" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer">
+            <span><span className="widget__lead">{t('widget.whatsappCta')} </span>{t('app.whatsapp')}</span>
           </a>
           <button type="button" className="btn" onClick={() => openApp('projects')}>
             {t('widget.seeWork')}

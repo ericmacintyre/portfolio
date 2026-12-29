@@ -9,7 +9,8 @@
 import type { L } from '../i18n'
 
 /** `pair`: duas imagens seguidas com `pair` ficam lado a lado na galeria */
-export type ProjectImage = { key: string; alt: L; pair?: true }
+/** `caption`: legenda curta embaixo da imagem (no par, vai na segunda) */
+export type ProjectImage = { key: string; alt: L; pair?: true; caption?: L }
 
 export type Section = { heading: L; body: L[] }
 
@@ -95,62 +96,62 @@ export const projects: Project[] = [
     coverBg: '#0c5744',
     sections: [
       {
-        heading: { pt: 'Contexto.', en: 'Context.' },
+        heading: { pt: 'O dinheiro parado.', en: 'Idle money.' },
         body: [
           {
-            pt: 'Quando uma renda fixa vence, o dinheiro para de render. Este fluxo avisa o cliente na hora e encurta o caminho até a próxima aplicação.',
-            en: 'When a fixed-income investment matures, the money stops earning. This flow lets customers know right away and shortens the path to the next investment.',
+            pt: 'Quando uma renda fixa vence, o dinheiro volta para a conta e para de render. Muita coisa pode passar entre esse dia e a próxima aplicação, então o fluxo avisa o cliente na hora, pelo WhatsApp, e já mostra onde investir de novo.',
+            en: 'When a fixed-income investment matures, the money goes back to the account and stops earning. A lot can happen between that day and the next investment, so the flow messages customers right away, on WhatsApp, and shows them where to invest again.',
           },
           {
-            pt: 'O projeto é real e chega a clientes de verdade; os dados são fictícios. Por confidencialidade, ocultei o nome da empresa.',
-            en: 'The project is real and reaches real customers; the data is fictional. For confidentiality, I hid the company’s name.',
+            pt: 'É um dos projetos que, somados, já chegaram a mais de 3 milhões de clientes.',
+            en: 'It is one of the projects that, together, have reached more than 3 million customers.',
           },
         ],
       },
       {
-        heading: { pt: 'Como funciona.', en: 'How it works.' },
+        heading: { pt: 'Do aviso à aplicação.', en: 'From notice to investment.' },
         body: [
           {
             pt: '1. A mensagem chega só para quem teve um investimento vencido.',
             en: '1. The message only goes to customers whose investment has matured.',
           },
           {
-            pt: '2. O cliente recebe uma prateleira de produtos em carrossel no WhatsApp, atualizada em tempo real.',
-            en: '2. Customers get a shelf of products in a WhatsApp carousel, updated in real time.',
+            pt: '2. O cliente recebe um carrossel de produtos no WhatsApp, atualizado em tempo real.',
+            en: '2. Customers get a carousel of products on WhatsApp, updated in real time.',
           },
           {
             pt: '3. “Investir agora” leva à plataforma da empresa, onde o investimento é concluído.',
             en: '3. “Invest now” leads to the company’s platform, where the investment is completed.',
           },
-        ],
-      },
-      {
-        heading: { pt: 'Decisões.', en: 'Decisions.' },
-        body: [
           {
-            pt: 'Cada mensagem faz uma coisa só: avisar, mostrar opções ou explicar. As respostas são botões, para avançar sem digitar.',
-            en: 'Each message does one thing: notify, show options or explain. Replies are buttons, so customers move forward without typing.',
-          },
-          {
-            pt: 'Os cartões trazem os mesmos dados no mesmo lugar. Quem já decidiu vai direto para a plataforma; quem tem dúvida abre os detalhes na conversa; e recusar exige só um toque.',
-            en: 'Cards show the same data in the same place. Those who have decided go straight to the platform, those who are unsure open the details in the chat, and declining takes just one tap.',
+            pt: 'Quem já decidiu pula os detalhes. Quem não quer nada disso recusa com um toque, e a conversa acaba ali.',
+            en: 'Those who have already decided skip the details. Those who want none of it decline with one tap, and the chat ends there.',
           },
         ],
       },
       {
-        heading: { pt: 'Meu papel.', en: 'My role.' },
+        heading: { pt: 'Um cartão para todos os produtos.', en: 'One card for every product.' },
         body: [
           {
-            pt: 'No WhatsApp, estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
-            en: 'On WhatsApp, I structured the journey, designed the screens, wrote the messages and handed the flow over to the development team.',
+            pt: 'Os produtos mudam o tempo todo, e desenhar uma imagem para cada um não faria sentido. Criei um layout só, em que taxa, prazo e valor mínimo são variáveis, e planejei a API que preenche e gera cada cartão.',
+            en: 'Products change all the time, and designing an image for each one would make no sense. I created a single layout, with rate, term and minimum amount as variables, and planned the API that fills in and generates each card.',
           },
           {
-            pt: 'Também criei o sistema de imagens e planejei a API que gera os cartões: um só layout, com os dados de cada renda fixa como variáveis.',
-            en: 'I also created the image system and planned the API that generates the cards: a single layout, with each fixed-income product’s data as variables.',
+            pt: 'Como tudo fica sempre no mesmo lugar, dá para comparar dois produtos só passando o dedo.',
+            en: 'Because everything stays in the same place, two products can be compared with a swipe.',
+          },
+        ],
+      },
+      {
+        heading: { pt: 'O que é meu e o que é do time.', en: 'What’s mine and what’s the team’s.' },
+        body: [
+          {
+            pt: 'No WhatsApp, a jornada, as telas, as mensagens e a passagem para o desenvolvimento são minhas.',
+            en: 'On WhatsApp, the journey, the screens, the messages and the developer handoff are mine.',
           },
           {
-            pt: 'No aplicativo, o trabalho foi em equipe: participei da experiência de investimento com o meu time, e não fui o único responsável. Mostro essa etapa, recriada com dados fictícios, porque ela completa a jornada do cliente.',
-            en: 'The app was a team effort: I worked on the investment experience together with my team and was not the only one responsible. I show that step, recreated with fictional data, because it completes the customer’s journey.',
+            pt: 'A parte do aplicativo foi feita em equipe, e eu participei dela. Recriei essa etapa aqui para a jornada não terminar no meio.',
+            en: 'The app part was a team effort, and I was one of the people on it. I recreated that step here so the journey doesn’t stop halfway.',
           },
         ],
       },
@@ -197,15 +198,11 @@ export const projects: Project[] = [
     demo: 'fgc',
     sections: [
       {
-        heading: { pt: 'Contexto.', en: 'Context.' },
+        heading: { pt: 'Um dinheiro que precisa ser pedido.', en: 'Money you have to ask for.' },
         body: [
           {
             pt: 'Quando um banco quebra, o Fundo Garantidor de Créditos (FGC) devolve o dinheiro de quem investiu nele, até um limite. Só que o cliente precisa pedir, por um app que quase ninguém conhece. Este fluxo acompanha esse caminho pelo WhatsApp, do cadastro até a volta aos investimentos.',
             en: 'When a bank fails, Brazil’s Credit Guarantee Fund (FGC) pays its investors back, up to a limit. But customers have to claim it, through an app few people know. This flow guides them on WhatsApp, from signing up to investing again.',
-          },
-          {
-            pt: 'O projeto é real e chegou a clientes de verdade; os dados são fictícios. Por confidencialidade, ocultei o nome da empresa e do banco.',
-            en: 'The project is real and reached real customers; the data is fictional. For confidentiality, I hid the names of the company and the bank.',
           },
         ],
       },
@@ -231,28 +228,28 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: { pt: 'Decisões.', en: 'Decisions.' },
+        heading: { pt: 'Quem lê pode estar com medo.', en: 'The reader may be afraid.' },
         body: [
           {
-            pt: 'Cada notificação só fala do que o cliente pode fazer naquele dia, e a etapa 2 confere se ele já se preparou. Quem perdeu a primeira mensagem recebe o passo a passo ali mesmo.',
-            en: 'Each notification only covers what customers can do that day, and stage 2 checks whether they are ready. Those who missed the first message get the steps right there.',
+            pt: 'Essas mensagens chegam para alguém que talvez ache que perdeu o dinheiro. Escrevi tudo em tom calmo, deixei perguntas como “É seguro?” respondidas na própria conversa e segurei a oferta de produtos até o dinheiro voltar.',
+            en: 'These messages reach someone who may think their money is gone. I wrote everything in a calm tone, answered questions like “Is it safe?” inside the chat, and held back product offers until the money had returned.',
           },
           {
-            pt: 'Quem recebe estas mensagens pode estar com medo de ter perdido dinheiro. Por isso, o tom é calmo, perguntas como “É seguro?” têm resposta na própria conversa, e a oferta de produtos só aparece depois que o dinheiro voltou.',
-            en: 'People getting these messages may be afraid they have lost money. So the tone is calm, questions like “Is it safe?” are answered in the chat, and products are only offered once the money is back.',
+            pt: 'A etapa 2 também pergunta se o cliente já se preparou. Quem perdeu a primeira mensagem recebe o passo a passo ali mesmo.',
+            en: 'Stage 2 also asks whether customers are ready. Those who missed the first message get the steps right there.',
           },
         ],
       },
       {
-        heading: { pt: 'Meu papel.', en: 'My role.' },
+        heading: { pt: 'Eu era novo no time.', en: 'I was new to the team.' },
         body: [
           {
-            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens, testei as conversas e passei o fluxo para o time de desenvolvimento.',
-            en: 'I structured the journey, designed the screens, wrote the messages, tested the conversations and handed the flow over to the development team.',
+            pt: 'Fiz este fluxo quando ainda era recente na equipe, e é o projeto que melhor mostra a minha evolução. Estruturei a jornada, desenhei as telas, escrevi as mensagens, testei as conversas e passei tudo para o desenvolvimento.',
+            en: 'I made this flow when I was still new to the team, and it is the project that best shows how I’ve grown. I structured the journey, designed the screens, wrote the messages, tested the conversations and handed it all over to development.',
           },
           {
-            pt: 'As telas do aplicativo, no fim da etapa 3, foram feitas em equipe. Elas aparecem aqui, recriadas com dados fictícios, para completar a jornada do cliente.',
-            en: 'The app screens, at the end of stage 3, were a team effort. They appear here, recreated with fictional data, to complete the customer’s journey.',
+            pt: 'As telas do aplicativo, no fim da etapa 3, foram feitas em equipe. Somando este e os outros projetos, são mais de 3 milhões de clientes.',
+            en: 'The app screens, at the end of stage 3, were a team effort. Counting this and my other projects, that’s more than 3 million customers.',
           },
         ],
       },
@@ -299,58 +296,37 @@ export const projects: Project[] = [
     demo: 'consorcio',
     sections: [
       {
-        heading: { pt: 'Contexto.', en: 'Context.' },
+        heading: { pt: 'Uma compra em grupo.', en: 'Buying as a group.' },
         body: [
           {
-            pt: 'Consórcio é uma compra planejada em grupo: cada pessoa paga parcelas e recebe uma carta de crédito para comprar um bem. Este fluxo simula propostas dentro do WhatsApp e leva quem se interessa até um especialista.',
-            en: 'A consórcio is a Brazilian group purchase plan: each person pays installments and receives credit to buy a home or a vehicle. This flow simulates offers inside WhatsApp and takes those interested to a specialist.',
-          },
-          {
-            pt: 'O projeto é real; os valores, prazos e parcelas são fictícios. Por confidencialidade, ocultei os nomes.',
-            en: 'The project is real; the amounts, terms and installments are fictional. For confidentiality, I hid the names.',
+            pt: 'No consórcio, cada pessoa do grupo paga parcelas e recebe uma carta de crédito para comprar um bem. O cliente quer saber quanto vai pagar por mês, e este fluxo responde isso com uma simulação dentro do WhatsApp.',
+            en: 'In a consórcio, a Brazilian group purchase plan, each person pays installments and receives credit to buy a home or a vehicle. Customers want to know what they will pay each month, and this flow answers that with a simulation inside WhatsApp.',
           },
         ],
       },
       {
-        heading: { pt: 'Como funciona.', en: 'How it works.' },
+        heading: { pt: 'Uma pergunta por vez.', en: 'One question at a time.' },
         body: [
           {
-            pt: '1. O cliente pede a simulação e escolhe o tipo de bem em uma lista.',
-            en: '1. Customers ask for a simulation and choose what they want to buy from a list.',
+            pt: 'Primeiro o bem, em uma lista. Depois o valor, a única coisa que o cliente digita, do jeito que quiser. O assistente repete o que entendeu antes de seguir, para um erro de digitação não virar uma proposta errada.',
+            en: 'First the purchase, from a list. Then the price, the only thing customers type, however they like. The assistant repeats what it understood before moving on, so a typo doesn’t turn into the wrong offer.',
           },
           {
-            pt: '2. Ele informa o valor aproximado, escrito do jeito que quiser.',
-            en: '2. They give an approximate price, written however they like.',
-          },
-          {
-            pt: '3. As propostas chegam em carrossel, com crédito, prazo e parcela. Dá para simular outro valor na hora.',
-            en: '3. The offers arrive in a carousel, with credit, term and installment. Customers can try another amount right away.',
-          },
-          {
-            pt: '4. “Tenho interesse” passa a conversa para um especialista, sem sair do WhatsApp.',
-            en: '4. “I’m interested” hands the chat over to a specialist, without leaving WhatsApp.',
+            pt: 'As propostas chegam em carrossel, com crédito, prazo e parcela. Uma delas mostra quanto a parcela muda com um crédito maior, e dá para simular outro valor na hora.',
+            en: 'The offers arrive in a carousel, with credit, term and installment. One of them shows how much the installment changes with more credit, and another amount can be tried right away.',
           },
         ],
       },
       {
-        heading: { pt: 'Decisões.', en: 'Decisions.' },
+        heading: { pt: 'Depois, uma pessoa.', en: 'Then, a person.' },
         body: [
           {
-            pt: 'Uma pergunta por vez: primeiro o bem, depois o valor. O que tem poucas respostas vira lista; só o valor, que é pessoal, é digitado.',
-            en: 'One question at a time: first the purchase, then the amount. Anything with few answers becomes a list; only the amount, which is personal, is typed.',
+            pt: 'Consórcio é um compromisso longo. “Tenho interesse” passa a conversa para um especialista, no mesmo WhatsApp.',
+            en: 'A consórcio is a long commitment. “I’m interested” hands the chat over to a specialist, in the same WhatsApp conversation.',
           },
           {
-            pt: 'O assistente repete o que entendeu antes de seguir, e o cartão deixa o valor do crédito em destaque. Uma das propostas mostra quanto a parcela muda com um crédito maior.',
-            en: 'The assistant repeats what it understood before moving on, and the card highlights the credit amount. One of the offers shows how much the installment changes with a higher credit amount.',
-          },
-        ],
-      },
-      {
-        heading: { pt: 'Meu papel.', en: 'My role.' },
-        body: [
-          {
-            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o time de desenvolvimento.',
-            en: 'I structured the journey, designed the screens, wrote the messages and handed the flow over to the development team.',
+            pt: 'Estruturei a jornada, desenhei as telas, escrevi as mensagens e passei o fluxo para o desenvolvimento. É mais um dos projetos que, juntos, passam de 3 milhões de clientes.',
+            en: 'I structured the journey, designed the screens, wrote the messages and handed the flow over to development. It is another of the projects that, together, have reached more than 3 million customers.',
           },
         ],
       },
@@ -450,6 +426,7 @@ export const projects: Project[] = [
     gallery: [
       {
         key: 'healthy-6',
+        caption: { pt: 'A caixa do Kit Criatividade. Da cabeça aberta saem lâmpada, lápis e nota musical.', en: 'The Creativity Kit box. A light bulb, pencils and a musical note come out of the open head.' },
         alt: {
           pt: 'Caixa branca do Kit Criatividade: Curcumina, Vitamina B12 e Bacopa Monnieri, com a ilustração de uma cabeça cheia de ideias.',
           en: 'The white Creativity Kit box: Curcumin, Vitamin B12 and Bacopa Monnieri, with a drawing of a head full of ideas.',
@@ -464,9 +441,10 @@ export const projects: Project[] = [
       },
       {
         key: 'healthy-4',
+        caption: { pt: 'A frente é a mesma nos três: muda só o nome do suplemento e a dose. O personagem trabalha de fone, com um café na mão.', en: 'All three share the same front: only the supplement name and the dose change. The character works with headphones on and a coffee in hand.' },
         alt: {
-          pt: 'As três caixas de suplemento, cada uma com um criativo diferente desenhado em azul.',
-          en: 'The three supplement boxes, each with a different creative drawn in blue.',
+          pt: 'As três caixas de suplemento, com o mesmo criativo desenhado em azul: de fone, no computador, com uma xícara na mão.',
+          en: 'The three supplement boxes, with the same creative drawn in blue: headphones on, at the computer, mug in hand.',
         },
       },
       {
@@ -478,6 +456,7 @@ export const projects: Project[] = [
       },
       {
         key: 'healthy-7',
+        caption: { pt: 'Na caixa de envio, as cores se invertem: traço branco sobre roxo.', en: 'On the mailer box, the colors flip: white lines on purple.' },
         alt: {
           pt: 'Caixa de papelão roxa com "Healthy Creatives" em branco e a ilustração de uma cabeça aberta de onde saem lápis, pincéis e uma lâmpada.',
           en: 'A purple mailer box with "Healthy Creatives" in white and a drawing of an open head spilling pencils, brushes and a light bulb.',
@@ -500,6 +479,7 @@ export const projects: Project[] = [
       },
       {
         key: 'healthy-9',
+        caption: { pt: 'A ecobag de algodão cru que acompanha o kit.', en: 'The raw-cotton bag that comes with the kit.' },
         pair: true,
         alt: {
           pt: 'Mão segurando a ecobag pelas alças.',
@@ -515,6 +495,7 @@ export const projects: Project[] = [
       },
       {
         key: 'healthy-11',
+        caption: { pt: 'Tudo junto no estande: cartazes, potes, caixas, kit e ecobag.', en: 'All together at the stand: posters, jars, boxes, kit and bag.' },
         alt: {
           pt: 'Estande roxo da marca com cartazes, potes, caixas, o kit e a ecobag.',
           en: 'The purple brand stand with posters, jars, boxes, the kit and the bag.',
@@ -612,6 +593,7 @@ export const projects: Project[] = [
     gallery: [
       {
         key: 'kozok-3',
+        caption: { pt: 'O logotipo em uma cor só, direto no papelão. O símbolo fica nas laterais e continua visível com as caixas empilhadas.', en: 'The logotype in a single color, straight on the cardboard. The symbol sits on the sides and stays visible when the boxes are stacked.' },
         alt: {
           pt: 'Caixas de papelão empilhadas com o logotipo Kozok impresso.',
           en: 'Stacked cardboard boxes printed with the Kozok logotype.',
@@ -619,6 +601,7 @@ export const projects: Project[] = [
       },
       {
         key: 'kozok-4',
+        caption: { pt: 'As formas de rota do conceito, ampliadas: outdoor, papelaria e cartões usam o mesmo desenho em escalas diferentes.', en: 'The route shapes from the concept, enlarged: billboard, stationery and cards use the same drawing at different scales.' },
         alt: {
           pt: 'Outdoor com a frase "Sua distribuidora favorita, de cara nova", seguido de papelaria, cartões, celular e caderno com a identidade Kozok.',
           en: 'A billboard reading "Your favorite distributor, with a new look", followed by Kozok stationery, business cards, a phone and a notebook.',
@@ -626,6 +609,7 @@ export const projects: Project[] = [
       },
       {
         key: 'kozok-5',
+        caption: { pt: '“Cheguei”: a fita fala com quem recebe a caixa.', en: '“Cheguei” means “I’m here”: the tape talks to whoever gets the box.' },
         alt: {
           pt: 'Fitas adesivas azuis e brancas com a palavra "cheguei" e o logotipo, e a página "cores & efeitos" com retícula de pontos azul.',
           en: 'Blue and white packing tape printed with "cheguei" (I’m here) and the logo, and the "colors & effects" page with a blue halftone.',

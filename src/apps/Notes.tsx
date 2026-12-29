@@ -57,11 +57,8 @@ function NoteBody({ note }: { note: Note }) {
         <ol className="note__steps">
           {g.steps.map((s, i) => (
             <li key={i}>
-              <span className="note__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3 className="eyebrow"><Dotted>{s.title[lang]}</Dotted></h3>
-                <p>{s.body[lang]}</p>
-              </div>
+              <h3 className="eyebrow"><Dotted>{s.title[lang]}</Dotted></h3>
+              <p>{s.body[lang]}</p>
             </li>
           ))}
         </ol>

@@ -78,7 +78,8 @@ export function Phone() {
             <header className="screen__bar">
               <button type="button" className="screen__back" onClick={() => useWindows.getState().close(top.id)}>
                 <svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" /></svg>
-                {below ? windowTitle(below, t) : t('mobile.home')}
+                {/* nome de projeto é comprido e encosta no título: entre um case e outro, só “Voltar” */}
+                {!below ? t('mobile.home') : below.slug ? t({ pt: 'Voltar', en: 'Back' }) : windowTitle(below, t)}
               </button>
               <p className="screen__title">{t(projects.find((p) => p.slug === top.slug)?.short ?? { pt: windowTitle(top, t), en: windowTitle(top, t) })}</p>
             </header>

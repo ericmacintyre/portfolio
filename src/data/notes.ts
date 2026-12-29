@@ -25,27 +25,45 @@ export const notes: Note[] = [
         steps: [
           {
             title: { pt: 'Discovery.', en: 'Discovery.' },
-            body: { pt: 'Começo pelo objetivo de negócio e pelo problema do cliente. Com os stakeholders, defino escopo, restrições e métricas de sucesso, como taxa de conversão e de resolução.', en: 'I start from the business goal and the customer’s problem. With stakeholders, I define scope, constraints and success metrics, such as conversion and resolution rates.' },
+            body: {
+              pt: 'Começo pelo objetivo do negócio e pelo que está travando o cliente. No FGC, era o tempo: ele dependia de prazos que não controla. Com os stakeholders, fecho escopo, restrições e a métrica que vai dizer se funcionou.',
+              en: 'I start from the business goal and whatever is holding the customer back. For the FGC flow, it was time: they depended on dates they don’t control. With stakeholders, I settle scope, constraints and the metric that will tell us if it worked.',
+            },
           },
           {
             title: { pt: 'Jornada e fluxos.', en: 'Journey and flows.' },
-            body: { pt: 'Mapeio a jornada do usuário e a transformo em user flows e árvores de decisão: caminho principal, dúvidas, recusas e passagem para um atendente.', en: 'I map the user journey and turn it into user flows and decision trees: the main path, questions, refusals and the handoff to a specialist.' },
+            body: {
+              pt: 'Desenho o user flow e a árvore de decisão com as dúvidas e as recusas junto do caminho principal. No reinvestimento, dizer não também tinha que ser fácil: um toque encerra a conversa.',
+              en: 'I draw the user flow and the decision tree with questions and refusals alongside the main path. In the reinvestment flow, saying no had to be easy too: one tap ends the chat.',
+            },
           },
           {
             title: { pt: 'Design conversacional e UX writing.', en: 'Conversational design and UX writing.' },
-            body: { pt: 'Defino a personalidade e o tom de voz do assistente e escrevo cada mensagem. Uma ação por vez, com botões quando a resposta é previsível.', en: 'I define the assistant’s personality and tone of voice and write every message. One action at a time, with buttons whenever the answer is predictable.' },
+            body: {
+              pt: 'Defino a personalidade do assistente e escrevo cada mensagem. No consórcio, o cliente só digita o valor; o resto é lista ou botão.',
+              en: 'I define the assistant’s personality and write every message. In the consórcio flow, customers only type the amount; everything else is a list or a button.',
+            },
           },
           {
             title: { pt: 'Protótipo e teste de usabilidade.', en: 'Prototyping and usability testing.' },
-            body: { pt: 'Construo protótipos interativos de alta fidelidade no Figma e no Figma Make e valido o fluxo em testes de usabilidade antes do desenvolvimento.', en: 'I build high-fidelity interactive prototypes in Figma and Figma Make, and validate the flow through usability testing before development.' },
+            body: {
+              pt: 'Monto o protótipo no Figma ou no Figma Make e faço testes de usabilidade. O protótipo também encurta reunião: já convenci produto e engenharia mostrando a ideia funcionando.',
+              en: 'I build the prototype in Figma or Figma Make and run usability tests. Prototypes also shorten meetings: I’ve won over product and engineering by showing the idea working.',
+            },
           },
           {
             title: { pt: 'UI e handoff.', en: 'UI and handoff.' },
-            body: { pt: 'Desenho as interfaces com componentes e design system e faço o handoff para os desenvolvedores, com regras, estados e dados que vêm de API.', en: 'I design interfaces with components and a design system, then hand them off to developers with rules, states and the data that comes from APIs.' },
+            body: {
+              pt: 'Entrego as telas com componentes, estados e regras. No reinvestimento, um só layout de cartão recebe os dados de cada produto pela API.',
+              en: 'I hand over screens with components, states and rules. In the reinvestment flow, a single card layout takes each product’s data from the API.',
+            },
           },
           {
             title: { pt: 'Métricas e iteração.', en: 'Metrics and iteration.' },
-            body: { pt: 'Depois do lançamento, acompanho conversão e resolução no Databricks e ajusto mensagens e fluxos com base nos dados.', en: 'After launch, I track conversion and resolution in Databricks and refine messages and flows based on the data.' },
+            body: {
+              pt: 'Depois do lançamento, acompanho conversão e resolução no Databricks e volto às mensagens que não estão funcionando.',
+              en: 'After launch, I track conversion and resolution in Databricks and go back to the messages that aren’t working.',
+            },
           },
         ],
       },

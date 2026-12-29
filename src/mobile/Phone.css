@@ -336,7 +336,7 @@
 }
 
 .screen__title {
-  margin-bottom: 1rem;
+  margin-bottom: 0.25rem;
   max-width: 52%;
   font-size: var(--fs-17);
   font-weight: 650;
