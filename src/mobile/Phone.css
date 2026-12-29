@@ -582,10 +582,10 @@
   background: #fff;
 }
 
-/* três convites numa linha só, para o widget manter a altura dele: agendar em destaque,
-   WhatsApp e, por último e mais discreto, ver projetos */
-/* a coluna nunca cresce com os botões */
+/* três cápsulas numa linha só, para o widget manter a altura dele: agendar em destaque,
+   WhatsApp e projetos por último */
 .pwidget--hello {
+  /* a coluna nunca cresce com os botões */
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -595,25 +595,16 @@
 }
 
 .pwidget__cta {
-  flex: none;
-  padding-inline: 0.75rem;
+  flex: 1 1 auto;
+  padding-inline: 0.5625rem;
   font-size: 0.875rem;
   white-space: nowrap;
 }
 
-.pwidget__cta.btn--quiet {
-  margin-left: auto;
-  padding-inline: 0.375rem;
-}
-
 @media (max-width: 26em), (max-height: 33.75em) {
   .pwidget__cta {
-    padding-inline: 0.625rem;
+    padding-inline: 0.4375rem;
     font-size: var(--fs-13);
-  }
-
-  .pwidget__cta.btn--quiet {
-    padding-inline: 0.25rem;
   }
 }
 
@@ -621,23 +612,24 @@
   .pwidget__actions {
     gap: 0.25rem;
   }
-
-  .pwidget__cta:not(.btn--quiet) {
-    padding-inline: 0.5rem;
-  }
 }
 
 @media (max-width: 23.5em), (max-height: 33.75em) {
   .pwidget__cta {
-    padding-inline: 0.5rem;
+    padding-inline: 0.375rem;
     font-size: 0.75rem;
   }
 }
 
-/* aparelhos muito estreitos ou deitados: o último convite pode descer */
+/* aparelhos muito estreitos ou deitados: a última cápsula pode descer */
 @media (max-width: 21em), (max-height: 33.75em) {
   .pwidget__actions {
     flex-wrap: wrap;
+  }
+
+  .pwidget__cta {
+    flex: none;
+    padding-inline: 0.625rem;
   }
 }
 

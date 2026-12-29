@@ -92,7 +92,7 @@ function Widgets() {
           <a className="btn btn--whats" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer" aria-label={t('widget.whatsapp')}>
             {t('app.whatsapp')}
           </a>
-          <button type="button" className="btn btn--quiet" onClick={() => openApp('projects')}>
+          <button type="button" className="btn" onClick={() => openApp('projects')}>
             {t('widget.seeWork')}
           </button>
         </div>

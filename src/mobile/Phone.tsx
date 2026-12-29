@@ -156,7 +156,7 @@ function HomeScreen() {
             </a>
             <button
               type="button"
-              className="btn btn--quiet pwidget__cta"
+              className="btn pwidget__cta"
               aria-label={t('widget.seeWork')}
               onClick={(e) => {
                 rememberTap(e)
