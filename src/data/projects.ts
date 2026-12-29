@@ -38,7 +38,7 @@ export type Project = {
   hero?: string
   /** fundo atrás da capa no celular, na cor das bordas dela */
   coverBg?: string
-  /** imagem do widget "mais recente", quando o texto da capa briga com o rótulo por cima */
+  /** imagem do widget da mesa, quando a capa larga não cabe bem nele */
   teaser?: string
   /** só redesigns têm antes/depois; `afterSection` é a seção depois da qual o comparador entra */
   compare?: { before: ProjectImage; after: ProjectImage; afterSection: number }
@@ -194,6 +194,7 @@ export const projects: Project[] = [
       },
     },
     hero: 'fgc-larga',
+    teaser: 'fgc-widget',
     coverBg: '#4a1a10',
     demo: 'fgc',
     sections: [

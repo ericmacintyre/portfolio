@@ -167,7 +167,7 @@ function HomeScreen() {
             <WidgetStack
               className="pwidget pwidget--latest"
               compact
-              sizes="(min-width: 37.5em) 30vw, 50vw"
+              sizes="(min-width: 37.5em) 750px, 480px"
               onOpen={(slug, e) => {
                 rememberTap(e)
                 openProject(slug)

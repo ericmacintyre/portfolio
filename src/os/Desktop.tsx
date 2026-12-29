@@ -98,7 +98,7 @@ function Widgets() {
         </div>
       </section>
 
-      <WidgetStack className="widget widget--latest" sizes="(max-width: 1180px) 300px, 340px" onOpen={(slug) => openProject(slug)} />
+      <WidgetStack className="widget widget--latest" sizes="640px" onOpen={(slug) => openProject(slug)} />
     </aside>
   )
 }

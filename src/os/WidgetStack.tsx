@@ -65,9 +65,12 @@ export function WidgetStack({ className, sizes, compact, onOpen }: { className: 
       >
         {cases.map((p) => (
           <li key={p.slug}>
-            <button type="button" className="stack__item" onClick={(e) => onOpen(p.slug, e)} style={{ ['--w-accent' as string]: p.accent }} aria-label={`${p.name[lang]}, ${p.tagline[lang]}`}>
-              <Pic k={p.teaser ?? p.cover.key} alt="" sizes={sizes} />
-              <span className="widget__latest-label">
+            <button type="button" className="stack__item" onClick={(e) => onOpen(p.slug, e)} style={{ ['--w-accent' as string]: p.glow, ['--w-bg' as string]: p.coverBg }} aria-label={`${p.name[lang]}, ${p.tagline[lang]}`}>
+              <span className="stack__pic">
+                {/* a versão larga enche a altura sem cortar o celular em cima nem embaixo */}
+                <Pic k={p.teaser ?? p.hero ?? p.cover.key} alt="" sizes={sizes} />
+              </span>
+              <span className="stack__label">
                 <small>{t(compact ? 'case.interactiveTag' : 'case.interactive')}</small>
                 <strong>
                   {((compact && p.short) || p.name)[lang]}

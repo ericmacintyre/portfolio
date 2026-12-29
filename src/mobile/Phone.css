@@ -109,20 +109,11 @@
   text-align: left;
 }
 
-.pwidget--latest .pic,
-.pwidget--latest img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.pwidget--latest .stack__label {
+  padding: 0.5rem 0.875rem 0.625rem;
 }
 
-.pwidget--latest .widget__latest-label {
-  padding: 1.875rem 0.875rem 0.75rem;
-}
-
-.pwidget--latest .widget__latest-label strong {
+.pwidget--latest .stack__label strong {
   font-size: min(var(--fs-17), 4vw);
   line-height: 1.05;
 }
@@ -346,7 +337,7 @@
     max-width: 16rem;
   }
 
-  .pwidget--latest .widget__latest-label strong {
+  .pwidget--latest .stack__label strong {
     font-size: var(--fs-20);
   }
 

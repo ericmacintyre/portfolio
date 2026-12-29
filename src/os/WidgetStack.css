@@ -27,17 +27,24 @@
 }
 
 .stack__item {
-  position: relative;
-  display: block;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   width: 100%;
   height: 100%;
   overflow: hidden;
   border-radius: inherit;
   text-align: left;
+  color: #fff;
+  background: color-mix(in srgb, var(--w-bg, #222) 55%, #0b0b0b);
 }
 
-.stack__item .pic,
-.stack__item img {
+.stack__pic {
+  position: relative;
+  overflow: hidden;
+}
+
+.stack__pic .pic,
+.stack__pic img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -45,18 +52,39 @@
   object-fit: cover;
 }
 
+/* o título tem faixa própria: nunca cobre a imagem */
+.stack__label {
+  display: grid;
+  gap: 0.0625rem;
+  padding: 0.625rem 1.125rem 0.75rem;
+}
+
+.stack__label small {
+  font-size: var(--fs-11);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+}
+
+.stack__label strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-20);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.stack__label strong span {
+  color: var(--w-accent);
+}
+
 .stack__item:focus-visible {
   outline: 3px solid #fff;
   outline-offset: -5px;
 }
 
-.stack__item .widget__latest-label {
-  padding-right: 2rem;
-}
-
 .stack__dots {
   position: absolute;
-  top: 50%;
+  top: 38%;
   right: 0;
   display: grid;
   translate: 0 -50%;
