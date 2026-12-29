@@ -53,7 +53,7 @@ const defaultSize: Record<AppId, (a: Size) => Size> = {
 const minRem: Record<AppId, Size> = {
   projects: { w: 30, h: 20 },
   case: { w: 32.5, h: 22.5 },
-  about: { w: 28.75, h: 21.25 },
+  about: { w: 25, h: 21.25 },
   contact: { w: 26.25, h: 26.25 },
   messages: { w: 28.75, h: 22.5 },
   notes: { w: 28.75, h: 22.5 },
@@ -69,6 +69,24 @@ export function workArea() {
   const vh = window.innerHeight
   const top = menubarH()
   return { x: 0, y: top, w: vw, h: vh - top - dockReserve() + rem(0.5) }
+}
+
+/**
+ * Projetos e Sobre lado a lado, entre os widgets e as pastas da mesa: é assim que o site abre.
+ * Projetos precisa de duas colunas de cartões; se a tela não comporta as duas janelas, devolve nada.
+ */
+export function sideBySide(): { projects: Rect; about: Rect } | undefined {
+  const area = workArea()
+  const gap = rem(1)
+  const left = rem(23.75)
+  const room = area.w - rem(9.75) - left - gap
+  const about = Math.min(rem(32), Math.max(rem(25), room * 0.38))
+  const projects = Math.min(rem(48.75), room - about)
+  if (projects < rem(36.5)) return undefined
+  const h = defaultSize.projects(area).h
+  const y = Math.round(area.y + Math.max(rem(0.75), (area.h - h) / 2 - rem(1.25)))
+  const x = Math.round(left + (room - projects - about) / 2)
+  return { projects: { x, y, w: projects, h }, about: { x: x + projects + gap, y, w: about, h } }
 }
 
 export function windowId(app: AppId, slug?: string) {

@@ -1,4 +1,4 @@
-import { useWindows, type AppId } from './windows'
+import { sideBySide, useWindows, type AppId } from './windows'
 import type { Area, Project } from '../data/projects'
 import { profile } from '../data/profile'
 import { useUI, type ContactTab } from './ui'
@@ -7,6 +7,17 @@ export function openApp(app: AppId, slug?: Project['slug']) {
   // reaberta, a janela Projetos volta a mostrar tudo; se já está aberta, mantém o filtro
   if (app === 'projects' && !useWindows.getState().wins.projects) useUI.getState().setProjectFilter({ kind: 'all' })
   return useWindows.getState().open(app, slug)
+}
+
+/** As janelas com que o site abre no computador: Projetos na frente e, se couber ao lado, Sobre. */
+export function openStart() {
+  const places = sideBySide()
+  if (places) openApp('about')
+  openApp('projects')
+  if (!places) return
+  const { setRect } = useWindows.getState()
+  setRect('about', places.about)
+  setRect('projects', places.projects)
 }
 
 /** Abre Projetos já filtrado por um campo (as pastas da tela inicial). */

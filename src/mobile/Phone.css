@@ -130,7 +130,9 @@
 }
 
 /* ícones medem uma fração da célula, com um teto para o tablet */
-.tile .app-icon {
+.tile .app-icon,
+.tile__folder,
+.tile__stack {
   width: min(76%, 4.25rem);
 }
 
@@ -140,30 +142,44 @@
   transition: transform 0.2s var(--ease-out), filter 0.2s;
 }
 
-.tile:active .app-icon {
+.tile:active .app-icon,
+.tile:active .tile__folder,
+.tile:active .tile__stack {
   transform: scale(0.9);
   filter: brightness(0.8);
 }
 
-/* as duas pastas de projetos: ocupam duas colunas e são maiores que os ícones */
-.home__area {
-  grid-column: span 2;
-}
-
-.tile--area .folder-icon {
-  width: min(56%, 7.5rem);
-  height: auto;
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+.tile__folder,
+.tile__stack {
+  aspect-ratio: 1;
+  border-radius: 23%;
+  background: var(--glass-strong);
+  box-shadow: 0 0 0 0.5px var(--hairline), 0 4px 10px rgba(0, 0, 0, 0.2);
   transition: transform 0.2s var(--ease-out);
 }
 
-.tile--area:active .folder-icon {
-  transform: scale(0.94);
+.tile__folder {
+  display: grid;
+  place-items: center;
 }
 
-.tile--area .tile__label {
-  font-size: var(--fs-13);
-  font-weight: 650;
+.tile__folder .folder-icon {
+  width: 78%;
+  height: auto;
+}
+
+/* pasta: miniaturas dos ícones numa grade 2×2, como no iOS */
+.tile__stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 9%;
+  padding: 16%;
+}
+
+.tile__stack .app-icon {
+  width: 100%;
+  filter: none;
 }
 
 .tile__label {
@@ -200,6 +216,51 @@
 
 .home__dock .app-icon {
   width: min(88%, 4rem);
+}
+
+/* ---------- pasta aberta ---------- */
+.folder {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  background: color-mix(in srgb, var(--desk) 45%, transparent);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+
+.folder__panel {
+  width: min(82vw, 22rem);
+  padding: 1.25rem 1rem 1.5rem;
+  border-radius: 2rem;
+  background: var(--glass);
+  box-shadow: var(--glass-shine), 0 0 0 0.5px var(--hairline), var(--shadow-float);
+}
+
+.folder__title {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-28);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.folder__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.folder__close {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 100vmax;
+  font-size: var(--fs-15);
+  color: var(--text-2);
 }
 
 /* ---------- celular deitado: widget à esquerda, ícones à direita ---------- */
@@ -260,7 +321,9 @@
     padding-inline: 2.5rem;
   }
 
-  .tile .app-icon {
+  .tile .app-icon,
+  .tile__folder,
+  .tile__stack {
     width: min(64%, 5.5rem);
   }
 
@@ -478,12 +541,14 @@
   }
 
   /* 1.25rem = o respiro e a linha do nome */
-  .home__grid .tile .app-icon {
+  .home__grid .tile .app-icon,
+  .home__grid .tile__folder,
+  .home__grid .tile__stack {
     width: min(76cqw, 4.25rem, 100cqh - 1.25rem);
   }
 
-  .home__grid .tile--area .folder-icon {
-    width: min(62cqw, 7.5rem, (100cqh - 1.5rem) * 1.2);
+  .home__grid .tile__stack .app-icon {
+    width: 100%;
   }
 
   .home__grid .tile__label {

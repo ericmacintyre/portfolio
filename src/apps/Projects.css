@@ -58,10 +58,21 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   align-content: start;
   gap: 0.5rem;
   padding: 0.75rem;
+}
+
+/* janela estreita, como ao lado do Sobre: continua em duas colunas */
+.finder:not(.finder--mobile) .finder__main {
+  container-type: inline-size;
+}
+
+@container (min-width: 20rem) and (max-width: 30rem) {
+  .finder:not(.finder--mobile) .finder__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .finder__item {
