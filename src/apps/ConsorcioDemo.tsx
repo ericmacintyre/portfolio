@@ -24,7 +24,6 @@ const ui = {
   },
   today: { pt: 'Hoje', en: 'Today' },
   log: { pt: 'Conversa simulada', en: 'Simulated chat' },
-  begin: { pt: 'Quero simular um consórcio', en: 'Simulate a purchase plan' },
   choose: { pt: 'Escolher opção', en: 'Choose an option' },
   close: { pt: 'Fechar', en: 'Close' },
   message: { pt: 'Mensagem', en: 'Message' },
@@ -132,7 +131,6 @@ export function parseAmount(text: string): number | null {
 type Msg =
   | { kind: 'user'; text: L; more?: L; quote?: L[] }
   | { kind: 'text'; text: L }
-  | { kind: 'hello' }
   | { kind: 'types' }
   | { kind: 'offers'; list: Offer[] }
   | { kind: 'end' }
@@ -144,7 +142,9 @@ const chooseText: L = { pt: 'Para começar, escolha o tipo de consórcio que voc
 const start: Msg[] = [
   { kind: 'user', text: { pt: 'Oi', en: 'Hi' } },
   says('Olá! Sou o assistente virtual da corretora.', 'Hello! I’m the broker’s virtual assistant.'),
-  { kind: 'hello' },
+  says('Como posso te ajudar hoje?', 'How can I help you today?'),
+  { kind: 'user', text: { pt: 'Quero simular um consórcio', en: 'I want to simulate a purchase plan' } },
+  { kind: 'types' },
 ]
 
 const handoff: Msg[] = [
@@ -156,16 +156,14 @@ const handoff: Msg[] = [
   says('Lembre-se, a qualquer momento você pode enviar “sair” para finalizar o atendimento.', 'Remember, you can send “exit” at any time to end the conversation.'),
 ]
 
-const helloText: L = { pt: 'Como posso te ajudar hoje?', en: 'How can I help you today?' }
-
 /** Em que ponto a conversa espera texto digitado; nos outros, ela anda pelos botões. */
-type Phase = 'start' | 'type' | 'value' | 'offers' | 'human' | 'done'
+type Phase = 'type' | 'value' | 'offers' | 'human' | 'done'
 
 export function ConsorcioDemo() {
   const lang = useLang()
   const reduced = useReducedMotion()
   const [msgs, setMsgs] = useState<Msg[]>(start)
-  const [phase, setPhase] = useState<Phase>('start')
+  const [phase, setPhase] = useState<Phase>('type')
   const [kind, setKind] = useState<Kind>('home')
   const [draft, setDraft] = useState('')
   // como no WhatsApp: só o botão já tocado apaga, os outros continuam valendo
@@ -198,12 +196,6 @@ export function ConsorcioDemo() {
       )
     }
     step(0)
-  }
-
-  function begin() {
-    if (typing) return
-    setUsed((u) => [...u, 'begin'])
-    say({ kind: 'user', text: ui.begin, quote: [helloText] }, [[{ kind: 'types' }]], 'type')
   }
 
   function pick(k: Kind) {
@@ -291,7 +283,7 @@ export function ConsorcioDemo() {
     setSheet(false)
     setMsgs(start)
     setUsed([])
-    setPhase('start')
+    setPhase('type')
     setDraft('')
     log.current?.scrollTo({ top: 0 })
   }
@@ -331,14 +323,6 @@ export function ConsorcioDemo() {
                         <Rich>{m.text[lang]}</Rich>
                       </p>
                       <Time />
-                    </div>
-                  )
-                case 'hello':
-                  return (
-                    <div key={i} className="chat__msg chat__msg--actions">
-                      <p>{helloText[lang]}</p>
-                      <Time />
-                      <Reply text={ui.begin} disabled={typing || used.includes('begin')} onClick={begin} />
                     </div>
                   )
                 case 'types':
