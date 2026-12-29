@@ -1,6 +1,6 @@
 import { WidgetStack } from './WidgetStack'
 import { Lockup } from '../brand/Wordmark'
-import { useEffect, useState, type KeyboardEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Wallpaper } from './Wallpaper'
 import { MenuBar, MenuPanel, type MenuItem } from './MenuBar'
@@ -10,9 +10,9 @@ import { Spotlight } from './Spotlight'
 import { useWindows, rem } from './windows'
 import { useUI } from './ui'
 import { useSettings } from './settings'
-import { whatsappHref, openContact, openApp, openProject } from './actions'
+import { whatsappHref, openContact, openApp, openArea, openProject } from './actions'
 import { AppContent, windowTitle } from '../apps/registry'
-import { projects } from '../data/projects'
+import { areaList } from '../data/projects'
 import { profile } from '../data/profile'
 import { FolderIcon, Mark } from '../brand/icons'
 import { useT, useLang } from '../i18n'
@@ -105,42 +105,18 @@ function Widgets() {
 
 /* ---------------------------------------------------------------- ícones da mesa */
 
+// Uma pasta por campo; os projetos, um a um, ficam na janela Projetos. Um clique já abre.
 function DesktopIcons() {
   const t = useT()
   const lang = useLang()
-  const [selected, setSelected] = useState<string | null>(null)
-
-  useEffect(() => {
-    const clear = (e: PointerEvent) => {
-      if (!(e.target as HTMLElement).closest('.desk-icon')) setSelected(null)
-    }
-    document.addEventListener('pointerdown', clear)
-    return () => document.removeEventListener('pointerdown', clear)
-  }, [])
-
-  function onKey(e: KeyboardEvent, slug: (typeof projects)[number]['slug']) {
-    if (e.key === 'Enter') openProject(slug)
-  }
-
   return (
     <ul className="desk-icons" aria-label={t('app.projects')}>
-      {projects.map((p) => (
-        <li key={p.slug}>
-          <button
-            type="button"
-            className={`desk-icon${selected === p.slug ? ' is-selected' : ''}`}
-            onClick={(e) => {
-              // teclado/leitor de tela: um "clique" já abre
-              if (e.detail === 0) openProject(p.slug)
-              else setSelected(p.slug)
-            }}
-            onDoubleClick={() => openProject(p.slug)}
-            onKeyDown={(e) => onKey(e, p.slug)}
-            title={t('desk.openHint')}
-            aria-label={`${p.name[lang]}, ${p.tagline[lang]}`}
-          >
-            <FolderIcon accent={p.accent} cover={p.cover.key} size={68} />
-            <span className="desk-icon__label">{p.name[lang]}</span>
+      {areaList.map((a) => (
+        <li key={a.key}>
+          <button type="button" className="desk-icon" onClick={() => openArea(a.key)}>
+            <FolderIcon accent={a.color} cover={a.covers[0]} behind={a.covers.slice(1)} size={112} />
+            <span className="desk-icon__label">{a.name[lang]}</span>
+            <span className="desk-icon__count">{t('desk.count', { n: a.count })}</span>
           </button>
         </li>
       ))}

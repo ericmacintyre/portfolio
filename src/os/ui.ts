@@ -1,6 +1,9 @@
 import { create } from 'zustand'
+import type { Area } from '../data/projects'
 
 export type ContactTab = 'schedule' | 'write'
+
+export type ProjectFilter = { kind: 'all' } | { kind: 'area'; value: Area } | { kind: 'tool'; value: string }
 
 type Toast = { id: number; title: string; body?: string }
 
@@ -10,7 +13,10 @@ type UI = {
   booting: boolean
   /** aba aberta no Contato */
   contactTab: ContactTab
+  /** filtro da janela Projetos */
+  projectFilter: ProjectFilter
   toasts: Toast[]
+  setProjectFilter: (v: ProjectFilter) => void
   setContactTab: (v: ContactTab) => void
   setSpotlight: (v: boolean) => void
   setControlCenter: (v: boolean) => void
@@ -27,7 +33,9 @@ export const useUI = create<UI>()((set, get) => ({
   // o boot inicial é a tela do index.html; este estado só liga no "Reiniciar…"
   booting: false,
   contactTab: 'schedule',
+  projectFilter: { kind: 'all' },
   toasts: [],
+  setProjectFilter: (projectFilter) => set({ projectFilter }),
   setContactTab: (contactTab) => set({ contactTab }),
   setSpotlight: (spotlight) => set({ spotlight, controlCenter: false }),
   setControlCenter: (controlCenter) => set({ controlCenter, spotlight: false }),

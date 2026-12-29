@@ -110,43 +110,39 @@
 .desk-icons {
   position: absolute;
   top: 3.25rem;
-  right: 1.125rem;
+  right: 0.75rem;
   display: grid;
-  gap: 0.375rem;
+  gap: 1rem;
 }
 
 .desk-icon {
   display: grid;
   justify-items: center;
-  gap: 0.25rem;
-  width: 6.5rem;
-  padding: 0.375rem 0.25rem;
-  border-radius: 0.5rem;
-}
-
-.desk-icon .folder-icon {
-  padding: 0.25rem;
-  border-radius: 0.5rem;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
-}
-
-.desk-icon__label {
-  padding: 1px 0.375rem;
-  border-radius: 0.25rem;
-  font-size: var(--fs-12);
-  font-weight: 600;
+  width: 8.75rem;
+  padding: 0.625rem 0.25rem 0.5rem;
+  border-radius: 1rem;
   color: #fff;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
-.desk-icon.is-selected .folder-icon {
-  background: var(--hairline-strong);
+.desk-icon .folder-icon {
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+  transition: transform 0.3s var(--ease-spring);
 }
 
-.desk-icon.is-selected .desk-icon__label {
-  background: var(--select-strong);
-  color: #fff;
-  text-shadow: none;
+.desk-icon:hover .folder-icon {
+  transform: translateY(-0.1875rem) scale(1.04);
+}
+
+.desk-icon__label {
+  font-size: var(--fs-15);
+  font-weight: 650;
+}
+
+.desk-icon__count {
+  font-size: var(--fs-12);
+  opacity: 0.8;
 }
 
 /* ---------- notificações ---------- */
@@ -211,12 +207,5 @@
 
   .widget--latest {
     aspect-ratio: 3 / 2;
-  }
-}
-
-/* janela baixa: as pastas encolhem um pouco, para a última não sumir */
-@media (max-height: 48.75em) {
-  .desk-icons {
-    zoom: 0.88;
   }
 }

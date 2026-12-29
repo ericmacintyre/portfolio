@@ -1,10 +1,18 @@
 import { useWindows, type AppId } from './windows'
-import type { Project } from '../data/projects'
+import type { Area, Project } from '../data/projects'
 import { profile } from '../data/profile'
 import { useUI, type ContactTab } from './ui'
 
 export function openApp(app: AppId, slug?: Project['slug']) {
+  // reaberta, a janela Projetos volta a mostrar tudo; se já está aberta, mantém o filtro
+  if (app === 'projects' && !useWindows.getState().wins.projects) useUI.getState().setProjectFilter({ kind: 'all' })
   return useWindows.getState().open(app, slug)
+}
+
+/** Abre Projetos já filtrado por um campo (as pastas da tela inicial). */
+export function openArea(area: Area) {
+  useUI.getState().setProjectFilter({ kind: 'area', value: area })
+  return useWindows.getState().open('projects')
 }
 
 export function openProject(slug: Project['slug']) {

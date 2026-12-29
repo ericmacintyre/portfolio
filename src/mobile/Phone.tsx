@@ -1,18 +1,17 @@
 import { WidgetStack } from '../os/WidgetStack'
 import { Lockup } from '../brand/Wordmark'
 import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { LangSwitch } from '../os/LangSwitch'
 import { Wallpaper } from '../os/Wallpaper'
 import { useWindows, topWindow, type AppId } from '../os/windows'
 import { ShellProvider } from '../os/Window'
 import { useReducedMotion } from '../os/settings'
-import { openApp, openContact, openProject, whatsappHref } from '../os/actions'
+import { openApp, openArea, openContact, openProject, whatsappHref } from '../os/actions'
 import { Toasts } from '../os/Desktop'
 import { AppContent, windowTitle, appMeta } from '../apps/registry'
 import { AppIcon, FolderIcon, type IconName } from '../brand/icons'
-import { projects } from '../data/projects'
+import { areaList, projects } from '../data/projects'
 import { profile } from '../data/profile'
 import { useT, useLang } from '../i18n'
 import './Phone.css'
@@ -25,22 +24,18 @@ function rememberTap(e: React.MouseEvent) {
 
 type Tile =
   | { kind: 'app'; app: AppId; icon: IconName }
-  | { kind: 'project'; slug: (typeof projects)[number]['slug'] }
+  | { kind: 'area'; area: (typeof areaList)[number] }
   | { kind: 'link'; href: string; icon: IconName; label: string }
 
-// A grade fecha fileiras inteiras: o widget "mais recente" (2×2) ao lado dos
-// quatro projetos, e embaixo os apps com as redes juntas numa pasta, como no iOS.
+// Ao lado do widget (2×2) ficam as duas pastas de projetos, uma por fileira; embaixo, redes e apps.
 const grid: Tile[] = [
-  ...projects.map((p) => ({ kind: 'project' as const, slug: p.slug })),
+  ...areaList.map((a) => ({ kind: 'area' as const, area: a })),
   { kind: 'link', href: profile.contact.linkedin, icon: 'linkedin', label: 'LinkedIn' },
+  { kind: 'link', href: profile.contact.behance, icon: 'behance', label: 'Behance' },
+  { kind: 'link', href: profile.contact.instagram, icon: 'instagram', label: 'Instagram' },
   { kind: 'app', app: 'messages', icon: 'messages' },
   { kind: 'app', app: 'notes', icon: 'notes' },
   { kind: 'app', app: 'trash', icon: 'trash' },
-]
-
-const social: Extract<Tile, { kind: 'link' }>[] = [
-  { kind: 'link', href: profile.contact.behance, icon: 'behance', label: 'Behance' },
-  { kind: 'link', href: profile.contact.instagram, icon: 'instagram', label: 'Instagram' },
 ]
 
 export function Phone() {
@@ -175,13 +170,10 @@ function HomeScreen() {
             />
           </li>
           {grid.map((tile, i) => (
-            <li key={i}>
+            <li key={i} className={tile.kind === 'area' ? 'home__area' : undefined}>
               <TileButton tile={tile} />
             </li>
           ))}
-          <li>
-            <SocialFolder />
-          </li>
         </ul>
       </div>
 
@@ -212,22 +204,20 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
       </a>
     )
 
-  if (tile.kind === 'project') {
-    const p = projects.find((x) => x.slug === tile.slug)!
+  if (tile.kind === 'area') {
+    const { key, name, color, covers } = tile.area
     return (
       <button
         ref={ref}
         type="button"
-        className="tile"
+        className="tile tile--area"
         onClick={(e) => {
           rememberTap(e)
-          openProject(p.slug)
+          openArea(key)
         }}
       >
-        <span className="tile__folder">
-          <FolderIcon accent={p.accent} cover={p.cover.key} size={64} />
-        </span>
-        <span className="tile__label">{t(p.short ?? p.name)}</span>
+        <FolderIcon accent={color} cover={covers[0]} behind={covers.slice(1)} size={92} />
+        <span className="tile__label">{t(name)}</span>
       </button>
     )
   }
@@ -247,79 +237,5 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
       <AppIcon name={tile.icon} size={64} />
       {!bare && <span className="tile__label">{label}</span>}
     </button>
-  )
-}
-
-/** Pasta "Redes": toca e abre por cima da tela inicial, como uma pasta do iOS. */
-function SocialFolder() {
-  const t = useT()
-  const reduced = useReducedMotion()
-  const [open, setOpen] = useState(false)
-  const opener = useRef<HTMLButtonElement>(null)
-  const label = t('mobile.social')
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      e.stopPropagation()
-      setOpen(false)
-    }
-    window.addEventListener('keydown', onKey, true)
-    return () => {
-      window.removeEventListener('keydown', onKey, true)
-      opener.current?.focus()
-    }
-  }, [open])
-
-  return (
-    <>
-      <button ref={opener} type="button" className="tile" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
-        <span className="tile__stack" aria-hidden="true">
-          {social.map((l) => (
-            <AppIcon key={l.icon} name={l.icon} size={20} />
-          ))}
-        </span>
-        <span className="tile__label">{label}</span>
-      </button>
-      {createPortal(
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              className="folder"
-              role="dialog"
-              aria-modal="true"
-              aria-label={label}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
-            >
-              <motion.div
-                className="folder__panel"
-                initial={reduced ? false : { scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={reduced ? { opacity: 0 } : { scale: 0.8, opacity: 0 }}
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <p className="folder__title">{label}</p>
-                <ul className="folder__grid">
-                  {social.map((l) => (
-                    <li key={l.icon}>
-                      <TileButton tile={l} />
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-              <button type="button" className="folder__close" autoFocus onClick={() => setOpen(false)}>
-                {t('mobile.closeFolder')}
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>,
-        document.body,
-      )}
-    </>
   )
 }

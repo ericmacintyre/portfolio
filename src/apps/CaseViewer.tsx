@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, animate } from 'motion/react'
-import { projects, projectBySlug, type Project, type ProjectImage, yearOf } from '../data/projects'
+import { areas, projects, projectBySlug, type Project, type ProjectImage, yearOf } from '../data/projects'
 import { useT, useLang, type L } from '../i18n'
 import { useShell } from '../os/Window'
 import { useWindows } from '../os/windows'
@@ -58,7 +58,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
     { label: t('case.client'), value: p.sector[lang] },
     { label: t('case.year'), value: yearOf(p) },
     ...(p.tools.length ? [{ label: t('case.tools'), value: p.tools.join(' · ') }] : []),
-    { label: t('case.fields'), value: p.fields.map((f) => f[lang]).join(' · ') },
+    { label: t('case.field'), value: areas[p.area].name[lang] },
   ]
 
   return (

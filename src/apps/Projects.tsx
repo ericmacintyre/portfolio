@@ -1,25 +1,16 @@
 import { usePill } from '../lib/usePill'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { projects, type Project, yearOf } from '../data/projects'
-import { useT, useLang, type L } from '../i18n'
+import { areaList, projects, type Project, yearOf } from '../data/projects'
+import { useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
 import { openProject } from '../os/actions'
+import { useUI, type ProjectFilter } from '../os/ui'
 import { Pic } from '../lib/Pic'
 import { Dotted } from '../lib/Dotted'
 import './Projects.css'
 
-type Filter = { kind: 'all' } | { kind: 'field'; value: string } | { kind: 'tool'; value: string }
-
-function uniqueFields() {
-  const map = new Map<string, { label: L; count: number }>()
-  for (const p of projects)
-    for (const f of p.fields) {
-      const cur = map.get(f.pt)
-      map.set(f.pt, { label: f, count: (cur?.count ?? 0) + 1 })
-    }
-  return [...map.entries()].sort((a, b) => b[1].count - a[1].count)
-}
+type Filter = ProjectFilter
 
 function uniqueTools() {
   const map = new Map<string, number>()
@@ -29,7 +20,7 @@ function uniqueTools() {
 
 function matches(p: Project, f: Filter) {
   if (f.kind === 'all') return true
-  if (f.kind === 'field') return p.fields.some((x) => x.pt === f.value)
+  if (f.kind === 'area') return p.area === f.value
   return p.tools.includes(f.value)
 }
 
@@ -38,11 +29,12 @@ export function Projects() {
   const t = useT()
   const lang = useLang()
   const { mobile, active } = useShell()
-  const [filter, setFilter] = useState<Filter>({ kind: 'all' })
+  // fica no estado do site porque as pastas da tela inicial abrem a janela já filtrada
+  const filter = useUI((s) => s.projectFilter)
+  const setFilter = useUI((s) => s.setProjectFilter)
   const [view, setView] = useState<'grid' | 'list'>('grid')
   const [focused, setFocused] = useState(0)
   const [peek, setPeek] = useState<Project | null>(null)
-  const fields = useMemo(uniqueFields, [])
   const tools = useMemo(uniqueTools, [])
   const list = projects.filter((p) => matches(p, filter))
   const itemRefs = useRef<(HTMLElement | null)[]>([])
@@ -90,13 +82,13 @@ export function Projects() {
       {!mobile && <p className="sidebar__label">{t('finder.favourites')}</p>}
       <FilterItem mobile={mobile} current={isSel({ kind: 'all' })} onClick={() => setFilter({ kind: 'all' })} label={t('finder.all')} count={projects.length} icon="folder" />
       {!mobile && <p className="sidebar__label">{t('finder.fields')}</p>}
-      {fields.map(([key, { label, count }]) => (
+      {areaList.map(({ key, name, count }) => (
         <FilterItem
           key={key}
           mobile={mobile}
-          current={isSel({ kind: 'field', value: key })}
-          onClick={() => setFilter({ kind: 'field', value: key })}
-          label={label[lang]}
+          current={isSel({ kind: 'area', value: key })}
+          onClick={() => setFilter({ kind: 'area', value: key })}
+          label={name[lang]}
           count={count}
           icon="tag"
         />

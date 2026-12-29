@@ -13,6 +13,14 @@ export type ProjectImage = { key: string; alt: L; pair?: true }
 
 export type Section = { heading: L; body: L[] }
 
+/** Só dois campos: são as pastas da tela inicial, o filtro de Projetos e a ficha do case */
+export type Area = 'product' | 'identity'
+
+export const areas: Record<Area, { name: L; color: string }> = {
+  product: { name: { pt: 'Product Design', en: 'Product Design' }, color: '#7a3cff' },
+  identity: { name: { pt: 'Identidade visual', en: 'Visual Identity' }, color: '#f5f8e1' },
+}
+
 export type Project = {
   slug: 'fluxo-de-reinvestimento' | 'garantia-do-fgc' | 'criacao-de-consorcio' | 'healthy-creatives' | 'kozok' | 'tecinsoles' | 'raizes'
   name: L
@@ -30,6 +38,9 @@ export type Project = {
   /** cor do texto sobre `accent` */
   onAccent: string
   tools: string[]
+  /** campo mostrado no filtro de Projetos e na ficha do case */
+  area: Area
+  /** especialidades do projeto: não aparecem na tela, só alimentam a busca */
   fields: L[]
   /** onde o projeto está publicado */
   link?: { kind: 'behance'; url: string }
@@ -64,6 +75,7 @@ export const projects: Project[] = [
     glow: '#2FCF7C',
     onAccent: '#FFFFFF',
     tools: ['Figma', 'Blip'],
+    area: 'product',
     fields: [
       { pt: 'Product design', en: 'Product design' },
       { pt: 'Design conversacional', en: 'Conversational design' },
@@ -181,6 +193,7 @@ export const projects: Project[] = [
     glow: '#FF8A6B',
     onAccent: '#FFFFFF',
     tools: ['Figma', 'Blip'],
+    area: 'product',
     fields: [
       { pt: 'Product design', en: 'Product design' },
       { pt: 'Design conversacional', en: 'Conversational design' },
@@ -282,6 +295,7 @@ export const projects: Project[] = [
     glow: '#F2B544',
     onAccent: '#FFFFFF',
     tools: ['Figma', 'Blip'],
+    area: 'product',
     fields: [
       { pt: 'Product design', en: 'Product design' },
       { pt: 'Design conversacional', en: 'Conversational design' },
@@ -393,6 +407,7 @@ export const projects: Project[] = [
     glow: '#8C6CFF',
     onAccent: '#FFFFFF',
     tools: [], // o post não cita ferramentas
+    area: 'identity',
     fields: [
       { pt: 'Marca', en: 'Branding' },
       { pt: 'Design de embalagem', en: 'Packaging design' },
@@ -539,6 +554,7 @@ export const projects: Project[] = [
     glow: '#3F7BFF',
     onAccent: '#FFFFFF',
     tools: ['Photoshop', 'Illustrator'],
+    area: 'identity',
     fields: [
       { pt: 'Design gráfico', en: 'Graphic design' },
       { pt: 'Design de ícones', en: 'Icon design' },
@@ -648,6 +664,7 @@ export const projects: Project[] = [
     glow: '#3DFF1F',
     onAccent: '#000000',
     tools: [], // o Behance só registra "Behance Mobile", que é o app de upload, não ferramenta de design
+    area: 'identity',
     fields: [
       { pt: 'Design gráfico', en: 'Graphic design' },
       { pt: 'Marca', en: 'Branding' },
@@ -755,6 +772,7 @@ export const projects: Project[] = [
     glow: '#12C9BE',
     onAccent: '#FFF9CA',
     tools: ['Photoshop', 'Illustrator'],
+    area: 'identity',
     fields: [
       { pt: 'Design gráfico', en: 'Graphic design' },
       { pt: 'Ilustração', en: 'Illustration' },
@@ -865,3 +883,9 @@ export const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p])
   Project['slug'],
   Project
 >
+
+/** Cada campo com os seus projetos, na ordem em que aparecem no site */
+export const areaList = (Object.keys(areas) as Area[]).map((key) => {
+  const items = projects.filter((p) => p.area === key)
+  return { key, ...areas[key], count: items.length, covers: items.slice(0, 3).map((p) => p.cover.key) }
+})

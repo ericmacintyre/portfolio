@@ -4,7 +4,7 @@ import { useUI, copyText } from './ui'
 import { useSettings, useResolvedTheme } from './settings'
 import { openApp, openContact, openProject, openExternal, links } from './actions'
 import { useT, useLang } from '../i18n'
-import { projects } from '../data/projects'
+import { areas, projects } from '../data/projects'
 import { profile } from '../data/profile'
 import { AppIcon, FolderIcon, type IconName } from '../brand/icons'
 import './Spotlight.css'
@@ -54,7 +54,7 @@ function Panel() {
       label: p.name[lang],
       sub: `${p.tagline[lang]} · ${p.sector[lang]}`,
       icon: { kind: 'folder', accent: p.accent, cover: p.cover.key },
-      keywords: [p.name.pt, p.name.en, p.tagline.pt, p.tagline.en, p.sector.pt, p.sector.en, ...p.fields.flatMap((f) => [f.pt, f.en]), ...p.tools, 'projeto project case'].join(' '),
+      keywords: [p.name.pt, p.name.en, p.tagline.pt, p.tagline.en, p.sector.pt, p.sector.en, areas[p.area].name.pt, areas[p.area].name.en, ...p.fields.flatMap((f) => [f.pt, f.en]), ...p.tools, 'projeto project case'].join(' '),
       run: () => openProject(p.slug),
     }))
     const apps: [string, IconName, string, () => void][] = [

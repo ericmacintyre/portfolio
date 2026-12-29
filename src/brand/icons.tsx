@@ -123,12 +123,17 @@ export function AppIcon({ name, size = 56 }: { name: IconName; size?: number }) 
 }
 
 /** Pasta do macOS tingida com a cor da marca; a capa do projeto aparece por trás da frente translúcida. */
-export function FolderIcon({ accent, cover, size = 72 }: { accent: string; cover: string; size?: number }) {
+export function FolderIcon({ accent, cover, behind = [], size = 72 }: { accent: string; cover: string; /** capas que aparecem atrás da principal */ behind?: string[]; size?: number }) {
   const id = useId().replace(/:/g, '')
-  const src = picture(localKey(cover, useLang()), 'thumb').img.src
+  const lang = useLang()
+  // de trás para a frente; cada folha tem a sua inclinação
+  const sheets = [
+    ...behind.slice(0, 2).map((key, i) => ({ key, turn: ['translate(5 -1) rotate(6 50 33)', 'translate(-4 0) rotate(-9 50 33)'][i] })).reverse(),
+    { key: cover, turn: 'rotate(-3 50 33)' },
+  ]
   const front = 'M2 34a5 5 0 0 1 5-5h86a5 5 0 0 1 5 5v38a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5Z'
   return (
-    <svg className="folder-icon" width={rem(size)} height={rem(size * 0.82)} viewBox="0 0 100 82" aria-hidden="true" focusable="false">
+    <svg className="folder-icon" overflow="visible" width={rem(size)} height={rem(size * 0.82)} viewBox="0 0 100 82" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`${id}f`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity=".45" />
@@ -141,12 +146,14 @@ export function FolderIcon({ accent, cover, size = 72 }: { accent: string; cover
       </defs>
       <path d="M4 12a5 5 0 0 1 5-5h22l6 6h54a5 5 0 0 1 5 5v56a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill={accent} />
       <path d="M4 12a5 5 0 0 1 5-5h22l6 6h54a5 5 0 0 1 5 5v56a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#000" opacity=".22" />
-      <g transform="rotate(-3 50 33)">
-        <rect x="10" y="2" width="80" height="62" rx="4" fill="#fff" />
-        <g clipPath={`url(#${id}c)`}>
-          <image href={src} x="11" y="3" width="78" height="60" preserveAspectRatio="xMidYMid slice" />
+      {sheets.map(({ key, turn }) => (
+        <g key={key} transform={turn}>
+          <rect x="10" y="2" width="80" height="62" rx="4" fill="#fff" />
+          <g clipPath={`url(#${id}c)`}>
+            <image href={picture(localKey(key, lang), 'thumb').img.src} x="11" y="3" width="78" height="60" preserveAspectRatio="xMidYMid slice" />
+          </g>
         </g>
-      </g>
+      ))}
       <path d={front} fill={accent} opacity=".86" />
       <path d={front} fill={`url(#${id}f)`} />
       <path d="M7 29.6h86" stroke="#fff" strokeOpacity=".55" strokeWidth=".8" />

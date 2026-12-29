@@ -130,7 +130,7 @@ export const useWindows = create<State>()((set, get) => ({
     // a área livre fica entre os widgets (esquerda) e os ícones da mesa (direita);
     // se a janela cabe ali, abre centrada nela, senão centrada na tela
     const freeLeft = area.w >= rem(68.75) ? rem(22.5) : 0
-    const freeRight = area.w - rem(8.125)
+    const freeRight = area.w - rem(9.75)
     const free = freeRight - freeLeft
     // janelas de apoio encolhem para caber na área livre; o case prefere a tela toda
     const gutter = rem(1.5)

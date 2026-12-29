@@ -65,7 +65,7 @@ export const strings = {
 
   // desktop
   'desk.label': { pt: 'Mesa do Eric', en: 'Eric’s desktop' },
-  'desk.openHint': { pt: 'Clique duas vezes para abrir', en: 'Double-click to open' },
+  'desk.count': { pt: '{n} projetos', en: '{n} projects' },
   'desk.changeWallpaper': { pt: 'Mudar cor do papel de parede', en: 'Change wallpaper color' },
   'desk.useFollow': { pt: 'Seguir projeto em foco', en: 'Follow focused project' },
 
@@ -112,7 +112,7 @@ export const strings = {
   'case.client': { pt: 'Segmento', en: 'Sector' },
   'case.year': { pt: 'Ano do projeto', en: 'Project year' },
   'case.tools': { pt: 'Ferramentas', en: 'Tools' },
-  'case.fields': { pt: 'Campos', en: 'Fields' },
+  'case.field': { pt: 'Campo', en: 'Field' },
   'case.before': { pt: 'Antes', en: 'Before' },
   'case.after': { pt: 'Depois', en: 'After' },
   'case.compare': { pt: 'Arraste para comparar antes e depois', en: 'Drag to compare before and after' },
@@ -269,8 +269,6 @@ export const strings = {
   // mobile
   'mobile.home': { pt: 'Início', en: 'Home' },
   'mobile.back': { pt: 'Voltar', en: 'Back' },
-  'mobile.social': { pt: 'Redes', en: 'Social' },
-  'mobile.closeFolder': { pt: 'Fechar pasta', en: 'Close folder' },
 
   // boot
   'boot.label': { pt: 'Iniciando o Mac do Eric', en: 'Starting Eric’s Mac' },
