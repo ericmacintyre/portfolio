@@ -51,6 +51,9 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
   const jump = (target: string) =>
     document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' })
 
+  // vai direto ao aparelho, inteiro na tela; com seletor de etapas, começa por ele
+  const tryIt = () => jump(document.querySelector('.demo--stages') ? 'demo-title' : 'demo-device')
+
   const facts = [
     { label: t('case.client'), value: p.sector[lang] },
     { label: t('case.year'), value: yearOf(p) },
@@ -102,7 +105,7 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
           <p className="case__tagline">{p.tagline[lang]}</p>
           {p.demo && (
             <div className="case__jumps">
-              <button type="button" className="case__live" onClick={() => jump('demo-title')}>
+              <button type="button" className="case__live" onClick={tryIt}>
                 <span>
                   <i aria-hidden="true" />
                   {t('case.interactive')}

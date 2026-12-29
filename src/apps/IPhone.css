@@ -3,6 +3,9 @@
   position: relative;
   width: min(22.5rem, 100%);
   height: 46.5rem;
+  /* vem de IPhone.tsx: reduz o aparelho por igual até caber na parte visível do case */
+  zoom: var(--fit, 1);
+  scroll-snap-align: start;
   padding: 0.625rem;
   border-radius: var(--body);
   /* titânio: aro claro por fora, borda preta por dentro */
