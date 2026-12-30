@@ -29,10 +29,14 @@ const entries: DockEntry[] = [
   { kind: 'app', app: 'trash', icon: 'trash', label: 'app.trash' },
 ]
 
-// tamanho do ícone parado e no pico da ampliação, e até onde o mouse alcança (rem)
+// A onda do Dock, vinda do vídeo do portfólio: o ícone sob o mouse dobra de tamanho e salta, e os
+// vizinhos acompanham numa curva suave. Tamanho parado e no pico, e largura da onda (rem).
 const BASE = 3.125
-const PEAK = 4.875
-const REACH = 9.375
+const PEAK = 6.25
+const SPREAD = 4.75
+// quanto o ícone sobe para cada rem que cresce
+const LIFT = 0.22
+const AWAY = 999
 
 export function Dock() {
   const t = useT()
@@ -85,22 +89,22 @@ function DockItem({
   const distance = useTransform(mouseX, (x) => {
     if (x === Infinity) {
       center.current = null
-      return rem(REACH)
+      return rem(AWAY)
     }
     if (center.current === null) {
       const r = ref.current?.getBoundingClientRect()
-      if (!r) return rem(REACH)
+      if (!r) return rem(AWAY)
       center.current = r.left + r.width / 2
     }
     return x - center.current
   })
   const target = useTransform(distance, (d) => {
-    const near = Math.max(0, 1 - Math.abs(d) / rem(REACH))
-    return BASE + (PEAK - BASE) * near
+    return BASE + (PEAK - BASE) * Math.exp(-((d / rem(SPREAD)) ** 2))
   })
   // a mola trabalha em rem, então o Dock acompanha a tela mesmo parado
-  const spring = useSpring(target, { stiffness: 380, damping: 26, mass: 0.2 })
+  const spring = useSpring(target, { stiffness: 420, damping: 24, mass: 0.25 })
   const size = useTransform(spring, (v) => `${v}rem`)
+  const lift = useTransform(spring, (v) => `${(BASE - v) * LIFT}rem`)
 
   function activate() {
     if (entry.kind === 'link') return
@@ -127,7 +131,8 @@ function DockItem({
   }
 
   return (
-    <li
+    <motion.li
+      style={{ y: lift }}
       ref={(el) => {
         ref.current = el
         registerDockSlot(key, el)
@@ -156,6 +161,6 @@ function DockItem({
         {entry.kind === 'link' && ' ↗'}
       </span>
       {running && <span className="dock__dot" aria-hidden="true" />}
-    </li>
+    </motion.li>
   )
 }
