@@ -1,7 +1,7 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, animate } from 'motion/react'
-import { areas, projects, projectBySlug, type Project, type ProjectImage, yearOf } from '../data/projects'
+import { projects, projectBySlug, type Project, type ProjectImage, yearOf } from '../data/projects'
 import { useT, useLang, type L } from '../i18n'
 import { useShell } from '../os/Window'
 import { useWindows } from '../os/windows'
@@ -14,7 +14,11 @@ import { ChatDemo } from './ChatDemo'
 import { ConsorcioDemo } from './ConsorcioDemo'
 import { FgcDemo } from './FgcDemo'
 import { testimonials } from '../data/profile'
+import { openContact, whatsappHref } from '../os/actions'
 import './CaseViewer.css'
+
+/** onde a leitura parou, quando a pessoa sai do case para o Contato no celular */
+let left: { slug: string; top: number } | null = null
 
 const demos = { reinvestimento: ChatDemo, consorcio: ConsorcioDemo, fgc: FgcDemo }
 
@@ -38,7 +42,10 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
   const linkLabel = t('case.behance')
 
   useEffect(() => {
-    scroller.current?.scrollTo({ top: 0 })
+    // no celular, ao voltar do Contato aberto no fim do case, a leitura continua de onde parou
+    const back = mobile && left?.slug === slug ? left.top : 0
+    left = null
+    scroller.current?.scrollTo({ top: back })
     setLightbox(null)
   }, [slug])
 
@@ -55,11 +62,11 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
   // vai direto ao aparelho, inteiro na tela; com seletor de etapas, começa por ele
   const tryIt = () => jump(document.querySelector('.demo--stages') ? 'demo-title' : 'demo-device')
 
-  const facts = [
+  const facts: { label: string; value?: ReactNode; items?: string[] }[] = [
     { label: t('case.client'), value: p.sector[lang] },
     { label: t('case.year'), value: yearOf(p) },
     ...(p.tools.length ? [{ label: t('case.tools'), value: p.tools.join(' · ') }] : []),
-    { label: t('case.field'), value: areas[p.area].name[lang] },
+    { label: t('case.role'), items: p.fields.map((f) => f[lang]) },
   ]
 
   // com protótipo, a ficha vai para depois do aparelho no celular; no computador, fica ao lado dele
@@ -69,11 +76,27 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
       {facts.map((f) => (
         <div key={f.label}>
           <dt>{f.label}</dt>
-          <dd>{f.value}</dd>
+          <dd>{f.items ? f.items.map((x) => <span key={x}>{x}</span>) : f.value}</dd>
         </div>
       ))}
     </dl>
   )
+  // no computador, imagem quase quadrada em largura total não cabe na janela: vai uma ao lado da outra
+  const boxy = (i: number) => {
+    const g = p.gallery[i]
+    if (!g || g.pair) return false
+    const { w, h } = picture(g.key).img
+    return w / h < 1.3
+  }
+  const tall = (i: number) => {
+    if (mobile || p.demo || p.strip || !boxy(i)) return false
+    let from = i
+    while (boxy(from - 1)) from--
+    let to = i
+    while (boxy(to + 1)) to++
+    // número ímpar: a última da sequência continua inteira
+    return !((to - from) % 2 === 0 && i === to)
+  }
   const comment = testimonials.find((m) => m.project === p.slug)
 
   return (
@@ -173,9 +196,16 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
         {p.gallery.length > 0 && (
         <section className="case__gallery" aria-labelledby={`apps-${p.slug}`}>
           <h2 id={`apps-${p.slug}`} className="eyebrow case__h">
-            <Dotted>{t('case.applications')}</Dotted>
+            <Dotted>{t(p.demo ? 'case.screens' : 'case.applications')}</Dotted>
           </h2>
-          {p.gallery.map((img, i) => (
+          {p.gallery.map((img, i) => tall(i) ? (
+            <figure key={img.key} className="case__half">
+              <button type="button" className="case__shot" onClick={() => setLightbox(galleryStart + i)} aria-label={`${t('case.zoom')}: ${img.alt[lang]}`}>
+                <Pic k={img.key} alt={img.alt[lang]} sizes="500px" />
+              </button>
+              {img.caption && <figcaption className="case__cap">{img.caption[lang]}</figcaption>}
+            </figure>
+          ) : (
             <Fragment key={img.key}>
             <button
               type="button"
@@ -197,6 +227,20 @@ export function CaseViewer({ slug }: { slug: Project['slug'] }) {
               {linkLabel} ↗
             </a>
           )}
+          <section className="case__talk">
+            <p>{t('about.p3')}</p>
+            <div>
+              <button type="button" className="btn btn--primary" onClick={() => {
+                left = { slug, top: scroller.current?.scrollTop ?? 0 }
+                openContact('schedule')
+              }}>
+                {t('widget.talkShort')}
+              </button>
+              <a className="btn btn--whats" href={whatsappHref(t('contact.body'))} target="_blank" rel="noopener noreferrer">
+                {t('app.whatsapp')}
+              </a>
+            </div>
+          </section>
           <button type="button" className="case__next" onClick={() => go(next.slug)} style={{ ['--next-accent' as string]: next.glow }}>
             <span className="case__next-label">{t('case.next')}</span>
             <span className="case__next-name">

@@ -5,6 +5,7 @@ import { areaList, projects, type Project, yearOf } from '../data/projects'
 import { useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
 import { openProject } from '../os/actions'
+import { useWindows } from '../os/windows'
 import { useUI, type ProjectFilter } from '../os/ui'
 import { Pic } from '../lib/Pic'
 import { Dotted } from '../lib/Dotted'
@@ -24,6 +25,9 @@ function matches(p: Project, f: Filter) {
   return p.tools.includes(f.value)
 }
 
+// onde a lista estava: no celular ela sai da tela quando um projeto abre
+let lastTop = 0
+
 export function Projects() {
   const pill = usePill<HTMLDivElement>()
   const t = useT()
@@ -39,7 +43,23 @@ export function Projects() {
   const list = projects.filter((p) => matches(p, filter))
   const itemRefs = useRef<(HTMLElement | null)[]>([])
 
-  useEffect(() => setFocused(0), [filter])
+  const grid = useRef<HTMLUListElement>(null)
+  const filterWas = useRef(filter)
+  useEffect(() => {
+    if (!mobile) return
+    if (grid.current) grid.current.scrollTop = lastTop
+    // fechou a lista de verdade (voltou ao início): da próxima vez, começa do topo
+    return () => {
+      if (!useWindows.getState().wins.projects) lastTop = 0
+    }
+  }, [mobile])
+  useEffect(() => {
+    setFocused(0)
+    if (filterWas.current === filter) return
+    filterWas.current = filter
+    lastTop = 0
+    grid.current?.scrollTo({ top: 0 })
+  }, [filter])
 
   // Espaço abre/fecha a pré-visualização, como o Quick Look
   useEffect(() => {
@@ -132,7 +152,7 @@ export function Projects() {
         )}
 
         {view === 'grid' || mobile ? (
-          <ul className="finder__grid scroll slide-in" onKeyDown={onGridKey} aria-label={t('app.projects')}>
+          <ul ref={grid} onScroll={(e) => mobile && (lastTop = e.currentTarget.scrollTop)} className="finder__grid scroll slide-in" onKeyDown={onGridKey} aria-label={t('app.projects')}>
             {list.map((p, i) => (
               <li key={p.slug} data-cover={p.slug}>
                 <button

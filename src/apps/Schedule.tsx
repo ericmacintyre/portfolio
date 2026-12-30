@@ -46,6 +46,7 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
   const t = useT()
   const lang = useLang()
   const locale = lang === 'pt' ? 'pt-BR' : 'en-US'
+  const [extra, setExtra] = useState(false)
   const [now, setNow] = useState(() => Date.now())
   const [taken, setTaken] = useState<Set<number> | null>(hasCalendar ? null : NONE)
   const [picked, setPicked] = useState<DayKey | null>(null)
@@ -341,7 +342,7 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
 
         <div className="sched__summary" aria-live="polite">
           <strong className={errors.slot ? 'is-error' : undefined}>
-            {taken === null ? t('book.loading') : slot !== null ? whenHere(slot) : t(errors.slot ?? 'book.choose')}
+            {taken === null ? t('book.loading') : slot !== null ? whenHere(slot) : t(errors.slot === 'book.errSlot' && day ? 'book.errTime' : (errors.slot ?? (day ? 'book.chooseTime' : 'book.choose')))}
           </strong>
           <span>{here.same ? t('book.zone') : t('book.zoneYours', { zone: zoneName(here.zone) })}</span>
           {!here.same && slot !== null && <span>{t('book.inSp', { when: when(slot) })}</span>}
@@ -372,8 +373,22 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
             />
           </span>
         </Labeled>
-        {field('company', { autoComplete: 'organization' })}
-        {field('site', { autoComplete: 'url', inputMode: 'url', placeholder: 'www.' })}
+        {extra ? (
+          <>
+            {field('company', { autoComplete: 'organization' })}
+            {field('site', { autoComplete: 'url', inputMode: 'url', placeholder: 'www.' })}
+          </>
+        ) : (
+          <div className="sched__more">
+            <button type="button" className="btn" onClick={() => {
+                setExtra(true)
+                // o botão some: o foco segue para o primeiro campo que ele abriu
+                requestAnimationFrame(() => document.getElementById(`${uid}-company`)?.focus())
+              }}>
+              {t('book.more')}
+            </button>
+          </div>
+        )}
         <Labeled id={`${uid}-message`} label={t('book.message')} error={errors.message && t(errors.message)} wide>
           <textarea
             id={`${uid}-message`}

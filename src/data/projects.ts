@@ -60,6 +60,8 @@ export type Project = {
   /** simulação interativa: aparece logo depois do cabeçalho, antes do texto */
   demo?: 'reinvestimento' | 'consorcio' | 'fgc'
   gallery: ProjectImage[]
+  /** as imagens da galeria continuam uma na outra, de cima para baixo: nunca lado a lado */
+  strip?: boolean
   palette?: { name: L; hex: string }[]
   draft?: boolean
 }
@@ -717,6 +719,7 @@ export const projects: Project[] = [
 
   {
     slug: 'raizes',
+    strip: true,
     focusY: '12%',
     name: { pt: 'Raízes', en: 'Raízes' },
     tagline: { pt: 'Sabor sem glúten', en: 'Gluten-free flavor' },

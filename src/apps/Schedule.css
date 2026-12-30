@@ -438,3 +438,25 @@
   font-weight: 400;
   opacity: 0.75;
 }
+
+.mail--mobile .sched__phone {
+  grid-template-columns: 7.75rem minmax(0, 1fr);
+}
+
+/* empresa e site só aparecem para quem quiser contar */
+.sched__more {
+  grid-column: 1 / -1;
+}
+
+.sched__more > button {
+  justify-self: start;
+}
+
+.sched__more .sched__fields {
+  margin-top: 0;
+}
+
+.mail--mobile .sched__more .btn {
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+}

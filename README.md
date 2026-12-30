@@ -17,7 +17,7 @@ a nostalgia do XP pelo macOS atual.
   Tecinsoles, verde-petróleo Raízes — e volta ao roxo do Eric quando ele sai de foco. Dá para desligar na
   Central de Controle.
 - **A voz é a dele.** Títulos com inicial maiúscula e ponto final ("O conceito.",
-  "Aplicações."), como nos cases do Behance. Todo case
+  "Aplicações."; nos cases com protótipo, "Telas."), como nos cases do Behance. Todo case
   segue a ordem dele: ponto de partida → antes → conceito → sistema → aplicações.
   Os redesigns têm **antes/depois**, num comparador arrastável; o Healthy Creatives,
   marca criada do zero, não tem.
@@ -29,7 +29,7 @@ a nostalgia do XP pelo macOS atual.
 | App | O que faz |
 | --- | --- |
 | **Projetos** (Finder) | grade/lista, filtros por campo e ferramenta, tags coloridas, Quick Look com Espaço |
-| **Case** | capa, ficha técnica, texto, comparador antes/depois (nos redesigns), paleta com hex copiável, galeria com lightbox, próximo projeto |
+| **Case** | capa, ficha técnica com o papel dele, texto, comparador antes/depois (nos redesigns), paleta com hex copiável, galeria com lightbox (no computador, imagens quase quadradas vão lado a lado), convite para conversar, próximo projeto |
 | **Sobre** | o "Sobre este Mac" do Eric |
 | **Contato** (Mail) | aba para agendar uma conversa pelo Google Agenda (`agenda/README.md`) e aba de e-mail, com rascunho já endereçado; WhatsApp, ligar, LinkedIn, Behance, Instagram, vCard |
 | **Mensagens** | fora do Dock e da busca; o endereço `#/mensagens` ainda abre. O melhor comentário aparece no case da Tecinsoles |

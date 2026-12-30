@@ -138,6 +138,21 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
     el.addEventListener('pointercancel', up)
   }
 
+  // com a janela em foco, as teclas de rolagem movem o conteúdo sem precisar clicar nele
+  function onKeyDown(e: React.KeyboardEvent<HTMLElement>) {
+    if (e.target !== e.currentTarget || e.metaKey || e.ctrlKey || e.altKey) return
+    // a maior área que rola: em cada app ela é um elemento diferente
+    const box = [...e.currentTarget.querySelectorAll<HTMLElement>('*')]
+      .filter((el) => el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY))
+      .sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0]
+    if (!box) return
+    const page = box.clientHeight * 0.85
+    const by: Record<string, number> = { ArrowDown: 60, ArrowUp: -60, PageDown: page, PageUp: -page, ' ': e.shiftKey ? -page : page, Home: -box.scrollHeight, End: box.scrollHeight }
+    if (!(e.key in by)) return
+    e.preventDefault()
+    box.scrollBy({ top: by[e.key], behavior: reduced || e.key.startsWith('Arrow') ? 'auto' : 'smooth' })
+  }
+
   function onDoubleClick(e: React.MouseEvent) {
     const target = e.target as HTMLElement
     if (target.closest('[data-drag]') && !target.closest('button, a, input, [data-nodrag]')) {
@@ -196,6 +211,7 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
       exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.95, transition: { duration: 0.16, ease: 'easeIn' } }}
       onPointerDown={onPointerDown}
       onDoubleClick={onDoubleClick}
+      onKeyDown={onKeyDown}
       aria-hidden={win.minimized || undefined}
       inert={win.minimized || undefined}
     >
