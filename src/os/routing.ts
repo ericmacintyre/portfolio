@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useWindows, topWindow, type AppId } from './windows'
+import { useWindows, topWindow, windowId, type AppId } from './windows'
 import { useSettings } from './settings'
 import { useUI, type ContactTab } from './ui'
 import type { L } from '../i18n'
@@ -62,29 +62,103 @@ function hashFor(app: AppId, slug?: Project['slug']) {
   return `#/${appPaths[app]?.[lang]}`
 }
 
-/** Mantém o endereço em sincronia com a janela em primeiro plano, e abre a janela do endereço. */
+/** Lugar de cada endereço no histórico do navegador, para saber se a pessoa voltou ou avançou. */
+type Spot = { i: number }
+const spot = () => (history.state as Spot | null)?.i
+
+/**
+ * Mantém o endereço em sincronia com a janela em primeiro plano, e abre a janela do endereço.
+ *
+ * Cada janela que a pessoa abre vira uma parada no histórico: o voltar do navegador (e o gesto de
+ * voltar do celular) fecha a janela da frente, em vez de sair do site. Trocar de idioma, de aba do
+ * Contato ou de projeto na mesma janela só atualiza o endereço.
+ */
 export function useHashRouting(enabled: boolean) {
   useEffect(() => {
     if (!enabled) return
-    const openFromHash = () => {
-      const r = parseHash(location.hash)
-      if (r?.tab) useUI.getState().setContactTab(r.tab)
-      if (r) useWindows.getState().open(r.app, r.slug)
-    }
-    openFromHash()
-    window.addEventListener('hashchange', openFromHash)
-    const sync = () => {
+    const shown = () => Object.values(useWindows.getState().wins).filter((w) => !w.minimized)
+
+    // endereços já visitados, na ordem; `at` é onde a pessoa está
+    let at = spot() ?? 0
+    const trail: string[] = []
+    let count = 0
+    /** o próximo popstate foi pedido por nós: não mexe nas janelas */
+    let own = false
+    /** as janelas estão mudando por causa do histórico: não cria parada nova */
+    let applying = false
+
+    const hashNow = () => {
       const top = topWindow(useWindows.getState().wins)
-      const next = top ? hashFor(top.app, top.slug) : ''
-      if (location.hash !== next && !(next === '' && location.hash === '')) {
-        history.replaceState(null, '', next || location.pathname + location.search)
-      }
+      return top ? hashFor(top.app, top.slug) : ''
     }
+    const replace = (hash: string) => {
+      trail[at] = hash
+      history.replaceState({ i: at } satisfies Spot, '', hash || location.pathname + location.search)
+    }
+
+    const apply = () => {
+      const r = parseHash(location.hash)
+      const { wins, close, closeAll, open } = useWindows.getState()
+      if (r?.tab) useUI.getState().setContactTab(r.tab)
+      if (!r) return closeAll()
+      const goal = wins[windowId(r.app, r.slug)]
+      // voltar tira da frente o que foi aberto depois
+      if (goal) for (const w of shown()) if (w.z > goal.z) close(w.id)
+      open(r.app, r.slug)
+    }
+    const settle = () => {
+      applying = true
+      apply()
+      applying = false
+      count = shown().length
+      replace(hashNow())
+    }
+
+    if (parseHash(location.hash)) settle()
+    else replace(hashNow())
+    count = shown().length
+
+    const onPop = () => {
+      const i = spot()
+      // endereço digitado ou link: é uma parada nova, depois da atual
+      at = i ?? at + 1
+      if (i === undefined) trail.length = at
+      if (own) {
+        own = false
+        if (location.hash !== hashNow()) replace(hashNow())
+        return
+      }
+      settle()
+    }
+
+    const sync = () => {
+      if (applying) return
+      const next = hashNow()
+      const n = shown().length
+      const opened = n > count
+      const closed = n < count
+      count = n
+      if (next === (trail[at] ?? '')) return
+      // o que o próprio site abre ao carregar não conta como passo da pessoa
+      const byPerson = navigator.userActivation?.hasBeenActive ?? true
+      if (opened && byPerson) {
+        at += 1
+        trail.length = at
+        trail[at] = next
+        history.pushState({ i: at } satisfies Spot, '', next || location.pathname + location.search)
+      } else if (closed && at > 0 && trail[at - 1] === next) {
+        // fechar pela própria janela desfaz a parada, para o voltar não ficar com um passo morto
+        own = true
+        history.back()
+      } else replace(next)
+    }
+
+    window.addEventListener('popstate', onPop)
     const unsubWins = useWindows.subscribe(sync)
     const unsubTab = useUI.subscribe((s, prev) => s.contactTab !== prev.contactTab && sync())
     const unsubLang = useSettings.subscribe(sync)
     return () => {
-      window.removeEventListener('hashchange', openFromHash)
+      window.removeEventListener('popstate', onPop)
       unsubWins()
       unsubTab()
       unsubLang()

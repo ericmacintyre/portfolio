@@ -287,6 +287,11 @@
   height: 12rem;
 }
 
+/* o aparelho usa a largura toda; os textos seguem a margem do resto do case */
+.case--mobile :is(.demo__top, .demo__side) {
+  padding-inline: 0.25rem;
+}
+
 .case--mobile .demo {
   padding: 1.75rem 1rem 0;
 }

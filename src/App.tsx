@@ -8,6 +8,7 @@ import { useWindows, useFocusedAccent } from './os/windows'
 import { useResolvedTheme, useMediaQuery } from './os/settings'
 import { useHashRouting, parseHash } from './os/routing'
 import { openApp, openStart } from './os/actions'
+import { playCoverFlight } from './os/coverFlight'
 import { useT, useLang } from './i18n'
 
 // desktop e celular são pacotes separados: cada aparelho baixa só o seu
@@ -44,7 +45,10 @@ export default function App() {
     else root.removeProperty('--accent')
   }, [accent])
 
-  const finishBoot = useCallback(() => setBooting(false), [setBooting])
+  const finishBoot = useCallback(() => {
+    setBooting(false)
+    void playCoverFlight({ again: true })
+  }, [setBooting])
 
   // tira a tela de boot do index.html quando o shell já está na tela; no Mac, o Sobre
   // abre enquanto ela some (a não ser que o endereço peça outra janela)
@@ -57,6 +61,8 @@ export default function App() {
       const asked = parseHash(location.hash)
       const start = (!asked || asked.app === 'about') && Object.keys(useWindows.getState().wins).every((id) => id === 'about')
       if (!mobile && start) openStart()
+      // as capas voam para a pasta por cima do site, que já está pronto para usar
+      if (mobile ? !asked : start) void playCoverFlight()
     })
   }, [ready, mobile])
 

@@ -1,0 +1,41 @@
+/* abertura com as capas: por cima de tudo, mas sem receber clique nenhum */
+.flight {
+  position: fixed;
+  inset: 0;
+  z-index: 7500;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flight__x {
+  position: absolute;
+  will-change: transform;
+}
+
+.flight__card {
+  width: 100%;
+  height: 100%;
+  padding: 0.25rem;
+  border-radius: 0.875rem;
+  background: #f5f8e1;
+  box-shadow: 0 1.25rem 2.5rem -1rem rgba(0, 0, 0, 0.6);
+  will-change: transform, opacity;
+}
+
+.flight__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.6875rem;
+  object-fit: cover;
+}
+
+/* a pasta espera vazia e enche quando a primeira capa chega */
+.folder-icon__sheet {
+  transition: transform 0.45s var(--ease-spring), opacity 0.2s;
+}
+
+.is-waiting .folder-icon__sheet {
+  opacity: 0;
+  transform: translateY(26px);
+}

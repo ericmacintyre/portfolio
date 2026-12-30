@@ -222,6 +222,7 @@ function TileButton({ tile, bare = false }: { tile: Tile; bare?: boolean }) {
       ref={ref}
       type="button"
       className="tile"
+      data-flight={tile.app === 'projects' ? 'all' : undefined}
       aria-label={bare ? label : undefined}
       onClick={(e) => {
         rememberTap(e)

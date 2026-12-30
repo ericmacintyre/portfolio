@@ -267,7 +267,7 @@ export const strings = {
     pt: 'O que ficou para trás em cada redesign. Não dá para esvaziar.',
     en: 'What each redesign left behind. It can’t be emptied.',
   },
-  'trash.was': { pt: 'Antes de {name}', en: 'Before {name}' },
+  'trash.was': { pt: 'Antes {name}', en: 'Before {name}' },
   'trash.empty': { pt: 'Esvaziar', en: 'Empty' },
   'trash.nope': { pt: 'Melhor guardar. É a prova do antes.', en: 'Better keep them. They’re the proof of the before.' },
 

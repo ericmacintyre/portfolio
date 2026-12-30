@@ -608,6 +608,17 @@
   color: var(--text-2);
 }
 
+/* no celular o segundo convite cai para a linha de baixo: o texto começa junto com o título */
+.case--mobile .case__jumps {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.case--mobile .case__more {
+  margin-left: -1.125rem;
+}
+
 .case__more:hover {
   color: var(--text);
   background: var(--hairline);

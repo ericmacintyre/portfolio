@@ -54,7 +54,7 @@ export function Trash() {
                   <Pic k={before.key} alt={before.alt[lang]} thumb sizes="240px" />
                 </span>
                 <span className="trash__name">{files[p.slug][lang]}</span>
-                <span className="trash__meta">{t('trash.was', { name: p.name[lang] })}</span>
+                <span className="trash__meta">{t('trash.was', { name: lang === 'pt' ? `${p.slug === 'raizes' ? 'do' : 'da'} ${p.name.pt}` : p.name.en })}</span>
               </button>
             </li>
           ))}

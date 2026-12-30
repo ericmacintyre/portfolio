@@ -156,10 +156,12 @@ export function FolderIcon({ accent, cover, behind = [], size = 72 }: { accent: 
       <path d="M4 12a5 5 0 0 1 5-5h22l6 6h54a5 5 0 0 1 5 5v56a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill={accent} />
       <path d="M4 12a5 5 0 0 1 5-5h22l6 6h54a5 5 0 0 1 5 5v56a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#000" opacity=".22" />
       {sheets.map(({ key, turn }) => (
-        <g key={key} transform={turn}>
-          <rect x="10" y="2" width="80" height="62" rx="4" fill="#fff" />
-          <g clipPath={`url(#${id}c)`}>
-            <image href={picture(localKey(key, lang), 'thumb').img.src} x="11" y="3" width="78" height="60" preserveAspectRatio="xMidYMid slice" />
+        <g key={key} className="folder-icon__sheet">
+          <g transform={turn}>
+            <rect x="10" y="2" width="80" height="62" rx="4" fill="#fff" />
+            <g clipPath={`url(#${id}c)`}>
+              <image href={picture(localKey(key, lang), 'thumb').img.src} x="11" y="3" width="78" height="60" preserveAspectRatio="xMidYMid slice" />
+            </g>
           </g>
         </g>
       ))}

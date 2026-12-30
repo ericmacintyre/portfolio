@@ -172,8 +172,8 @@ export const projects: Project[] = [
     cover: {
       key: 'fgc-capa',
       alt: {
-        pt: 'Capa: uma mão segura um celular dobrável com o aviso “Solicitação Disponível” no WhatsApp, sobre um degradê terracota.',
-        en: 'Cover: a hand holds a foldable phone showing the “Claims Now Open” notice on WhatsApp, over a terracotta gradient.',
+        pt: 'Capa: uma mão segura um celular dobrável com o aviso “Seu pedido já está aberto.” no WhatsApp, sobre um degradê terracota.',
+        en: 'Cover: a hand holds a foldable phone showing the “Your claim is open.” notice on WhatsApp, over a terracotta gradient.',
       },
     },
     hero: 'fgc-larga',
