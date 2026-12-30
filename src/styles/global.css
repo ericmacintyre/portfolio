@@ -175,6 +175,64 @@ ol {
   background: color-mix(in srgb, var(--select-strong) 88%, #fff);
 }
 
+/* o botão vira a barra de progresso e, se algo falha, volta a ser botão */
+.btn--progress {
+  position: relative;
+  isolation: isolate;
+  background: none;
+  box-shadow: none;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.btn--progress:hover {
+  background: none;
+}
+
+.btn--progress::before,
+.btn--progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--r-pill);
+  background: var(--select-strong);
+  transition: inset 0.35s var(--ease-slide), background-color 0.35s;
+}
+
+.btn--progress::after {
+  opacity: 0;
+}
+
+.btn--progress:hover::before {
+  background: color-mix(in srgb, var(--select-strong) 88%, #fff);
+}
+
+.btn--progress.is-busy {
+  color: transparent;
+  opacity: 1;
+}
+
+.btn--progress.is-busy::before,
+.btn--progress.is-busy::after {
+  inset: calc(50% - 0.1875rem) 0;
+}
+
+.btn--progress.is-busy::before {
+  background: color-mix(in srgb, var(--select-strong) 28%, var(--surface-3));
+}
+
+.btn--progress.is-busy::after {
+  opacity: 1;
+  clip-path: inset(0 8% 0 0 round 100vmax);
+  animation: progress 7s var(--ease-out);
+}
+
+@keyframes progress {
+  from {
+    clip-path: inset(0 96% 0 0 round 100vmax);
+  }
+}
+
 .btn--whats::before {
   content: '';
   flex: none;
@@ -212,6 +270,62 @@ ol {
 
 .pic.is-loaded img {
   opacity: 1;
+}
+
+/* ---------- esqueleto: o brilho que passa é o mesmo que revela o conteúdo ---------- */
+.skeleton {
+  background: linear-gradient(100deg, transparent 38%, var(--shine) 50%, transparent 62%) 150% 0 / 250% 100% no-repeat var(--surface-3);
+  animation: shine 1.3s linear infinite;
+}
+
+.handoff,
+.pic.handoff img {
+  opacity: 1;
+  animation: handoff 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.pic.handoff {
+  animation: handoff-back 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+:root {
+  --shine: rgba(255, 255, 255, 0.85);
+}
+
+:root[data-theme='dark'] {
+  --shine: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes shine {
+  to {
+    background-position: -50% 0;
+  }
+}
+
+/* o esqueleto fica atrás, com o brilho andando junto com a borda que revela a imagem */
+@keyframes handoff-back {
+  from,
+  to {
+    background: linear-gradient(100deg, transparent 38%, var(--shine) 50%, transparent 62%) 150% 0 / 250% 100% no-repeat var(--surface-3);
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes handoff {
+  from,
+  to {
+    mask-image: linear-gradient(100deg, #000 42%, var(--veil, transparent) 58%);
+    mask-size: 300% 100%;
+    mask-repeat: no-repeat;
+  }
+  from {
+    mask-position: 100% 0;
+  }
+  to {
+    mask-position: 0 0;
+  }
 }
 
 /* app ainda carregando dentro da janela */

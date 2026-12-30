@@ -25,10 +25,20 @@ export function usePill<T extends HTMLElement>() {
       if (!on.offsetWidth) return
       // ao abrir e ao redimensionar, vai direto para o lugar; só desliza quando a escolha muda
       box.toggleAttribute('data-slide', slide)
-      box.style.setProperty('--pill-x', `${on.offsetLeft}px`)
-      box.style.setProperty('--pill-y', `${on.offsetTop}px`)
-      box.style.setProperty('--pill-w', `${on.offsetWidth}px`)
-      box.style.setProperty('--pill-h', `${on.offsetHeight}px`)
+      // guarda as quatro bordas: a que vai na frente chega antes, e a de trás alcança depois,
+      // então a pílula estica no caminho e volta ao tamanho dela ao pousar
+      const edges = {
+        left: on.offsetLeft,
+        right: box.clientWidth - on.offsetLeft - on.offsetWidth,
+        top: on.offsetTop,
+        bottom: box.clientHeight - on.offsetTop - on.offsetHeight,
+      }
+      for (const [side, value] of Object.entries(edges)) {
+        const was = parseFloat(box.style.getPropertyValue(`--pill-${side}`))
+        // a borda da frente é a que se aproxima do seu lado da caixa
+        box.style.setProperty(`--pill-${side}-t`, value < was ? 'var(--pill-lead)' : 'var(--pill-trail)')
+        box.style.setProperty(`--pill-${side}`, `${value}px`)
+      }
       box.setAttribute('data-pill', '')
       last.current = on
     }

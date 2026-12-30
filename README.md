@@ -36,6 +36,11 @@ a nostalgia do XP pelo macOS atual.
 | **Notas** | "Como eu trabalho." (produto e UX, depois marca) e "Sobre este Mac." |
 | **Marcas antigas** (a Lixeira) | as identidades aposentadas (os "antes" dos redesigns). Não dá para esvaziar. |
 
+Movimento dos controles: a pílula de seleção estica no caminho (`src/lib/usePill.ts`), o interruptor da
+Central de Controle também, imagens e horários que demoram têm um esqueleto cujo brilho revela o conteúdo
+(`.skeleton` e `.handoff`), o botão de agendar vira barra de progresso, os menus crescem do ponto do clique e
+a busca se desenrola da lupa. Tudo para com movimento reduzido.
+
 Também: Spotlight (`Ctrl K` / `⌘K`), menus navegáveis por teclado, menu de contexto
 na mesa, tema claro/escuro/automático, EN (padrão)/PT, janelas arrastáveis e redimensionáveis,
 minimizar para o Dock, endereço por janela (`#/kozok`, `#/sobre`, `#/contato`…).

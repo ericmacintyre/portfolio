@@ -866,3 +866,9 @@
   min-height: 2.75rem;
   padding-inline: 1.125rem;
 }
+
+/* capa quadrada em janela larga: o esqueleto é o do fundo, que ocupa a largura toda */
+.case__cover--fit .pic:not(.case__cover-bg) {
+  background: none;
+  animation: none;
+}

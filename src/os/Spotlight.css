@@ -19,6 +19,24 @@
   box-shadow: var(--shadow-float), var(--glass-shine);
   overflow: hidden;
   align-self: flex-start;
+  animation: spot-open 0.36s var(--ease-slide);
+}
+
+/* a lupa se desenrola em campo, e só depois a lista desce */
+@keyframes spot-open {
+  from {
+    opacity: 0;
+    clip-path: inset(0 calc(100% - 3.625rem) calc(100% - 3.625rem) 0 round 1.8125rem);
+  }
+  20% {
+    opacity: 1;
+  }
+  55% {
+    clip-path: inset(0 0 calc(100% - 3.625rem) 0 round 1.8125rem);
+  }
+  to {
+    clip-path: inset(-3rem round 1.375rem);
+  }
 }
 
 .spot__field {

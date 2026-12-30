@@ -159,7 +159,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.sched__slot:disabled {
+.sched__slot:disabled:not(.is-loading) {
   border-color: transparent;
   background: var(--surface-2);
   color: var(--text-3);
@@ -167,15 +167,14 @@
 }
 
 .sched__slot.is-loading {
+  border-color: transparent;
   color: transparent;
   text-decoration: none;
-  animation: sched-wait 1.2s ease-in-out infinite alternate;
 }
 
-@keyframes sched-wait {
-  to {
-    background: var(--surface-3);
-  }
+/* na agenda, os horários já aparecem de leve até o brilho passar por eles */
+.sched__slots.handoff {
+  --veil: rgba(0, 0, 0, 0.22);
 }
 
 .sched__summary {
@@ -306,7 +305,7 @@
   pointer-events: none;
 }
 
-.sched .btn:disabled {
+.sched .btn:disabled:not(.is-busy) {
   opacity: 0.55;
 }
 

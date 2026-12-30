@@ -49,6 +49,8 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
   const [extra, setExtra] = useState(false)
   const [now, setNow] = useState(() => Date.now())
   const [taken, setTaken] = useState<Set<number> | null>(hasCalendar ? null : NONE)
+  // só há o que revelar se a agenda chegou a carregar na frente da pessoa
+  const [waited] = useState(taken === null)
   const [picked, setPicked] = useState<DayKey | null>(null)
   const dayPill = usePill<HTMLDivElement>()
   const slotPill = usePill<HTMLDivElement>()
@@ -317,14 +319,14 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
           )}
         </div>
 
-        <div ref={slotPill} className="sched__slots pill" role="group" aria-label={t('book.times')}>
+        <div ref={slotPill} className={`sched__slots pill${waited && taken !== null ? ' handoff' : ''}`} role="group" aria-label={t('book.times')}>
           {(day ? slotsOf(day) : slotsOf(dayKey(now))).map((s) => {
             const open = taken !== null && day !== null && isOpen(s, busy, now)
             return (
               <button
                 key={s}
                 type="button"
-                className={`sched__slot${taken === null ? ' is-loading' : ''}`}
+                className={`sched__slot${taken === null ? ' is-loading skeleton' : ''}`}
                 aria-pressed={s === slot}
                 disabled={!open}
                 onClick={() => {
@@ -418,8 +420,10 @@ export function Schedule({ manual, onManual }: { manual: boolean; onManual: () =
             <button type="button" className="btn" onClick={() => suggest('mail')}>{t('book.sendMail')}</button>
           </>
         ) : (
-          <button type="submit" className="btn btn--primary" disabled={taken === null || status === 'sending'}>
-            {t(status === 'sending' ? 'book.sending' : 'book.submit')}
+          <button type="submit" className={`btn btn--primary btn--progress${status === 'sending' ? ' is-busy' : ''}`} aria-busy={status === 'sending'} disabled={taken === null || status === 'sending'}>
+            {/* o texto continua ocupando o lugar dele, para a barra ter a largura do botão */}
+            <span aria-hidden={status === 'sending' || undefined}>{t('book.submit')}</span>
+            {status === 'sending' && <span className="sr-only">{t('book.sending')}</span>}
           </button>
         )}
       </div>

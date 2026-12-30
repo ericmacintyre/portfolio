@@ -157,7 +157,7 @@ function DesktopMenu({ at, onClose }: { at: { x: number; y: number }; onClose: (
   ]
   const x = Math.min(at.x, window.innerWidth - rem(15))
   const y = Math.min(at.y, window.innerHeight - rem(16.25))
-  return <MenuPanel className="menu--context" items={items} autoFocus={false} onClose={onClose} style={{ position: 'fixed', left: x, top: y, zIndex: 7000 }} />
+  return <MenuPanel className="menu--context" items={items} autoFocus={false} onClose={onClose} style={{ position: 'fixed', left: x, top: y, zIndex: 7000, transformOrigin: `${at.x - x}px ${at.y - y}px` }} />
 }
 
 /* ---------------------------------------------------------------- notificações */

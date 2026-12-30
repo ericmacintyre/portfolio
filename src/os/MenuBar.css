@@ -94,13 +94,15 @@
   backdrop-filter: blur(30px) saturate(1.8);
   box-shadow: var(--shadow-float), var(--glass-shine);
   outline: none;
-  animation: menu-in 0.12s var(--ease-out);
+  /* cresce do botão ou do ponto em que a pessoa clicou */
+  transform-origin: top left;
+  animation: menu-in 0.16s var(--ease-out);
 }
 
 @keyframes menu-in {
   from {
     opacity: 0;
-    transform: translateY(-0.1875rem);
+    transform: scale(0.9);
   }
 }
 
@@ -233,12 +235,13 @@
   position: absolute;
   top: 0.125rem;
   left: 0.125rem;
-  width: 1.125rem;
+  right: 1.125rem;
   height: 1.125rem;
-  border-radius: 50%;
+  border-radius: 100vmax;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  transition: translate 0.25s var(--ease-spring);
+  /* o botão estica enquanto desliza e volta a ser redondo ao pousar */
+  transition: left 0.18s var(--ease-out), right 0.42s var(--ease-slide);
 }
 
 .cc__switch input:checked {
@@ -246,7 +249,9 @@
 }
 
 .cc__switch input:checked::after {
-  translate: 1rem 0;
+  left: 1.125rem;
+  right: 0.125rem;
+  transition: right 0.18s var(--ease-out), left 0.42s var(--ease-slide);
 }
 
 .cc__hint {

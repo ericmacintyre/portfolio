@@ -2,26 +2,26 @@
   position: relative;
 }
 
+/* a borda da frente e a de trás têm tempos diferentes: é isso que estica a pílula no caminho */
 .pill {
+  --pill-lead: 0.26s;
+  --pill-trail: 0.5s;
   isolation: isolate;
 }
 
 .pill[data-pill]::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: var(--pill-top) var(--pill-right) var(--pill-bottom) var(--pill-left);
   z-index: -1;
-  width: var(--pill-w);
-  height: var(--pill-h);
-  translate: var(--pill-x) var(--pill-y);
   border-radius: var(--r-pill);
   background: var(--pill-bg, var(--select-strong));
   box-shadow: var(--pill-shadow, none);
 }
 
 .pill[data-slide]::before {
-  transition: translate 0.5s var(--ease-slide), width 0.5s var(--ease-slide), height 0.5s var(--ease-slide);
+  transition: left var(--pill-left-t) var(--ease-slide), right var(--pill-right-t) var(--ease-slide), top var(--pill-top-t) var(--ease-slide),
+    bottom var(--pill-bottom-t) var(--ease-slide);
 }
 
 /* o fundo passa a ser da pílula que desliza; o texto troca de cor no mesmo ritmo */
