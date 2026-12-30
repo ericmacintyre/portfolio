@@ -35,7 +35,8 @@ const safeStorage = createJSONStorage(() => {
 export const useSettings = create<Settings>()(
   persist(
     (set, get) => ({
-      lang: 'en', // inglês para todo mundo; o português é uma escolha de quem visita
+      // inglês, a não ser que o link aberto seja em português (o script do index.html decide)
+      lang: document.documentElement.lang === 'pt-BR' ? 'pt' : 'en',
       theme: 'dark',
       followAccent: true,
       setLang: (lang) => set({ lang }),

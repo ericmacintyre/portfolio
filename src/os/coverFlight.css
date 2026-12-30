@@ -39,3 +39,18 @@
   opacity: 0;
   transform: translateY(26px);
 }
+
+/* da pasta para a janela: a capa tem o mesmo recorte da miniatura em que pousa */
+.flight__card--bare {
+  padding: 0;
+  border-radius: 0.5rem;
+  background: none;
+}
+
+.flight__card--bare img {
+  border-radius: 0.5rem;
+}
+
+.finder__thumb.is-flying {
+  opacity: 0;
+}

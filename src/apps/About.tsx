@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/profile'
 import { cap, useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
@@ -10,6 +11,7 @@ export function About() {
   const t = useT()
   const lang = useLang()
   const { mobile } = useShell()
+  const { ref, more } = useMoreBelow()
 
   const rows = [
     { k: t('about.education'), v: profile.education[lang] },
@@ -19,7 +21,8 @@ export function About() {
   ]
 
   return (
-    <div className={`about${mobile ? ' about--mobile' : ''}`} data-drag>
+    <>
+    <div ref={ref} className={`about${mobile ? ' about--mobile' : ''}`} data-drag>
       <article className="about__page">
         <header className="about__head">
           <div className="about__me">
@@ -82,5 +85,28 @@ export function About() {
         </section>
       </article>
     </div>
+    {!mobile && <div className="about__more" data-on={more || undefined} aria-hidden="true" />}
+    </>
   )
+}
+
+/** Diz se ainda há texto abaixo do que aparece, para o rodapé da janela mostrar que continua. */
+function useMoreBelow() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [more, setMore] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const check = () => setMore(el.scrollHeight - el.clientHeight - el.scrollTop > 8)
+    check()
+    el.addEventListener('scroll', check, { passive: true })
+    const sizes = new ResizeObserver(check)
+    sizes.observe(el)
+    if (el.firstElementChild) sizes.observe(el.firstElementChild)
+    return () => {
+      el.removeEventListener('scroll', check)
+      sizes.disconnect()
+    }
+  }, [])
+  return { ref, more }
 }

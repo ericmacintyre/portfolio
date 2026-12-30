@@ -134,7 +134,7 @@ export function Projects() {
         {view === 'grid' || mobile ? (
           <ul className="finder__grid scroll slide-in" onKeyDown={onGridKey} aria-label={t('app.projects')}>
             {list.map((p, i) => (
-              <li key={p.slug}>
+              <li key={p.slug} data-cover={p.slug}>
                 <button
                   ref={(el) => {
                     itemRefs.current[i] = el

@@ -9,6 +9,7 @@ import { Window } from './Window'
 import { Spotlight } from './Spotlight'
 import { useWindows, rem } from './windows'
 import { useUI } from './ui'
+import { areaWillChange, playFolderOpen } from './coverFlight'
 import { useSettings } from './settings'
 import { whatsappHref, openContact, openApp, openArea, openProject } from './actions'
 import { AppContent, windowTitle } from '../apps/registry'
@@ -113,7 +114,12 @@ function DesktopIcons() {
     <ul className="desk-icons" aria-label={t('app.projects')}>
       {areaList.map((a) => (
         <li key={a.key}>
-          <button type="button" className="desk-icon" data-flight={a.key} onClick={() => openArea(a.key)}>
+          <button type="button" className="desk-icon" data-flight={a.key} onClick={(e) => {
+            const from = e.currentTarget
+            const fresh = areaWillChange(a.key)
+            const id = openArea(a.key)
+            if (fresh) void playFolderOpen(from, id, a.key)
+          }}>
             <FolderIcon accent={a.color} cover={a.covers[0]} behind={a.covers.slice(1)} size={112} />
             <span className="desk-icon__label">{a.name[lang]}</span>
             <span className="desk-icon__count">{t('desk.count', { n: a.count })}</span>

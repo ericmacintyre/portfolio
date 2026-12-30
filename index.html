@@ -33,8 +33,11 @@
           pref = (s.state && s.state.theme) || 'dark'
         } catch (e) {}
         var dark = pref === 'dark' || (pref === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
-        // idioma: inglês, a não ser que a pessoa tenha escolhido português (src/os/settings.ts)
-        var lang = s && s.version >= 1 && s.state && s.state.lang === 'pt' ? 'pt' : 'en'
+        // idioma: o que a pessoa já escolheu; sem escolha, inglês, ou português se o link for em
+        // português (os endereços estão em src/os/routing.ts; settings.ts lê o resultado daqui)
+        var saved = s && s.version >= 1 && s.state && s.state.lang
+        var ptLink = /^#\/?(projetos|sobre|contato|mensagens|notas|lixeira|agendar|fluxo-de-reinvestimento|garantia-do-fgc|criacao-de-consorcio|fluxo-de-criacao-de-consorcio)$/i.test(location.hash)
+        var lang = saved ? (saved === 'pt' ? 'pt' : 'en') : ptLink ? 'pt' : 'en'
         document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en'
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
       })()
