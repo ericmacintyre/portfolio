@@ -66,7 +66,8 @@
 .pwidget {
   border-radius: 1.625rem;
   background: var(--glass);
-  backdrop-filter: blur(28px) saturate(1.7);
+  /* sem blur: atrás só há o papel de parede (ver Desktop.css) */
+  backdrop-filter: saturate(1.7);
   box-shadow: var(--glass-shine), 0 0 0 0.5px var(--hairline);
 }
 
@@ -179,7 +180,7 @@
   padding: 0.875rem 0.75rem;
   border-radius: 2rem;
   background: var(--glass);
-  backdrop-filter: blur(30px) saturate(1.9);
+  backdrop-filter: saturate(1.9);
   box-shadow: var(--glass-shine), 0 0 0 0.5px var(--hairline);
 }
 

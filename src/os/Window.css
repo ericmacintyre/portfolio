@@ -35,6 +35,11 @@
   cursor: grabbing;
 }
 
+/* só durante o movimento (Window.tsx): fixo, deixaria o texto borrado depois da escala de abertura */
+.window.is-moving {
+  will-change: transform, opacity;
+}
+
 .window__body {
   position: relative;
   flex: 1;

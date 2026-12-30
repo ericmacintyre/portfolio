@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { motion, useMotionValue, useSpring, useTransform, useAnimationControls, type MotionValue } from 'motion/react'
+import { useMemo, useRef, useState } from 'react'
+import { motion, motionValue, useMotionValue, useSpring, useTransform, useAnimationControls, useMotionValueEvent, type MotionValue } from 'motion/react'
 import { useWindows, topWindow, rem, type AppId } from './windows'
 import { registerDockSlot } from './ui'
 import { useReducedMotion } from './settings'
@@ -42,34 +42,72 @@ export function Dock() {
   const t = useT()
   const mouseX = useMotionValue(Infinity)
   const reduced = useReducedMotion()
+  const [live, setLive] = useState(false)
+
+  // Quanto cada ícone cresceu além do repouso (rem). A onda só usa transform: nenhum ícone muda de
+  // tamanho no layout, e cada um se afasta pela soma do que os vizinhos cresceram.
+  const grown = useMemo(() => entries.map(() => motionValue(0)), [])
+  const total = useTransform(() => grown.reduce((sum, g) => sum + g.get(), 0))
+  const width = useTransform(total, (v) => `calc(100% + ${v}rem)`)
 
   return (
     <nav className="dock-wrap" aria-label="Dock">
-      <motion.ul
-        className="dock"
-        onPointerMove={(e) => e.pointerType === 'mouse' && !reduced && mouseX.set(e.clientX)}
+      <div
+        className={`dock${live ? ' is-live' : ''}`}
+        onPointerMove={(e) => {
+          if (e.pointerType !== 'mouse' || reduced) return
+          setLive(true)
+          mouseX.set(e.clientX)
+        }}
         onPointerLeave={() => mouseX.set(Infinity)}
       >
-        {entries.map((e, i) =>
-          e.kind === 'sep' ? (
-            <li key={i} className="dock__sep" aria-hidden="true" />
-          ) : (
-            <DockItem key={i} entry={e} label={t(e.label)} mouseX={mouseX} />
-          ),
-        )}
-      </motion.ul>
+        <motion.div className="dock__glass" style={{ width }} aria-hidden="true" />
+        <ul className="dock__list">
+          {entries.map((e, i) =>
+            e.kind === 'sep' ? (
+              <DockSep key={i} index={i} grown={grown} />
+            ) : (
+              <DockItem key={i} index={i} grown={grown} entry={e} label={t(e.label)} mouseX={mouseX} onRest={() => mouseX.get() === Infinity && setLive(false)} />
+            ),
+          )}
+        </ul>
+      </div>
     </nav>
   )
+}
+
+/** Deslocamento de quem está na posição `i`: cresce a partir do centro, como o Dock inteiro. */
+function useShift(i: number, grown: MotionValue<number>[]) {
+  return useTransform(() => {
+    let before = 0
+    let all = 0
+    grown.forEach((g, j) => {
+      const v = g.get()
+      all += v
+      if (j < i) before += v
+    })
+    return `${before + grown[i].get() / 2 - all / 2}rem`
+  })
+}
+
+function DockSep({ index, grown }: { index: number; grown: MotionValue<number>[] }) {
+  return <motion.li className="dock__sep" style={{ x: useShift(index, grown) }} aria-hidden="true" />
 }
 
 function DockItem({
   entry,
   label,
   mouseX,
+  index,
+  grown,
+  onRest,
 }: {
   entry: Exclude<DockEntry, { kind: 'sep' }>
   label: string
   mouseX: MotionValue<number>
+  index: number
+  grown: MotionValue<number>[]
+  onRest: () => void
 }) {
   const t = useT()
   const ref = useRef<HTMLLIElement>(null)
@@ -103,8 +141,13 @@ function DockItem({
   })
   // a mola trabalha em rem, então o Dock acompanha a tela mesmo parado
   const spring = useSpring(target, { stiffness: 420, damping: 24, mass: 0.25 })
-  const size = useTransform(spring, (v) => `${v}rem`)
+  useMotionValueEvent(spring, 'change', (v) => grown[index].set(v - BASE))
+  useMotionValueEvent(spring, 'animationComplete', onRest)
+  const x = useShift(index, grown)
+  // o ícone é desenhado no tamanho do pico e reduzido: ampliado, ele continua nítido
+  const scale = useTransform(spring, (v) => v / PEAK)
   const lift = useTransform(spring, (v) => `${(BASE - v) * LIFT}rem`)
+  const tip = useTransform(spring, (v) => `${BASE - v}rem`)
 
   function activate() {
     if (entry.kind === 'link') return
@@ -132,7 +175,7 @@ function DockItem({
 
   return (
     <motion.li
-      style={{ y: lift }}
+      style={{ x, y: lift }}
       ref={(el) => {
         ref.current = el
         registerDockSlot(key, el)
@@ -142,7 +185,7 @@ function DockItem({
       {entry.kind === 'link' ? (
         <motion.a
           className="dock__btn"
-          style={{ width: size, height: size }}
+          style={{ scale }}
           href={entry.icon === 'whatsapp' ? whatsappHref(t('contact.body')) : entry.href}
           target="_blank"
           rel="noopener noreferrer"
@@ -152,14 +195,14 @@ function DockItem({
           <AppIcon name={entry.icon} size={100} />
         </motion.a>
       ) : (
-        <motion.button type="button" className="dock__btn" style={{ width: size, height: size }} animate={bounce} onClick={activate} aria-label={label}>
+        <motion.button type="button" className="dock__btn" style={{ scale }} animate={bounce} onClick={activate} aria-label={label}>
           <AppIcon name={entry.icon} size={100} />
         </motion.button>
       )}
-      <span className="dock__tip" aria-hidden="true">
+      <motion.span className="dock__tip" style={{ y: tip }} aria-hidden="true">
         {label}
         {entry.kind === 'link' && ' ↗'}
-      </span>
+      </motion.span>
       {running && <span className="dock__dot" aria-hidden="true" />}
     </motion.li>
   )

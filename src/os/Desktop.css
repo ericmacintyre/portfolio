@@ -22,7 +22,9 @@
 .widget {
   border-radius: 1.5rem;
   background: var(--glass);
-  backdrop-filter: blur(28px) saturate(1.7);
+  /* sem blur: atrás só há o papel de parede, que já é um degradê suave. O desfoque não aparecia,
+     mas era refeito a cada movimento do mouse, por causa da luz que segue o cursor */
+  backdrop-filter: saturate(1.7);
   box-shadow: var(--glass-shine), 0 0 0 0.5px var(--hairline), 0 20px 40px -24px rgba(0, 0, 0, 0.5);
 }
 

@@ -5,14 +5,13 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Wallpaper } from './Wallpaper'
 import { MenuBar, MenuPanel, type MenuItem } from './MenuBar'
 import { Dock } from './Dock'
-import { Window } from './Window'
+import { AppWindow } from './AppWindow'
 import { Spotlight } from './Spotlight'
 import { useWindows, rem } from './windows'
 import { useUI } from './ui'
 import { areaWillChange, playFolderOpen } from './coverFlight'
 import { useSettings } from './settings'
 import { whatsappHref, openContact, openApp, openArea, openProject } from './actions'
-import { AppContent, windowTitle } from '../apps/registry'
 import { areaList } from '../data/projects'
 import { profile } from '../data/profile'
 import { FolderIcon, Mark } from '../brand/icons'
@@ -54,9 +53,7 @@ export function Desktop() {
         <DesktopIcons />
         <AnimatePresence>
           {list.map((w) => (
-            <Window key={w.key} win={w} title={windowTitle(w, t)}>
-              <AppContent win={w} />
-            </Window>
+            <AppWindow key={w.key} win={w} />
           ))}
         </AnimatePresence>
       </main>

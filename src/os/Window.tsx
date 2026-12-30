@@ -63,11 +63,22 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
   const opacity = useMotionValue(reduced ? 1 : 0)
   const interacting = useRef(false)
 
+  // Enquanto a janela se move, ela é uma camada própria: o navegador só desloca a imagem pronta, em
+  // vez de redesenhar o conteúdo a cada quadro. Ao parar, a camada sai e o texto volta a ser desenhado
+  // no tamanho exato.
+  const moves = useRef(0)
+  function lift(running: { finished: Promise<unknown> }[]) {
+    const turn = ++moves.current
+    ref.current?.classList.add('is-moving')
+    void Promise.allSettled(running.map((a) => a.finished)).then(() => {
+      if (turn === moves.current && !interacting.current) ref.current?.classList.remove('is-moving')
+    })
+  }
+
   // abrir
   useEffect(() => {
     if (reduced) return
-    animate(scale, 1, spring)
-    animate(opacity, 1, { duration: 0.18 })
+    lift([animate(scale, 1, spring), animate(opacity, 1, { duration: 0.18 })])
     ref.current?.focus({ preventScroll: true })
   }, [])
 
@@ -75,10 +86,8 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
   useEffect(() => {
     if (interacting.current || win.minimized) return
     const opts = reduced ? { duration: 0 } : spring
-    animate(x, win.x, opts)
-    animate(y, win.y, opts)
-    animate(w, win.w, opts)
-    animate(h, win.h, opts)
+    const pairs = ([[x, win.x], [y, win.y], [w, win.w], [h, win.h]] as const).filter(([v, to]) => v.get() !== to || v.isAnimating())
+    if (pairs.length) lift(pairs.map(([v, to]) => animate(v, to, opts)))
   }, [win.x, win.y, win.w, win.h, win.minimized, reduced, x, y, w, h])
 
   // minimizar para o ícone do app no Dock, e voltar
@@ -88,16 +97,15 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
       const cx = slot ? slot.left + slot.width / 2 : window.innerWidth / 2
       const cy = slot ? slot.top + slot.height / 2 : window.innerHeight
       const d = reduced ? { duration: 0 } : { duration: 0.42, ease: [0.5, 0, 0.75, 0.2] as const }
-      animate(x, cx - w.get() / 2, d)
-      animate(y, cy - h.get() / 2, d)
-      animate(scale, 0.06, d)
-      animate(opacity, 0, reduced ? { duration: 0 } : { duration: 0.42, ease: 'easeIn' })
+      lift([
+        animate(x, cx - w.get() / 2, d),
+        animate(y, cy - h.get() / 2, d),
+        animate(scale, 0.06, d),
+        animate(opacity, 0, reduced ? { duration: 0 } : { duration: 0.42, ease: 'easeIn' }),
+      ])
     } else if (scale.get() < 1 && opacity.get() < 1) {
       const d = reduced ? { duration: 0 } : spring
-      animate(x, win.x, d)
-      animate(y, win.y, d)
-      animate(scale, 1, d)
-      animate(opacity, 1, { duration: reduced ? 0 : 0.2 })
+      lift([animate(x, win.x, d), animate(y, win.y, d), animate(scale, 1, d), animate(opacity, 1, { duration: reduced ? 0 : 0.2 })])
       ref.current?.focus({ preventScroll: true })
     }
   }, [win.minimized])
@@ -120,7 +128,7 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
     interacting.current = true
     const el = e.currentTarget
     el.setPointerCapture(e.pointerId)
-    el.classList.add('is-dragging')
+    el.classList.add('is-dragging', 'is-moving')
     const move = (ev: PointerEvent) => {
       x.set(ox + ev.clientX - startX)
       y.set(Math.max(menubarH(), oy + ev.clientY - startY))
@@ -128,6 +136,7 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
     const up = () => {
       interacting.current = false
       el.classList.remove('is-dragging')
+      lift([])
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerup', up)
       el.removeEventListener('pointercancel', up)
