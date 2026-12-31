@@ -3,7 +3,7 @@ import type { Area } from '../data/projects'
 
 export type ContactTab = 'schedule' | 'write'
 
-export type ProjectFilter = { kind: 'all' } | { kind: 'area'; value: Area } | { kind: 'tool'; value: string }
+export type ProjectFilter = { kind: 'all' } | { kind: 'area'; value: Area; /** pasta da mesa: as capas voam dela, então a lista não se reorganiza */ instant?: boolean } | { kind: 'tool'; value: string }
 
 type Toast = { id: number; title: string; body?: string }
 

@@ -5,9 +5,10 @@ import { projects, projectBySlug, type Project, type ProjectImage, yearOf } from
 import { useT, useLang, type L } from '../i18n'
 import { useShell } from '../os/Window'
 import { useWindows } from '../os/windows'
-import { useUI, copyText } from '../os/ui'
+import { useUI } from '../os/ui'
 import { useReducedMotion } from '../os/settings'
 import { Pic } from '../lib/Pic'
+import { CopyIcon, useCopied } from '../lib/copied'
 import { picture } from '../lib/images'
 import { Dotted } from '../lib/Dotted'
 import { ChatDemo } from './ChatDemo'
@@ -346,10 +347,17 @@ function aspect(key: string) {
 
 /* ---------------------------------------------------------------- paleta */
 
+/** Preto ou branco, o que aparece melhor sobre a cor. */
+function ink(hex: string) {
+  const n = parseInt(hex.slice(1), 16)
+  return (n >> 16) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 > 150 ? '#1d1d1b' : '#fff'
+}
+
 function Palette({ colours }: { colours: { name: L; hex: string }[] }) {
   const t = useT()
   const lang = useLang()
   const toast = useUI((s) => s.toast)
+  const [copied, copy] = useCopied()
   return (
     <ul className="palette">
       {colours.map((c) => (
@@ -359,10 +367,12 @@ function Palette({ colours }: { colours: { name: L; hex: string }[] }) {
             className="palette__chip"
             aria-label={t('case.copyHex', { hex: c.hex })}
             onClick={async () => {
-              if (await copyText(c.hex)) toast(t('case.copied', { hex: c.hex }), c.name[lang])
+              if (await copy(c.hex)) toast(t('case.copied', { hex: c.hex }), c.name[lang])
             }}
           >
-            <span className="palette__swatch" style={{ background: c.hex }} />
+            <span className="palette__swatch" style={{ background: c.hex, color: ink(c.hex) }}>
+              <CopyIcon done={copied === c.hex} />
+            </span>
             <span className="palette__name">{c.name[lang]}</span>
             <span className="palette__hex">{c.hex}</span>
           </button>

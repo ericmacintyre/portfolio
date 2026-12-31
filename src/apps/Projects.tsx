@@ -1,11 +1,12 @@
 import { usePill } from '../lib/usePill'
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { areaList, projects, type Project, yearOf } from '../data/projects'
 import { useT, useLang } from '../i18n'
 import { useShell } from '../os/Window'
 import { openProject } from '../os/actions'
 import { useWindows } from '../os/windows'
+import { useReducedMotion } from '../os/settings'
 import { useUI, type ProjectFilter } from '../os/ui'
 import { Pic } from '../lib/Pic'
 import { Dotted } from '../lib/Dotted'
@@ -30,6 +31,8 @@ let lastTop = 0
 
 export function Projects() {
   const pill = usePill<HTMLDivElement>()
+  const side = usePill<HTMLElement>()
+  const reduced = useReducedMotion()
   const t = useT()
   const lang = useLang()
   const { mobile, active } = useShell()
@@ -53,7 +56,8 @@ export function Projects() {
       if (!useWindows.getState().wins.projects) lastTop = 0
     }
   }, [mobile])
-  useEffect(() => {
+  // antes da pintura: a lista volta ao topo no mesmo quadro em que as capas começam a deslizar
+  useLayoutEffect(() => {
     setFocused(0)
     if (filterWas.current === filter) return
     filterWas.current = filter
@@ -97,8 +101,12 @@ export function Projects() {
 
   const count = list.length === 1 ? t('finder.item') : t('finder.items', { n: list.length })
 
+  // o que fica desliza para o novo lugar; o que sai some antes, o que entra aparece depois
+  const quick = reduced || (filter.kind === 'area' && filter.instant)
+  const moveTo = quick ? { duration: 0 } : { layout: { duration: 0.42, ease: [0.32, 0.72, 0, 1] as const }, opacity: { duration: 0.2, delay: 0.12 } }
+
   const sidebar = (
-    <nav className={mobile ? 'finder-chips' : 'sidebar'} aria-label={t('app.projects')} data-drag={mobile ? undefined : true}>
+    <nav ref={side} className={`${mobile ? 'finder-chips' : 'sidebar'} pill`} aria-label={t('app.projects')} data-drag={mobile ? undefined : true}>
       {!mobile && <p className="sidebar__label">{t('finder.favourites')}</p>}
       <FilterItem mobile={mobile} current={isSel({ kind: 'all' })} onClick={() => setFilter({ kind: 'all' })} label={t(mobile ? 'finder.allShort' : 'finder.all')} count={projects.length} icon="folder" />
       {!mobile && <p className="sidebar__label">{t('finder.fields')}</p>}
@@ -152,18 +160,29 @@ export function Projects() {
         )}
 
         {view === 'grid' || mobile ? (
-          <ul ref={grid} onScroll={(e) => mobile && (lastTop = e.currentTarget.scrollTop)} className="finder__grid scroll slide-in" onKeyDown={onGridKey} aria-label={t('app.projects')}>
+          <motion.ul layoutScroll ref={grid} onScroll={(e) => mobile && (lastTop = e.currentTarget.scrollTop)} className="finder__grid scroll slide-in" onKeyDown={onGridKey} aria-label={t('app.projects')}>
+            <AnimatePresence initial={false} mode="popLayout">
             {list.map((p, i) => (
-              <li key={p.slug} data-cover={p.slug}>
+              <motion.li
+                key={p.slug}
+                data-cover={p.slug}
+                layout="position"
+                layoutDependency={filter}
+                initial={{ opacity: quick ? 1 : 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: quick ? 0 : 0.14 } }}
+                transition={moveTo}
+              >
                 <button
                   ref={(el) => {
-                    itemRefs.current[i] = el
+                    // a capa que sai não apaga a referência da que entrou no lugar dela
+                    if (el) itemRefs.current[i] = el
                   }}
                   type="button"
                   className="finder__item"
                   tabIndex={i === focused ? 0 : -1}
                   onFocus={() => setFocused(i)}
-                  onClick={() => openProject(p.slug)}
+                  onClick={(e) => openProject(p.slug, e.currentTarget)}
                   style={{ ['--item-accent' as string]: p.accent }}
                 >
                   <span className="finder__thumb">
@@ -175,9 +194,10 @@ export function Projects() {
                     {p.tagline[lang]} · {yearOf(p)}
                   </span>
                 </button>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+            </AnimatePresence>
+          </motion.ul>
         ) : (
           <div className="finder__table scroll slide-in">
             <table>
@@ -241,9 +261,9 @@ export function Projects() {
                   type="button"
                   className="btn btn--primary"
                   autoFocus
-                  onClick={() => {
+                  onClick={(e) => {
                     setPeek(null)
-                    openProject(peek.slug)
+                    openProject(peek.slug, e.currentTarget.closest('figure'))
                   }}
                 >
                   {t('finder.open')}

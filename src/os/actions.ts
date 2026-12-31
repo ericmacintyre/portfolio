@@ -1,4 +1,5 @@
-import { startAbout, useWindows, type AppId } from './windows'
+import { launchFrom } from './launch'
+import { startAbout, useWindows, windowId, type AppId } from './windows'
 import type { Area, Project } from '../data/projects'
 import { profile } from '../data/profile'
 import { useUI, type ContactTab } from './ui'
@@ -19,11 +20,13 @@ export function openStart() {
 
 /** Abre Projetos já filtrado por um campo (as pastas da tela inicial). */
 export function openArea(area: Area) {
-  useUI.getState().setProjectFilter({ kind: 'area', value: area })
+  useUI.getState().setProjectFilter({ kind: 'area', value: area, instant: true })
   return useWindows.getState().open('projects')
 }
 
-export function openProject(slug: Project['slug']) {
+/** `from` é o elemento clicado: a janela cresce da capa que há nele. */
+export function openProject(slug: Project['slug'], from?: Element | null) {
+  launchFrom(windowId('case', slug), from)
   return openApp('case', slug)
 }
 

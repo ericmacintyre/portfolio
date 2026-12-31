@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { notes, type Note } from '../data/notes'
 import { useT, useLang, formatDate } from '../i18n'
+import { usePill } from '../lib/usePill'
 import { useShell } from '../os/Window'
 import { Dotted } from '../lib/Dotted'
 import './Misc.css'
 
 export function Notes() {
+  const pill = usePill<HTMLElement>()
   const t = useT()
   const lang = useLang()
   const { mobile } = useShell()
@@ -23,7 +25,7 @@ export function Notes() {
   const note = notes.find((n) => n.id === current)!
   return (
     <div className="notes">
-      <nav className="sidebar notes__list" data-drag aria-label={t('notes.folder')}>
+      <nav ref={pill} className="sidebar notes__list pill" data-drag aria-label={t('notes.folder')}>
         <p className="sidebar__label">{t('notes.folder')}</p>
         {notes.map((n) => (
           <button key={n.id} type="button" className="sidebar__item notes__item" aria-current={n.id === current} onClick={() => setCurrent(n.id)}>

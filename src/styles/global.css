@@ -154,15 +154,11 @@ ol {
   white-space: nowrap;
   background: var(--surface);
   box-shadow: 0 0 0 0.5px var(--hairline-strong), 0 1px 2px rgba(0, 0, 0, 0.08);
-  transition: background-color 0.15s, transform 0.15s;
+  transition: background-color 0.15s;
 }
 
 .btn:hover {
   background: var(--surface-2);
-}
-
-.btn:active {
-  transform: scale(0.98);
 }
 
 .btn--primary {
@@ -181,7 +177,7 @@ ol {
   isolation: isolate;
   background: none;
   box-shadow: none;
-  transition: color 0.15s, transform 0.15s;
+  transition: color 0.15s;
 }
 
 .btn--progress:hover {

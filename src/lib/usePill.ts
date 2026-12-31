@@ -16,7 +16,7 @@ export function usePill<T extends HTMLElement>() {
     const box = ref.current
     if (!box) return
     const place = (slide: boolean) => {
-      const on = box.querySelector<HTMLElement>(':scope > :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"])')
+      const on = box.querySelector<HTMLElement>(':scope > :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current="true"])')
       if (!on) {
         box.removeAttribute('data-pill')
         last.current = null
@@ -42,7 +42,7 @@ export function usePill<T extends HTMLElement>() {
       box.setAttribute('data-pill', '')
       last.current = on
     }
-    const now = box.querySelector(':scope > :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"])')
+    const now = box.querySelector(':scope > :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current="true"])')
     if (now !== last.current) place(last.current !== null)
     const ro = new ResizeObserver(() => {
       // o observador também avisa ao ser criado: sem mudança de tamanho, não interrompe o movimento

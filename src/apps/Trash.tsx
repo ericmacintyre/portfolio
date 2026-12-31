@@ -49,7 +49,7 @@ export function Trash() {
         <ul className={`trash__grid${shake ? ' is-shaking' : ''}`} key={shake}>
           {redesigns.map(({ p, before }) => (
             <li key={p.slug}>
-              <button type="button" className="trash__file" onClick={() => openProject(p.slug)}>
+              <button type="button" className="trash__file" onClick={(e) => openProject(p.slug, e.currentTarget)}>
                 <span className="trash__thumb">
                   <Pic k={before.key} alt={before.alt[lang]} thumb sizes="240px" />
                 </span>

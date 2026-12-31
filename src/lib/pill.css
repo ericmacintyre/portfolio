@@ -25,7 +25,8 @@
 }
 
 /* o fundo passa a ser da pílula que desliza; o texto troca de cor no mesmo ritmo */
-.pill[data-pill] > :is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']) {
+.pill[data-pill] > :is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true'], [aria-current='true']) {
+  border-color: transparent;
   background: none;
   box-shadow: none;
 }

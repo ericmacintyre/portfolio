@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useId, useRef, type ReactNode, type PointerEvent as RPointerEvent } from 'react'
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from 'react'
 import { motion, animate, useMotionValue } from 'motion/react'
 import { useWindows, topWindow, minSize, menubarH, type Win } from './windows'
 import { dockSlotRect } from './ui'
+import { launchOf } from './launch'
 import { useReducedMotion } from './settings'
 import { useT } from '../i18n'
 import './Window.css'
@@ -55,12 +56,16 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
   const titleId = useId()
   const ref = useRef<HTMLElement>(null)
 
-  const x = useMotionValue(win.x)
-  const y = useMotionValue(win.y)
+  // aberta por uma capa, a janela nasce no tamanho e no lugar dela, com a própria capa por cima
+  const [from] = useState(() => (reduced ? null : launchOf(win.id)))
+  const [covered, setCovered] = useState(!!from)
+
+  const x = useMotionValue(from ? from.x - win.w / 2 : win.x)
+  const y = useMotionValue(from ? from.y - win.h / 2 : win.y)
   const w = useMotionValue(win.w)
   const h = useMotionValue(win.h)
-  const scale = useMotionValue(reduced ? 1 : 0.94)
-  const opacity = useMotionValue(reduced ? 1 : 0)
+  const scale = useMotionValue(reduced ? 1 : from ? from.w / win.w : 0.94)
+  const opacity = useMotionValue(reduced || from ? 1 : 0)
   const interacting = useRef(false)
 
   // Enquanto a janela se move, ela é uma camada própria: o navegador só desloca a imagem pronta, em
@@ -123,23 +128,34 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
     e.preventDefault()
     const startX = e.clientX
     const startY = e.clientY
-    const ox = x.get()
-    const oy = y.get()
-    interacting.current = true
+    let ox = 0
+    let oy = 0
+    let moved = false
     const el = e.currentTarget
     el.setPointerCapture(e.pointerId)
-    el.classList.add('is-dragging', 'is-moving')
     const move = (ev: PointerEvent) => {
+      if (!moved) {
+        // pega a janela onde ela estiver, mesmo no meio de uma animação
+        moved = true
+        interacting.current = true
+        x.stop()
+        y.stop()
+        ox = x.get()
+        oy = y.get()
+        el.classList.add('is-dragging', 'is-moving')
+      }
       x.set(ox + ev.clientX - startX)
       y.set(Math.max(menubarH(), oy + ev.clientY - startY))
     }
     const up = () => {
-      interacting.current = false
-      el.classList.remove('is-dragging')
-      lift([])
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerup', up)
       el.removeEventListener('pointercancel', up)
+      // só um clique na barra: a janela segue o que estava fazendo
+      if (!moved) return
+      interacting.current = false
+      el.classList.remove('is-dragging')
+      lift([])
       useWindows.getState().setRect(win.id, { x: x.get(), y: y.get() })
     }
     el.addEventListener('pointermove', move)
@@ -230,6 +246,7 @@ export function Window({ win, title, children }: { win: Win; title: string; chil
       <ShellProvider value={{ id: win.id, active, mobile: false, titleId }}>
         <TrafficLights id={win.id} maximized={win.maximized} />
         <div className="window__body">{children}</div>
+        {covered && from && <img className="window__cover" src={from.src} alt="" onAnimationEnd={() => setCovered(false)} />}
       </ShellProvider>
       {!win.maximized &&
         DIRS.map((d) => <div key={d} className={`rz rz--${d}`} onPointerDown={(e) => startResize(d, e)} aria-hidden="true" />)}

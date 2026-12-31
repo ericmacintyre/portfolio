@@ -1,4 +1,5 @@
 import { usePill } from '../lib/usePill'
+import { CopyIcon, useCopied } from '../lib/copied'
 import { useRef, useState } from 'react'
 import { profile } from '../data/profile'
 import { useT, useLang } from '../i18n'
@@ -18,6 +19,8 @@ const tabs: ContactTab[] = ['schedule', 'write']
 /** Duas abas: agendar uma conversa ou escrever. A mensagem nova sai já endereçada ao Eric. "Escrever e-mail" leva o texto para o app de e-mail de quem visita. */
 export function Contact() {
   const pill = usePill<HTMLDivElement>()
+  const topicPill = usePill<HTMLDivElement>()
+  const [copied, copyIt] = useCopied()
   const t = useT()
   const lang = useLang()
   const { mobile } = useShell()
@@ -51,7 +54,7 @@ export function Contact() {
   }
 
   async function copy() {
-    if (await copyText(c.email)) toast(t('contact.copied'), c.email)
+    if (await copyIt(c.email)) toast(t('contact.copied'), c.email)
   }
 
   return (
@@ -109,7 +112,7 @@ export function Contact() {
       </div>
 
       <div className="slide-in" style={{ ['--from' as string]: '1.25rem' }} role="tabpanel" id="contact-panel-write" aria-labelledby="contact-tab-write" hidden={tab !== 'write'}>
-        <div className="mail__topics" role="group" aria-label={t('contact.topics')}>
+        <div ref={topicPill} className="mail__topics pill" role="group" aria-label={t('contact.topics')}>
           {topics.map((tp) => (
             <button key={tp} type="button" className="mail__topic" aria-pressed={subj === tp} onClick={() => setSubject(tp)}>
               {tp}
@@ -131,6 +134,7 @@ export function Contact() {
             <span className="mail__addr">{c.email}</span>
           </span>
           <button type="button" className="tool-btn" onClick={copy}>
+            <CopyIcon done={copied !== null} />
             {t('contact.copy')}
           </button>
         </div>
